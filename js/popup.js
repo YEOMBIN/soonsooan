@@ -28,7 +28,7 @@
     var w = +it.width || 400, h = +it.height || 572;
     var img = '<img src="' + esc(it.image) + '" alt="' + esc(it.alt) + '" width="' + w + '" height="' + h + '" draggable="false">';
     var media = it.link
-      ? '<a class="pop__link" href="' + esc(it.link) + '"' + (it.newTab ? ' target="_blank" rel="noopener"' : '') + ' draggable="false">' + img + '</a>'
+      ? '<a class="pop__link" href="' + esc(it.link) + '"' + (it.newTab ? ' target="_blank" rel="noopener"' : '') + ' draggable="false">' + img + '<span class="pop__more" aria-hidden="true">VIEW MORE <i>→</i></span></a>'
       : '<div class="pop__link">' + img + '</div>';
     return '<div class="pop__item" role="group" aria-roledescription="팝업" aria-label="' + (i + 1) + ' / ' + cfg.items.length + '" data-w="' + w + '" data-h="' + h + '">' + media + '</div>';
   }).join('');

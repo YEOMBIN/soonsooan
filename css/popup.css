@@ -85,3 +85,17 @@ a.pop__link:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px;
 /* 2026-12-02 터치 기기: 팝업 띠는 가로 넘김만, 나머지 영역은 제스처 없음 → 팝업이 떠 있는 동안 뒤 페이지가 세로로 밀리지 않음 */
 .pop { touch-action: none; }
 .pop__list { touch-action: pan-x; }
+
+/* 2026-12-02 링크 팝업 호버: 하단 그라데이션 + 'VIEW MORE' 알약 버튼이 떠오름 (마우스 기기 전용, 터치·모바일은 표시 안 함) */
+.pop__more { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  a.pop__link { position: relative; }
+  a.pop__link::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(11 37 71 / .45), rgb(11 37 71 / 0) 45%); opacity: 0; transition: opacity .5s var(--ease-inout); pointer-events: none; }
+  .pop__more { position: absolute; z-index: 1; left: 50%; bottom: calc(32px * var(--p)); display: inline-flex; align-items: center; gap: .6em; padding: 12px 26px; border-radius: 999px; background: var(--v2-sky, #2e8fd6); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: .08em; white-space: nowrap; box-shadow: 0 8px 20px rgb(11 37 71 / .25); opacity: 0; transform: translate3d(-50%, 12px, 0); transition: opacity .5s var(--ease-inout), transform .5s var(--ease-inout); pointer-events: none; }
+  .pop__more i { font-style: normal; transition: transform .5s var(--ease-inout); }
+  a.pop__link:hover::after, a.pop__link:focus-visible::after { opacity: 1; }
+  a.pop__link:hover .pop__more, a.pop__link:focus-visible .pop__more { opacity: 1; transform: translate3d(-50%, 0, 0); }
+  a.pop__link:hover .pop__more i { transform: translateX(4px); }
+  .pop__list.is-dragging .pop__more { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pop__more, .pop__more i, a.pop__link::after { transition: none; } }
