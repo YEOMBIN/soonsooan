@@ -17,7 +17,7 @@
   var ref = pic.querySelector('img');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mq = window.matchMedia('(max-width: 767px)');
-  var V = '?v=20261203f';
+  var V = '?v=20261203g';
   var DIR = 'assets/img/banner/roll/';
 
   // 장비 이미지(피그마 PC 노드 크기, 1.5배 해상도 webp)
@@ -70,7 +70,7 @@
     var btn = slide.querySelector('.hero__btn');
     if (btn) { // 등장 모션(transform) 중 위치가 아니라 레이아웃 위치 기준
       var by = btn.offsetHeight, el = btn; while (el && el !== hero) { by += el.offsetTop; el = el.offsetParent; }
-      if (el === hero) { var need = by + 12 * k - (frameTop + cfg.rows[0].top * k); if (need > 0) frameTop += need; } }
+      if (el === hero) { var need = by + Math.max(24, 30 * k) - (frameTop + cfg.rows[0].top * k); if (need > 0) frameTop += need; } }
     var fadeOf = {};
     cfg.fades.forEach(function (fd) {
       var el = document.createElement('div'); el.className = 'hroll__fade';

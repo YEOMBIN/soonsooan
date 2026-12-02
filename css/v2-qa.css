@@ -704,3 +704,15 @@
   .hero__slide--1 .hero__copy { margin-top: 0; top: max(calc(var(--gnb-h) + 24px), calc(100% - (1080 - 129) * var(--s) + var(--gnb-h) - 170 * var(--s))); }
 }
 
+
+/* 2026-12-03 PC HERO 반응형: 창 폭이 좁고 세로가 길면(화면비 < 1920:1080) 배율이 폭 기준으로 줄어드는데 배너 높이는 화면 높이(100svh) 그대로라
+   위쪽에 큰 빈 공간이 생기던 문제 → 배너 높이를 '시안 무대 높이(1080 × 배율 + 헤더)'를 넘지 않게 제한.
+   가독성: 문구 묶음 안의 글자·버튼은 배율이 아무리 작아도 0.64배(1229px 폭 기준) 아래로 줄지 않음(위치·장비는 시안 비율 그대로). 컨트롤 하단 여백도 무대 배율 기준 */
+@media (min-width: 1025px) {
+  .hero { --s0: min(1px, calc(100vw / 1920), calc(100vh / 1080)); --s: var(--s0); height: min(100vh, calc(1080 * var(--s0) + var(--gnb-h))); }
+  @supports (height: 100svh) {
+    .hero { --s0: min(1px, calc(100vw / 1920), calc(100svh / 1080)); height: min(100svh, calc(1080 * var(--s0) + var(--gnb-h))); }
+  }
+  .hero__copy > * { --s: max(var(--s0), .64px); }
+  .hero__controls { bottom: clamp(36px, calc(100 * var(--s0)), 110px); }
+}
