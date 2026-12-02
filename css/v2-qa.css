@@ -689,3 +689,12 @@
 @media (max-width: 767px) {
   .tgrid.is-acc.is-measuring, .tgrid.is-acc.is-measuring *, .tgrid.is-acc.is-measuring *::before, .tgrid.is-acc.is-measuring *::after { transition: none !important; }
 }
+
+/* 2026-12-02 HERO 1번 의료장비 2단 역방향 무한 롤링 (js/hero-roll.js). 기존 합성 이미지는 배율 기준·대체용으로 자리만 유지 */
+.hroll { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; contain: layout paint; }
+.hero__slide--1.has-roll .hero__media--devices { visibility: hidden; }
+.hroll__row { position: absolute; left: 0; right: 0; }
+.hroll__track { position: absolute; top: 0; height: 100%; will-change: transform; backface-visibility: hidden; }
+.hroll__item { position: absolute; top: 0; display: block; max-width: none; object-fit: fill; -webkit-user-drag: none; user-select: none; }
+.hroll__item.is-cover { object-fit: cover; object-position: 50% 0; }
+.hroll__fade { position: absolute; left: 0; right: 0; }
