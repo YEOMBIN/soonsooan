@@ -17,7 +17,7 @@
   var ref = pic.querySelector('img');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mq = window.matchMedia('(max-width: 767px)');
-  var V = '?v=20261203e';
+  var V = '?v=20261203f';
   var DIR = 'assets/img/banner/roll/';
 
   // 장비 이미지(피그마 PC 노드 크기, 1.5배 해상도 webp)
@@ -37,7 +37,7 @@
         { name: 'r2', dir: 1, top: 360, speed: 12, period: 369, startX: -14, items: [['vbeam',0,108,257], ['picoway',126,108,244], ['astrodome',233,111,276]] },
         { name: 'r3', dir: -1, top: 448, speed: 14, period: 616, startX: 8, items: [['ulthera',0,155,315], ['thermage',159,112,376], ['tune',272,149,319], ['vro',439,169,356]] } ],
       fades: [{ after: 0, top: 312, h: 150, css: 'linear-gradient(180deg, rgba(214,234,250,0) 0%, rgba(214,234,250,.7) 35%, rgba(214,234,250,.95) 62%, #d6eafa 100%)' }, // 피그마 430:2762: 1단 하단 옅게(뒤 장비가 살짝 비침)
-        { after: 1, top: 405, h: 295, css: 'linear-gradient(180deg, rgba(206,229,250,0) 0%, rgba(206,229,250,.75) 18%, rgba(206,229,250,.88) 40%, rgba(206,229,250,.9) 100%)' }] }
+        { after: 1, top: 390, h: 310, css: 'linear-gradient(180deg, rgba(206,229,250,0) 0%, rgba(206,229,250,.78) 18%, rgba(206,229,250,.96) 34%, #cee5fa 46%, #cee5fa 100%)' }] }
   };
 
   var root = document.createElement('div');
