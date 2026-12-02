@@ -650,3 +650,13 @@
 
 /* 2026-12-02 프리미엄 CTA 'VIEW MORE' 통일: 영문 대문자·자간·화살표 간격 */
 .pslide__cta { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; gap: .6em; }
+
+/* 2026-12-02 프리미엄 인증마크 레이어 (장비 이미지와 분리된 <img class="pslide__badge">)
+   위치·크기는 장비 이미지 기준 비율로 고정 — 써마지 '정품팁' 배지와 같은 자리(가로 70%·세로 70% 지점, 이미지 폭의 30%)
+   --ih: 장비 이미지 높이(무대 높이 대비 %). 장비별 미세 조정은 슬라이드에 --bx/--by/--bw 를 덮어쓰기 */
+.pslide__media { container-type: size; --ih: 92; --bx: .70; --by: .70; --bw: .30; }
+.pslide__media img.pslide__badge { left: calc(50% + (var(--bx) - .5) * var(--ih) * 1cqh * 1.18466); bottom: calc((1 - var(--by)) * var(--ih) * 1cqh); z-index: 1; width: calc(var(--bw) * var(--ih) * 1cqh * 1.18466); height: auto; transform: translate(-50%, 50%); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .pslide.swiper-slide-active .pslide__link:hover img.pslide__badge { transform: translate(-50%, 50%) scale(1.03); }
+}
+@media (max-width: 767px) { .pslide__media { --ih: 88; } }
