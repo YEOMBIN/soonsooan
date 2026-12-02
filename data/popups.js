@@ -30,8 +30,8 @@ window.SS_POPUPS = {
       "width": 572,
       "height": 572,
       "alt": "[순수안 보톡스 가이드 ④] 미간 보톡스 : 내천(川)자 주름 개선, 사나운 인상을 부드럽게, 부작용 방지까지 총정리",
-      "link": "https://soonsooan.co.kr/s_4_1/5687",
-      "newTab": true
+      "link": "pages/news/notice-5687.html",
+      "newTab": false
     },
     {
       "image": "assets/img/popup/popup-202612-schedule.webp?v=20261202b",

@@ -43,7 +43,12 @@ const PAGES = [
   ['기타', '이용약관', 'etc_1_2', 'pages/etc/terms.html'],
   ['기타', '로그인', 'login', 'pages/etc/login.html', '/index.php?mid=index&act=dispMemberLoginForm'],
   ...[5685, 5610, 5624, 5580, 5457].map(n => ['순수안 소식', '공지 ' + n, 's_4_1/' + n, 'pages/news/notice-' + n + '.html']),
+  // 2026-12-02 추가: 칼럼·공지 상세 전체(게시판 목록에 노출되는 글), 회원가입 화면
+  ...[5687, 5292, 5252, 5168, 4973, 4971, 4934, 4920, 4903, 4898, 4266, 4127, 2651].map(n => ['순수안 소식', '게시글 ' + n, 's_4_1/' + n, 'pages/news/notice-' + n + '.html']),
+  ['기타', '회원가입', 'signup', 'pages/etc/signup.html', '/index.php?mid=index&act=dispMemberSignUpForm'],
 ];
+// ONLY=pages/a.html,pages/b.html 로 실행하면 지정한 페이지만 복제 (이미 손본 페이지를 덮어쓰지 않게)
+const ONLY = (process.env.ONLY || '').split(',').map(x => x.trim()).filter(Boolean);
 const PAGE_BY_ID = Object.fromEntries(PAGES.map(p => [p[2], p[3]]));
 
 const TRACKER = /googletagmanager|gtag\(|google-analytics|googleadservices|doubleclick|wcs_do|wcslog|wcs\.naver|NaverAnalytics|fbq\(|connect\.facebook|facebook\.net|kakaoPixel|kakao_pixel|t1\.daumcdn\.net\/kas|adsbygoogle|criteo|channel\.io|ChannelIO|hotjar|beusable|acecounter|_AceGID|mixpanel|clarity\.ms|naver_trace|nlogger|tracker|tagmanager|adinsight|logger\.js/i;
@@ -226,9 +231,9 @@ async function processPage([menu, name, id, out, srcPath]) {
 }
 
 (async () => {
-  for (const p of PAGES) { await processPage(p); await sleep(200); }
+  for (const p of PAGES) { if (ONLY.length && !ONLY.includes(p[3])) continue; await processPage(p); await sleep(400); }
   fs.mkdirSync(path.join(SITE, 'data'), { recursive: true });
-  fs.writeFileSync(path.join(SITE, 'tools/clone-log.json'), JSON.stringify({ clonedAt: new Date().toISOString().slice(0, 10), pages: log, missingResources: missing }, null, 2));
+  fs.writeFileSync(path.join(SITE, ONLY.length ? 'tools/clone-log-partial.json' : 'tools/clone-log.json'), JSON.stringify({ clonedAt: new Date().toISOString().slice(0, 10), pages: log, missingResources: missing }, null, 2));
   console.log('resources', done.size, 'missing', missing.length);
   missing.slice(0, 30).forEach(m => console.log('  MISS', m));
 })();

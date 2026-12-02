@@ -358,6 +358,118 @@
       "status": "복제 완료",
       "dynamic": null,
       "note": "게시글 링크 13개는 목록 페이지로 연결 · 복제 범위 밖 내부 링크 11개 차단 · 입력 폼 포함 → 전송 차단"
+    },
+    {
+      "name": "게시글 5687 · [가시안] 공지사항 - [순수안 보톡스 가이드 ④] 미간 보톡스 : 내천",
+      "original": "https://soonsooan.co.kr/s_4_1/5687",
+      "local": "pages/news/notice-5687.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 5292 · [가시안] 공지사항 - [울쎄라피 프라임] 울쎄라 몇 샷 맞아야 효과 있",
+      "original": "https://soonsooan.co.kr/s_4_1/5292",
+      "local": "pages/news/notice-5292.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 5252 · [가시안] 공지사항 - 울쎄라 vs 써마지 차이점 완벽 비교: 내 피부엔",
+      "original": "https://soonsooan.co.kr/s_4_1/5252",
+      "local": "pages/news/notice-5252.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 5168 · [가시안] 공지사항 - [울쎄라피 프라임] 울쎄라 후 볼꺼짐과 볼패임, ",
+      "original": "https://soonsooan.co.kr/s_4_1/5168",
+      "local": "pages/news/notice-5168.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 4973 · [가시안] 공지사항 - [울쎄라피 프라임] 왜 사람마다 효과가 다를까? ",
+      "original": "https://soonsooan.co.kr/s_4_1/4973",
+      "local": "pages/news/notice-4973.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 4971 · [가시안] 공지사항 - [울쎄라피 프라임] 울쎄라 효과 얼마나 지속되나요",
+      "original": "https://soonsooan.co.kr/s_4_1/4971",
+      "local": "pages/news/notice-4971.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 4934 · [가시안] 공지사항 - [울쎄라피 프라임] 울쎄라 효과 언제 나타나요? ",
+      "original": "https://soonsooan.co.kr/s_4_1/4934",
+      "local": "pages/news/notice-4934.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 4920 · [가시안] 공지사항 - [울쎄라피 프라임] 울쎄라에 비해서 어떤 점이 업",
+      "original": "https://soonsooan.co.kr/s_4_1/4920",
+      "local": "pages/news/notice-4920.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 4903 · [가시안] 공지사항 - [울쎄라피 프라임] 울쎄라 리프팅, 초음파 리프팅",
+      "original": "https://soonsooan.co.kr/s_4_1/4903",
+      "local": "pages/news/notice-4903.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 4898 · [가시안] 공지사항 - 울쎄라피 프라임 (울쎄라2, 신형 울쎄라) 도입",
+      "original": "https://soonsooan.co.kr/s_4_1/4898",
+      "local": "pages/news/notice-4898.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 4266 · [가시안] 공지사항 - Approved as a Healthcare Pr",
+      "original": "https://soonsooan.co.kr/s_4_1/4266",
+      "local": "pages/news/notice-4266.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 4127 · [가시안] 공지사항 - PHA 물톡스필 신규 도입",
+      "original": "https://soonsooan.co.kr/s_4_1/4127",
+      "local": "pages/news/notice-4127.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "게시글 2651 · [가시안] 공지사항 - 높은 예방 효능의 대상포진 백신, 싱그릭스 도입",
+      "original": "https://soonsooan.co.kr/s_4_1/2651",
+      "local": "pages/news/notice-2651.html",
+      "status": "복제 완료",
+      "dynamic": null,
+      "note": "2026-12-02 추가 · 칼럼·공지 목록과 메인 소식에서 연결"
+    },
+    {
+      "name": "회원가입",
+      "original": "https://soonsooan.co.kr/index.php?mid=index&act=dispMemberSignUpForm",
+      "local": "pages/etc/signup.html",
+      "status": "복제 완료",
+      "dynamic": "회원가입 화면 모양만 복제. 입력값은 전송되지 않음",
+      "note": "2026-12-02 추가 · 입력 폼 포함 → 전송 차단"
     }
   ],
   "external": [
@@ -397,7 +509,8 @@
   "notIncluded": [
     "순수안 프리미엄 숨김 메뉴(뉴테라 리프팅 s_5_21, 브이빔 s_5_23 등 5개): 현재 메뉴에 없어 복제하지 않음 — 클릭 시 안내만 표시",
     "s_1_5: 메뉴에 없는 페이지 — 복제하지 않음",
-    "게시판 첨부파일 다운로드, 아이디/비밀번호 찾기, 회원가입: 서버 기능이라 차단"
+    "게시판 첨부파일 다운로드, 아이디/비밀번호 찾기: 서버 기능이라 차단 (회원가입은 화면만 복제, 전송 차단)",
+    "치료후기 게시글 상세: 운영 사이트에서도 비회원은 \"권한이 없습니다\"로 열람 불가 — 목록 화면만 복제"
   ],
   "missingResources": [
     "https://soonsooan.co.kr/layouts/main_layout/css/NotoSansCJKkr-Bold.eot (404)",
@@ -435,5 +548,6 @@
     "https://soonsooan.co.kr/layouts/main_layout/fonts/NotoSansKR-Black.woff2 (404)",
     "https://soonsooan.co.kr/layouts/main_layout/fonts/NotoSansKR-Black.woff (404)",
     "https://soonsooan.co.kr/layouts/main_layout/fonts/NotoSansKR-Black.otf (404)"
-  ]
+  ],
+  "commonLayout": "2026-12-02 전체 서브페이지 공통 레이아웃(헤더·GNB·모바일 메뉴·대표전화·푸터·퀵메뉴·TOP) 적용 — node tools/build-chrome.js (원본: index.html)"
 }
