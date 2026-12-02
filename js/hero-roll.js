@@ -17,7 +17,7 @@
   var ref = pic.querySelector('img');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mq = window.matchMedia('(max-width: 767px)');
-  var V = '?v=20261202s';
+  var V = '?v=20261202z';
   var DIR = 'assets/img/banner/roll/';
 
   // 장비 이미지(피그마 PC 노드 크기, 1.5배 해상도 webp)
@@ -27,14 +27,14 @@
   };
   // 레이아웃(디자인 단위): top = 프레임 위에서 행 위쪽, items = [이름, 묶음 안 x, 폭, 높이, (행 위쪽에서 내림)], period = 묶음 반복 간격, speed = 디자인 px/초
   var L = {
-    pc: { frameW: 1920, frameH: 1180, startX: { back: 108, front: 62 },
+    pc: { frameW: 1920, frameH: 1180, startX: { back: 108, front: 2 },
       back: { top: 508, speed: 22, period: 1756, items: [['vbeam', 0, 300, 714], ['picoway', 352, 300, 679], ['astrodome', 680, 307, 766], ['ldm', 986, 360, 699], ['dermashine', 1374, 330, 659, 13]] },
-      front: { top: 766, speed: 28, period: 1806, items: [['tune', 0, 349, 749], ['vro', 358, 396, 835], ['ulthera', 763, 363, 737], ['thermage', 1135, 263, 881], ['bella', 1407, 390, 582]] },
-      fade: { top: 739, h: 441, css: 'linear-gradient(180deg, rgba(255,255,255,0) 0%, #c8eafe 100%)' }, fit: 'fill' },
+      front: { top: 737, speed: 28, period: 1926, items: [['tune', 0, 373, 798], ['vro', 382, 422, 891], ['ulthera', 814, 387, 787], ['thermage', 1211, 280, 940], ['bella', 1501, 416, 621]] }, // 피그마 436:4827
+      fade: { top: 739, h: 441, css: 'linear-gradient(180deg, rgba(255,255,255,0) 0%, #c8eafe 89.6%, #c8eafe 100%)' }, fit: 'fill' }, // 피그마 412:2760 Rectangle 1 (후면 그룹과 전면 그룹 사이)
     m: { frameW: 390, frameH: 700, startX: { back: -185, front: 0 },
       back: { top: 265, speed: 12, period: 727, items: [['vbeam', 0, 140, 282], ['picoway', 136, 143, 282], ['astrodome', 275, 130, 282], ['ldm', 400, 175, 282], ['dermashine', 571, 160, 282]] },
       front: { top: 418, speed: 15, period: 816, items: [['tune', 0, 182, 282], ['vro', 178, 167, 282], ['ulthera', 340, 182, 282], ['thermage', 518, 117, 282], ['bella', 631, 189, 282]] },
-      fade: { top: 371, h: 329, css: 'linear-gradient(180deg, rgba(255,255,255,0) 0%, #a0d5fc 55%, #a0d5fc 100%)' }, fit: 'cover' }
+      fade: { top: 371, h: 329, css: 'linear-gradient(180deg, rgba(255,255,255,0) 0%, #a0d5fc 55%, #a0d5fc 100%)' }, fit: 'cover' } // 피그마 425:4620 Rectangle 2
   };
 
   var root = document.createElement('div');
@@ -63,9 +63,11 @@
     anims.forEach(function (a) { a.cancel(); }); anims = [];
     root.innerHTML = '';
     var frameTop = bottom - cfg.frameH * k, frameLeft = cx - cfg.frameW / 2 * k;
-    // 후면 1단 꼭대기가 CTA 버튼에 걸리지 않게(태블릿 등) 필요한 만큼만 아래로
+    // 후면 1단 꼭대기가 CTA 버튼과 겹치는 경우에만 필요한 만큼 아래로(피그마 좌표 우선)
     var btn = slide.querySelector('.hero__btn');
-    if (btn) { var hb = hero.getBoundingClientRect(), bb = btn.getBoundingClientRect(); var need = (bb.bottom - hb.top) + 12 - (frameTop + cfg.back.top * k); if (need > 0) frameTop += need; }
+    if (btn) { // 등장 모션(transform) 중 위치가 아니라 레이아웃 위치 기준
+      var by = btn.offsetHeight, el = btn; while (el && el !== hero) { by += el.offsetTop; el = el.offsetParent; }
+      if (el === hero) { var need = by + 12 * k - (frameTop + cfg.back.top * k); if (need > 0) frameTop += need; } }
     var fade = document.createElement('div'); fade.className = 'hroll__fade';
     fade.style.cssText = 'top:' + (frameTop + cfg.fade.top * k) + 'px;height:' + Math.max(cfg.fade.h * k, bottom - frameTop - cfg.fade.top * k) + 'px;background:' + cfg.fade.css;
     ['back', 'front'].forEach(function (name, i) {
@@ -76,7 +78,7 @@
       // 시작 위치: 피그마 배치(묶음 왼쪽 = startX)와 같게, 왼쪽 화면 밖까지 채우도록 주기 단위로 당김
       var x0 = frameLeft + cfg.startX[name] * k;
       x0 = Math.round(x0 - Math.ceil(x0 / P) * P); // x0 ≤ 0, 정수 px
-      var copies = Math.ceil((W - x0) / P) + 1; // 이동 중에도 오른쪽 끝까지 비지 않게 한 묶음 여유
+      var copies = Math.ceil((W - x0) / P) + 2; // 이동 중에도 오른쪽 끝까지 비지 않게 두 묶음 여유(묶음 폭이 화면 폭과 비슷할 때 대비)
       for (var c = 0; c < copies; c++) r.items.forEach(function (it) {
         var el = img(it[0], it[2], it[3], k, cfg.fit, c > 0);
         el.style.left = (c * P + Math.round(it[1] * k)) + 'px';

@@ -698,3 +698,9 @@
 .hroll__item { position: absolute; top: 0; display: block; max-width: none; object-fit: fill; -webkit-user-drag: none; user-select: none; }
 .hroll__item.is-cover { object-fit: cover; object-position: 50% 0; }
 .hroll__fade { position: absolute; left: 0; right: 0; }
+
+/* 2026-12-02 PC HERO 1번 카피 그룹(서브·메인 카피·버튼) 90px 위로 — 장비와 간격 확보, 헤더 아래 최소 여백 20px */
+@media (min-width: 1025px) {
+  .hero__slide--1 .hero__copy { margin-top: calc(var(--gnb-h) - 90 * var(--s)); }
+}
+
