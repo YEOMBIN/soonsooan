@@ -17,7 +17,7 @@
   var ref = pic.querySelector('img');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mq = window.matchMedia('(max-width: 767px)');
-  var V = '?v=20261203a';
+  var V = '?v=20261203b';
   var DIR = 'assets/img/banner/roll/';
 
   // 장비 이미지(피그마 PC 노드 크기, 1.5배 해상도 webp)
@@ -31,7 +31,7 @@
     pc: { frameW: 1920, frameH: 1180, fit: 'fill', rows: [
         { name: 'back', dir: -1, top: 508, speed: 22, period: 1756, startX: 108, items: [['vbeam', 0, 300, 714], ['picoway', 352, 300, 679], ['astrodome', 680, 307, 766], ['ldm', 986, 360, 699], ['dermashine', 1374, 330, 659, 13]] },
         { name: 'front', dir: 1, top: 672, speed: 28, period: 1926, startX: 2, items: [['tune', 0, 373, 798], ['vro', 382, 422, 891], ['ulthera', 814, 387, 787], ['thermage', 1211, 280, 940], ['bella', 1501, 416, 621]] } ], // 피그마 436:4827 배치, 앞줄 위로(737→672)
-      fades: [{ after: 0, top: 640, h: 540, css: 'linear-gradient(180deg, rgba(200,234,254,0) 0%, rgba(200,234,254,.9) 20%, #c8eafe 38%, #c8eafe 100%)' }] }, // 뒷줄 하단·바퀴를 덮는 진한 블루(앞줄 뒤에만)
+      fades: [{ after: 0, top: 690, h: 490, css: 'linear-gradient(180deg, rgba(200,234,254,0) 0%, rgba(200,234,254,.85) 30%, #c8eafe 52%, #c8eafe 100%)' }] }, // 뒷줄 하단·바퀴를 덮는 진한 블루(앞줄 뒤에만)
     m: { frameW: 390, frameH: 700, fit: 'fill', rows: [ // 피그마 430:2762 (3단)
         { name: 'r1', dir: -1, top: 262, speed: 10, period: 396, startX: 4, items: [['ldm',0,115,224], ['bella',134,133,199], ['dermashine',270,106,211]] },
         { name: 'r2', dir: 1, top: 360, speed: 12, period: 340, startX: -6, items: [['vbeam',0,108,257], ['picoway',100,108,244], ['astrodome',222,111,276]] },
