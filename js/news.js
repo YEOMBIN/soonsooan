@@ -1,6 +1,6 @@
 /* =========================================================
    02. 순수안 소식 (Figma V2 · 2026-11-20 최종)
-   탭: 공지사항 / 치료후기 / 칼럼
+   탭: 칼럼 / 유튜브 / 블로그 / 공지사항 (2026-12-02~, 기본 선택 칼럼)
    PC·태블릿: 가로 스크롤(드래그·휠·스크롤바) + 맨 끝 '자세히 보기' 카드
    모바일(≤767): 1행 가로 캐러셀(scroll-snap, 다음 카드 살짝 보임) + 하단 [이전 | 진행선 | 다음] + '자세히 보기' 버튼 (2026-11-21)
    썸네일: 정사각형 칸 안에 원본 비율 그대로(높이 기준, 크롭·변형 없음)
@@ -21,7 +21,7 @@
   var tabs = Array.from(section.querySelectorAll('[role="tab"]'));
   var mq = window.matchMedia('(max-width: 767px)');
   var MAX = 6;
-  var swiper = null, current = 'notice', busy = false;
+  var swiper = null, current = 'column', busy = false; // 2026-12-02 탭 순서 칼럼→유튜브→블로그→공지사항, 기본 칼럼
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ext(url) { return /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''; }

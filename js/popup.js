@@ -36,6 +36,7 @@
   var pop = document.createElement('div');
   pop.className = 'pop';
   pop.setAttribute('role', 'dialog');
+  pop.setAttribute('data-lenis-prevent', ''); // 2026-12-02: 팝업이 열려 Lenis가 멈춘 동안 터치(세로 성분 섞인 스와이프)를 Lenis가 preventDefault 하지 않게 → 모바일 가로 넘김 정상화. 뒤 페이지 스크롤은 아래 touchmove 처리로 계속 막음
   pop.setAttribute('aria-modal', 'true');
   pop.setAttribute('aria-label', '공지 팝업');
   pop.tabIndex = -1; // 열릴 때 팝업 자체에 포커스 (닫기 버튼에 테두리가 생기지 않게)

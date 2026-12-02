@@ -3,8 +3,10 @@
    순수안 소식 데이터 갱신 도구 — 공식 채널의 실제 최신 게시물로 data/feeds.js 를 다시 만듭니다.
    사용: soonsooan-site 폴더에서  node tools/update-feeds.js
    출처
-     - 공지사항: https://soonsooan.co.kr/s_4_1 (게시판 목록) — 고정 '공지' 글과 일반 글 모두 공지사항 (2026-11-21~)
-     - 칼럼: 자동 수집하지 않음. 직접 작성한 칼럼을 data/feeds.js 의 column.items 에 넣으면 그대로 유지됩니다
+     - 공지사항·칼럼: https://soonsooan.co.kr/s_4_1 (게시판 목록) — 2026-12-02~
+         · 칼럼     = 제목이 [순수안 보톡스 가이드]·[울쎄라피 프라임] 으로 시작하는 시리즈 글 (COLUMN_SERIES)
+         · 공지사항 = 그 외 글(휴진 안내·이벤트·도입 안내 등)
+       칼럼은 새로 수집한 시리즈 글과 기존 column.items 를 합쳐 유지(기존 글 삭제 안 함)
      - 블로그: https://rss.blog.naver.com/soonsooan.xml
      - 유튜브: https://www.youtube.com/feeds/videos.xml?channel_id=UCJyz6ST2HHb90yAJZ_Rt7SQ (@purelogue)
    썸네일은 assets/img/data/ 에 저장(이미 있으면 다시 받지 않음). 공지·칼럼 썸네일은 게시글 본문 첫 이미지.
@@ -35,15 +37,16 @@ async function saveImg(url, name, referer) {
   return 'assets/img/data/' + name;
 }
 
+const COLUMN_SERIES = /^\s*\[(순수안 보톡스 가이드|울쎄라피 프라임)/; // 칼럼으로 보낼 시리즈 머리말 — 새 시리즈는 여기에 추가
 async function board() {
   const html = await get('https://soonsooan.co.kr/s_4_1');
-  const notice = [];
+  const notice = [], column = [];
   for (const row of html.split('<tr').slice(1)) {
     const a = row.match(/href="https:\/\/soonsooan\.co\.kr\/s_4_1\/(\d+)"[^>]*>([\s\S]*?)<\/a>/);
     const d = row.match(/(\d{4}\.\d{2}\.\d{2})/);
     if (!a || !d) continue;
     const srl = a[1], title = dec(a[2].replace(/<[^>]+>/g, ''));
-    notice.push({ srl, title, date: d[1] }); // 고정 '공지'·일반 글 모두 공지사항
+    (COLUMN_SERIES.test(title) ? column : notice).push({ srl, title, date: d[1] });
   }
   const byDate = (x, y) => y.date.localeCompare(x.date);
   const pick = async (list, max) => {
@@ -66,7 +69,7 @@ async function board() {
     }
     return out;
   };
-  return { notice: await pick(notice, MAX * 2) };
+  return { notice: await pick(notice, MAX * 2), column: await pick(column, MAX * 2) };
 }
 
 async function blog() {
@@ -110,14 +113,18 @@ async function youtube() {
     if (items && items.length) { cats[key].items = items; report.push(`${label} ${items.length}건 갱신`); }
     else report.push(`${label}: 가져오지 못해 기존 데이터 유지`);
   };
-  try { const b = await board(); apply('notice', b.notice, '공지사항'); } catch (e) { report.push('공지사항 실패(기존 유지): ' + e.message); }
-  report.push('칼럼: 자동 수집 안 함(직접 작성분 ' + cats.column.items.length + '건 유지)');
+  try {
+    const b = await board(); apply('notice', b.notice, '공지사항');
+    const seen = new Set(b.column.map(i => i.source));   // 칼럼: 새 시리즈 글 + 기존 칼럼(목록 밖으로 밀려난 글 포함) 합쳐 최신순
+    const merged = b.column.concat(cats.column.items.filter(i => !seen.has(i.source))).sort((x, y) => y.date.localeCompare(x.date));
+    apply('column', merged, '칼럼');
+  } catch (e) { report.push('공지·칼럼 실패(기존 유지): ' + e.message); }
   try { apply('youtube', await youtube(), '유튜브'); } catch (e) { report.push('유튜브 실패(기존 유지): ' + e.message); }
   try { apply('blog', await blog(), '블로그'); } catch (e) { report.push('블로그 실패(기존 유지): ' + e.message); }
   F.updatedAt = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   F.version = Date.now().toString(36); // 썸네일 캐시 무효화용
-  F.note = '공식 채널(공지사항 게시판·네이버 블로그 RSS·유튜브 RSS)에서 tools/update-feeds.js 로 수집한 실제 게시물. 게시판 글은 모두 공지사항. 칼럼은 직접 작성해 column.items 에 추가. 탭 순서: 공지사항/유튜브/블로그/칼럼.';
-  const order = ['notice', 'youtube', 'blog', 'column', 'review'];
+  F.note = '공식 채널(공지사항 게시판·네이버 블로그 RSS·유튜브 RSS)에서 tools/update-feeds.js 로 수집한 실제 게시물. 게시판 글 중 [순수안 보톡스 가이드]·[울쎄라피 프라임] 시리즈는 칼럼, 나머지(휴진·이벤트·도입 안내 등)는 공지사항(2026-12-02~). 탭 순서: 칼럼/유튜브/블로그/공지사항.';
+  const order = ['column', 'youtube', 'blog', 'notice', 'review'];
   const sorted = {}; order.forEach(k => { if (cats[k]) sorted[k] = cats[k]; }); Object.keys(cats).forEach(k => { if (!sorted[k]) sorted[k] = cats[k]; });
   F.categories = sorted;
   fs.writeFileSync(DATA, '/* 순수안 소식 데이터 — node tools/update-feeds.js 로 갱신 (README 6장) */\nwindow.SS_FEEDS = ' + JSON.stringify(F, null, 2) + ';\n');

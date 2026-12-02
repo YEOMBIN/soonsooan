@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* 순수안 소식 하위 페이지를 data/feeds.js 와 맞춤 (node tools/sync-news-pages.js — update-feeds.js 다음에 실행)
    - pages/news/column.html : 칼럼 카드 목록 = feeds 의 column 항목(직접 작성한 칼럼, 최신순). 비어 있으면 '준비 중' 안내
-   - pages/news/notice.html : 게시판에 새로 올라온 글(목록에 없는 srl)을 일반 글 맨 앞에 추가 (기존 글·고정 공지는 그대로) */
+   - pages/news/notice.html : 게시판에 새로 올라온 공지 글(목록에 없는 srl)을 일반 글 맨 앞에 추가 (기존 글·고정 공지는 그대로)
+     칼럼 시리즈([순수안 보톡스 가이드]·[울쎄라피 프라임])는 공지사항 목록에 넣지 않음 (2026-12-02~) */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -29,7 +30,7 @@ fs.writeFileSync(colFile, col);
 // 공지사항(게시판 전체 목록): 새 글 추가
 const nFile = path.join(ROOT, 'pages', 'news', 'notice.html');
 let n = fs.readFileSync(nFile, 'utf8');
-const all = [...C.notice.items, ...C.column.items].map(it => ({ ...it, srl: (it.source || it.url).match(/(\d+)(\.html)?$/)[1] }));
+const all = C.notice.items.map(it => ({ ...it, srl: (it.source || it.url).match(/(\d+)(\.html)?$/)[1] }));
 const added = [];
 for (const it of all.sort((a, b) => b.date.localeCompare(a.date))) {
   if (n.includes('notice-' + it.srl + '.') || n.includes('s_4_1/' + it.srl + '"')) continue;

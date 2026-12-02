@@ -81,3 +81,7 @@ a.pop__link:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px;
 @media (prefers-reduced-motion: reduce) {
   .pop__dim, .pop__panel, .pop__close, .pop__item, .pop__item img, .pop__dot, .pop__x { transition: none; }
 }
+
+/* 2026-12-02 터치 기기: 팝업 띠는 가로 넘김만, 나머지 영역은 제스처 없음 → 팝업이 떠 있는 동안 뒤 페이지가 세로로 밀리지 않음 */
+.pop { touch-action: none; }
+.pop__list { touch-action: pan-x; }

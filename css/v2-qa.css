@@ -647,3 +647,6 @@
   .news.is-snap .news__more.btn-v2 { margin-top: 24px; }
 }
 @media (min-width: 768px) { .news__more-arrow { display: none; } }
+
+/* 2026-12-02 프리미엄 CTA 'VIEW MORE' 통일: 영문 대문자·자간·화살표 간격 */
+.pslide__cta { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; gap: .6em; }
