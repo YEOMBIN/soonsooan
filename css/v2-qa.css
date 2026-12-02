@@ -660,3 +660,16 @@
   .pslide.swiper-slide-active .pslide__link:hover img.pslide__badge { transform: translate(-50%, 50%) scale(1.03); }
 }
 @media (max-width: 767px) { .pslide__media { --ih: 88; } }
+
+/* 2026-12-02 쥬베룩 이미지 확대 축소(고화질 원본 없음 → 확대 줄여 선명도 확보): PC 118% → 100%, 모바일 112% → 96% */
+.pslide--juvelook .pslide__media img { height: 100%; }
+@media (max-width: 767px) { .pslide--juvelook .pslide__media img { height: 96%; } }
+
+/* 2026-12-02 정품 인증마크가 없는 장비·제품: 실제 브랜드 로고를 카드 왼쪽 위 여백에 작게 (장비 이미지를 가리지 않게)
+   로고별 가로세로비가 달라 높이로 시각 크기를 맞춤 (--lh, 무대 높이 대비 cqh) */
+.pslide__media img.pslide__logo { left: 6cqw; top: 7cqh; bottom: auto; z-index: 1; height: var(--lh, 6.5cqh); width: auto; transform: none; pointer-events: none; }
+.pslide__media img.pslide__logo--hollywood { --lh: 8.6cqh; }
+.pslide__media img.pslide__logo--juvelook { --lh: 4.6cqh; }
+@media (hover: hover) and (pointer: fine) {
+  .pslide.swiper-slide-active .pslide__link:hover img.pslide__logo { transform: none; }
+}
