@@ -673,3 +673,8 @@
 @media (hover: hover) and (pointer: fine) {
   .pslide.swiper-slide-active .pslide__link:hover img.pslide__logo { transform: none; }
 }
+
+/* 2026-12-02 쥬베룩 위로 올림: 원본이 병 아래가 잘린 컷이라 아래 끝은 배경으로 부드럽게 사라지게(mask) */
+.pslide--juvelook .pslide__media img:not(.pslide__logo) { bottom: 12cqh; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+.pslide__media img.pslide__logo--thermage { --lh: 10cqh; }
+.pslide__media img.pslide__logo--accent { --lh: 7.5cqh; }
