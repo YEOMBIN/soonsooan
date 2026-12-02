@@ -17,7 +17,7 @@
   var ref = pic.querySelector('img');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mq = window.matchMedia('(max-width: 767px)');
-  var V = '?v=20261203c';
+  var V = '?v=20261203d';
   var DIR = 'assets/img/banner/roll/';
 
   // 장비 이미지(피그마 PC 노드 크기, 1.5배 해상도 webp)
@@ -34,7 +34,7 @@
       fades: [{ after: 0, top: 690, h: 490, css: 'linear-gradient(180deg, rgba(200,234,254,0) 0%, rgba(200,234,254,.85) 30%, #c8eafe 52%, #c8eafe 100%)' }] }, // 뒷줄 하단·바퀴를 덮는 진한 블루(앞줄 뒤에만)
     m: { frameW: 390, frameH: 700, fit: 'fill', rows: [ // 피그마 430:2762 (3단)
         { name: 'r1', dir: -1, top: 262, speed: 10, period: 396, startX: 4, items: [['ldm',0,115,224], ['bella',134,133,199], ['dermashine',270,106,211]] },
-        { name: 'r2', dir: 1, top: 360, speed: 12, period: 340, startX: -6, items: [['vbeam',0,108,257], ['picoway',100,108,244], ['astrodome',222,111,276]] },
+        { name: 'r2', dir: 1, top: 360, speed: 12, period: 369, startX: -14, items: [['vbeam',0,108,257], ['picoway',131,108,244], ['astrodome',227,111,276]] },
         { name: 'r3', dir: -1, top: 448, speed: 14, period: 600, startX: 8, items: [['ulthera',0,155,315], ['thermage',148,112,376], ['tune',246,149,319], ['vro',424,169,356]] } ],
       fades: [{ after: 0, top: 312, h: 150, css: 'linear-gradient(180deg, rgba(214,234,250,0) 0%, rgba(214,234,250,.7) 35%, rgba(214,234,250,.95) 62%, #d6eafa 100%)' }, // 피그마 430:2762: 1단 하단 옅게(뒤 장비가 살짝 비침)
         { after: 1, top: 405, h: 295, css: 'linear-gradient(180deg, rgba(206,229,250,0) 0%, rgba(206,229,250,.75) 18%, rgba(206,229,250,.88) 40%, rgba(206,229,250,.9) 100%)' }] }
