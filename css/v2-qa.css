@@ -677,3 +677,4 @@
 /* 2026-12-02 쥬베룩: 병 전체가 보이는 원본(Figma 411:3014)으로 교체 → 다른 장비와 같은 기준(92%·모바일 88%, 아래 정렬) */
 .pslide--juvelook .pslide__media img:not(.pslide__logo) { height: 92%; }
 @media (max-width: 767px) { .pslide--juvelook .pslide__media img:not(.pslide__logo) { height: 88%; } }
+.pslide__media img.pslide__logo--ulthera { --lh: 8cqh; }
