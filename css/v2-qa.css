@@ -679,3 +679,8 @@
 @media (max-width: 767px) { .pslide--juvelook .pslide__media img:not(.pslide__logo) { height: 88%; } }
 .pslide__media img.pslide__logo--ulthera { --lh: 8cqh; }
 .pslide__media img.pslide__logo--vbeam { --lh: 4.4cqh; }
+
+/* 2026-12-02 대표상담전화 띠: 숫자 글꼴의 아래쪽 여백 때문에 글자가 위로 4~5px 떠 보이던 것 보정(실측 잉크 기준 상하·좌우 여백 일치) */
+.callbar > span { transform: translate(var(--cb-dx, -1.5px), var(--cb-dy, 4.5px)); }
+@media (max-width: 1024px) { .callbar { --cb-dy: 4px; --cb-dx: -1px; } }
+@media (max-width: 767px) { .callbar { --cb-dy: 2.5px; --cb-dx: -3px; } }
