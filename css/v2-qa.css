@@ -684,3 +684,8 @@
 .callbar > span { transform: translate(var(--cb-dx, -1.5px), var(--cb-dy, 4.5px)); }
 @media (max-width: 1024px) { .callbar { --cb-dy: 4px; --cb-dx: -1px; } }
 @media (max-width: 767px) { .callbar { --cb-dy: 2.5px; --cb-dx: -3px; } }
+
+/* 2026-12-02 모바일 시그니처 아코디언: 최종 높이 측정 순간에만 전환 끔(js/sig-accordion.js, 화면에 그려지지 않음) */
+@media (max-width: 767px) {
+  .tgrid.is-acc.is-measuring, .tgrid.is-acc.is-measuring *, .tgrid.is-acc.is-measuring *::before, .tgrid.is-acc.is-measuring *::after { transition: none !important; }
+}
