@@ -17,7 +17,7 @@
   var ref = pic.querySelector('img');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mq = window.matchMedia('(max-width: 767px)');
-  var V = '?v=20261202z';
+  var V = '?v=20261203a';
   var DIR = 'assets/img/banner/roll/';
 
   // 장비 이미지(피그마 PC 노드 크기, 1.5배 해상도 webp)
@@ -26,15 +26,18 @@
     tune: ['front-1-tune', '악센트프라임(튠페이스)'], vro: ['front-2-vro', '브이로 어드밴스'], ulthera: ['front-3-ulthera', '울쎄라피 프라임'], thermage: ['front-4-thermage', '써마지 FLX'], bella: ['front-5-bellasonic', '벨라소닉']
   };
   // 레이아웃(디자인 단위): top = 프레임 위에서 행 위쪽, items = [이름, 묶음 안 x, 폭, 높이, (행 위쪽에서 내림)], period = 묶음 반복 간격, speed = 디자인 px/초
+  // rows: 뒤 → 앞 순서(레이어 순서), dir -1 = 왼쪽으로 / +1 = 오른쪽으로. fades: 해당 행 바로 뒤(앞 행 아래)에 깔리는 그라데이션
   var L = {
-    pc: { frameW: 1920, frameH: 1180, startX: { back: 108, front: 2 },
-      back: { top: 508, speed: 22, period: 1756, items: [['vbeam', 0, 300, 714], ['picoway', 352, 300, 679], ['astrodome', 680, 307, 766], ['ldm', 986, 360, 699], ['dermashine', 1374, 330, 659, 13]] },
-      front: { top: 737, speed: 28, period: 1926, items: [['tune', 0, 373, 798], ['vro', 382, 422, 891], ['ulthera', 814, 387, 787], ['thermage', 1211, 280, 940], ['bella', 1501, 416, 621]] }, // 피그마 436:4827
-      fade: { top: 739, h: 441, css: 'linear-gradient(180deg, rgba(255,255,255,0) 0%, #c8eafe 89.6%, #c8eafe 100%)' }, fit: 'fill' }, // 피그마 412:2760 Rectangle 1 (후면 그룹과 전면 그룹 사이)
-    m: { frameW: 390, frameH: 700, startX: { back: -185, front: 0 },
-      back: { top: 265, speed: 12, period: 727, items: [['vbeam', 0, 140, 282], ['picoway', 136, 143, 282], ['astrodome', 275, 130, 282], ['ldm', 400, 175, 282], ['dermashine', 571, 160, 282]] },
-      front: { top: 418, speed: 15, period: 816, items: [['tune', 0, 182, 282], ['vro', 178, 167, 282], ['ulthera', 340, 182, 282], ['thermage', 518, 117, 282], ['bella', 631, 189, 282]] },
-      fade: { top: 371, h: 329, css: 'linear-gradient(180deg, rgba(255,255,255,0) 0%, #a0d5fc 55%, #a0d5fc 100%)' }, fit: 'cover' } // 피그마 425:4620 Rectangle 2
+    pc: { frameW: 1920, frameH: 1180, fit: 'fill', rows: [
+        { name: 'back', dir: -1, top: 508, speed: 22, period: 1756, startX: 108, items: [['vbeam', 0, 300, 714], ['picoway', 352, 300, 679], ['astrodome', 680, 307, 766], ['ldm', 986, 360, 699], ['dermashine', 1374, 330, 659, 13]] },
+        { name: 'front', dir: 1, top: 672, speed: 28, period: 1926, startX: 2, items: [['tune', 0, 373, 798], ['vro', 382, 422, 891], ['ulthera', 814, 387, 787], ['thermage', 1211, 280, 940], ['bella', 1501, 416, 621]] } ], // 피그마 436:4827 배치, 앞줄 위로(737→672)
+      fades: [{ after: 0, top: 640, h: 540, css: 'linear-gradient(180deg, rgba(200,234,254,0) 0%, rgba(200,234,254,.9) 20%, #c8eafe 38%, #c8eafe 100%)' }] }, // 뒷줄 하단·바퀴를 덮는 진한 블루(앞줄 뒤에만)
+    m: { frameW: 390, frameH: 700, fit: 'fill', rows: [ // 피그마 430:2762 (3단)
+        { name: 'r1', dir: -1, top: 262, speed: 10, period: 396, startX: 4, items: [['ldm',0,115,224], ['bella',134,133,199], ['dermashine',270,106,211]] },
+        { name: 'r2', dir: 1, top: 360, speed: 12, period: 340, startX: -6, items: [['vbeam',0,108,257], ['picoway',100,108,244], ['astrodome',222,111,276]] },
+        { name: 'r3', dir: -1, top: 448, speed: 14, period: 600, startX: 8, items: [['ulthera',0,155,315], ['thermage',148,112,376], ['tune',268,149,319], ['vro',424,169,356]] } ],
+      fades: [{ after: 0, top: 296, h: 404, css: 'linear-gradient(180deg, rgba(198,228,252,0) 0%, rgba(198,228,252,.95) 10%, #c6e4fc 14%, #c6e4fc 100%)' },
+        { after: 1, top: 390, h: 310, css: 'linear-gradient(180deg, rgba(190,224,251,0) 0%, rgba(190,224,251,.92) 16%, #bee0fb 24%, #bee0fb 100%)' }] }
   };
 
   var root = document.createElement('div');
@@ -67,22 +70,25 @@
     var btn = slide.querySelector('.hero__btn');
     if (btn) { // 등장 모션(transform) 중 위치가 아니라 레이아웃 위치 기준
       var by = btn.offsetHeight, el = btn; while (el && el !== hero) { by += el.offsetTop; el = el.offsetParent; }
-      if (el === hero) { var need = by + 12 * k - (frameTop + cfg.back.top * k); if (need > 0) frameTop += need; } }
-    var fade = document.createElement('div'); fade.className = 'hroll__fade';
-    fade.style.cssText = 'top:' + (frameTop + cfg.fade.top * k) + 'px;height:' + Math.max(cfg.fade.h * k, bottom - frameTop - cfg.fade.top * k) + 'px;background:' + cfg.fade.css;
-    ['back', 'front'].forEach(function (name, i) {
-      var r = cfg[name], P = Math.round(r.period * k); // 정수 px 주기 → 반복 지점에서 이미지가 같은 픽셀에 그려져 이음새가 보이지 않음
-      var row = document.createElement('div'); row.className = 'hroll__row hroll__row--' + name;
+      if (el === hero) { var need = by + 12 * k - (frameTop + cfg.rows[0].top * k); if (need > 0) frameTop += need; } }
+    var fadeOf = {};
+    cfg.fades.forEach(function (fd) {
+      var el = document.createElement('div'); el.className = 'hroll__fade';
+      el.style.cssText = 'top:' + (frameTop + fd.top * k) + 'px;height:' + (fd.h * k) + 'px;background:' + fd.css;
+      fadeOf[fd.after] = el;
+    });
+    cfg.rows.forEach(function (r, i) {
+      var P = Math.round(r.period * k); // 정수 px 주기 → 반복 지점 이음새 없음
+      var row = document.createElement('div'); row.className = 'hroll__row hroll__row--' + r.name;
       row.style.top = (frameTop + r.top * k) + 'px';
       var track = document.createElement('div'); track.className = 'hroll__track';
-      // 시작 위치: 피그마 배치(묶음 왼쪽 = startX)와 같게, 왼쪽 화면 밖까지 채우도록 주기 단위로 당김
-      var x0 = frameLeft + cfg.startX[name] * k;
-      x0 = Math.round(x0 - Math.ceil(x0 / P) * P); // x0 ≤ 0, 정수 px
-      var copies = Math.ceil((W - x0) / P) + 2; // 이동 중에도 오른쪽 끝까지 비지 않게 두 묶음 여유(묶음 폭이 화면 폭과 비슷할 때 대비)
+      var x0 = frameLeft + r.startX * k;
+      x0 = Math.round(x0 - Math.ceil(x0 / P) * P); // x0 ≤ 0
+      var copies = Math.ceil((W - x0) / P) + 2;
       for (var c = 0; c < copies; c++) r.items.forEach(function (it) {
-        var el = img(it[0], it[2], it[3], k, cfg.fit, c > 0);
+        var el = img(it[0], it[2], it[3], k, cfg.fit);
         el.style.left = (c * P + Math.round(it[1] * k)) + 'px';
-        if (it[4]) el.style.top = Math.round(it[4] * k) + 'px'; // 피그마에서 살짝 내려 둔 장비(더마샤인)
+        if (it[4]) el.style.top = Math.round(it[4] * k) + 'px';
         track.appendChild(el);
       });
       track.style.width = (copies * P) + 'px';
@@ -90,12 +96,10 @@
       row.style.height = (Math.max.apply(null, r.items.map(function (it) { return it[3]; })) * k) + 'px';
       row.appendChild(track);
       root.appendChild(row);
-      if (i === 0) root.appendChild(fade);
-      // 후면: 왼쪽으로(-P) / 전면: 오른쪽으로(+P, 시작을 한 주기 왼쪽에 두고 0까지)
-      var from = name === 'back' ? 0 : -P, to = name === 'back' ? -P : 0;
-      var dur = (P / (r.speed * k)) * 1000; // 실제 이동 거리 ÷ (디자인 속도 × 배율) → 화면 크기에 비례한 같은 체감 속도
-      var a = track.animate([{ transform: 'translate3d(' + from + 'px,0,0)' }, { transform: 'translate3d(' + to + 'px,0,0)' }], { duration: dur, iterations: Infinity, easing: 'linear' });
-      anims.push(a);
+      if (fadeOf[i]) root.appendChild(fadeOf[i]); // 다음(앞) 행 아래에만 깔림
+      var from = r.dir < 0 ? 0 : -P, to = r.dir < 0 ? -P : 0;
+      var dur = (P / (r.speed * k)) * 1000;
+      anims.push(track.animate([{ transform: 'translate3d(' + from + 'px,0,0)' }, { transform: 'translate3d(' + to + 'px,0,0)' }], { duration: dur, iterations: Infinity, easing: 'linear' }));
     });
     slide.classList.add('has-roll');
     sync();
