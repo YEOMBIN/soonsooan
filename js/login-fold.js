@@ -41,3 +41,17 @@
   window.addEventListener('resize', check, { passive: true });
   check();
 })();
+
+/* Contact Us 등장: 화면에 들어오면 한 번 부드럽게 나타남 */
+(function () {
+  'use strict';
+  var lb = document.querySelector('.lbrand');
+  if (!lb || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (lb.getBoundingClientRect().top < window.innerHeight * 0.85) return; // 처음부터 보이는 화면이면 그대로
+  lb.classList.add('reveal-ready');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { lb.classList.add('is-in'); io.disconnect(); } });
+  }, { rootMargin: '0px 0px -15% 0px' });
+  io.observe(lb);
+})();

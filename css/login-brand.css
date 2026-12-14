@@ -106,8 +106,11 @@ body { background: #fff; overflow-x: clip; }
    이미지 띠 371px(박스와 겹치지 않음) · 로그인 박스 650px / 여백 36px / 모서리 30px · 입력칸·버튼 48px · 글자 16px
    박스 아래 100px · Contact 섹션 479px(제목 45px, 설명 18px, 링크 18px 세로 나열). 태블릿·모바일은 그대로 */
 @media (min-width: 1025px) {
-  .xet-section { margin-top: 0 !important; margin-bottom: 0 !important; padding: 480px 20px 100px; }
-  .xet-section::before, .xet-section::after { top: 0; height: 371px; clip-path: none; }
+  .xet-section { margin-top: 0 !important; margin-bottom: 0 !important; padding: 231px 20px 150px; }
+  /* 이미지 띠 아래쪽을 리쥬베리처럼 완만한 타원 곡선으로 */
+  .xet-section::before, .xet-section::after { top: 0; height: 371px; clip-path: ellipse(120% 100% at 50% 0%); }
+  /* 띠 위로 140px 겹쳐 올라오는 흰 둥근 패널(750px · 모서리 30px) 안에 로그인 박스 */
+  .xet-section .xm { box-sizing: border-box; max-width: 750px; margin: 0 auto; padding: 249px 50px 100px; border-radius: 30px; background: #fff; }
   .xm .signin { max-width: 650px; padding: 64px 36px 36px; border-radius: 30px; }
   .xm .signin::before { width: 80px; height: 80px; top: -40px; }
   .xm .signin>.login-header h1 { font-size: 30px; }
@@ -143,4 +146,24 @@ html body { overflow: visible !important; overflow-x: clip !important; }
 @media (prefers-reduced-motion: reduce) {
   .fr-on .v2c .fr-footer { position: relative; }
   [data-fr-content] { opacity: 1 !important; transform: none !important; }
+}
+
+/* 2026-12-14 Contact Us: 스크롤해서 화면에 들어오면 문구·링크가 아래에서 부드럽게 떠오르며 나타남(js/login-fold.js 가 .is-in 표시) */
+.lbrand.reveal-ready .lbrand__inner > * { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1s ease-in-out, transform 1.1s cubic-bezier(.22, .61, .36, 1), color .9s ease-in-out; }
+.lbrand.reveal-ready.is-in .lbrand__inner > * { opacity: 1; transform: none; }
+.lbrand.reveal-ready.is-in .lbrand__inner > :nth-child(2) { transition-delay: .1s; }
+.lbrand.reveal-ready.is-in .lbrand__inner > :nth-child(3) { transition-delay: .2s; }
+.lbrand.reveal-ready.is-in .lbrand__inner > :nth-child(4) { transition-delay: .3s; }
+@media (prefers-reduced-motion: reduce) { .lbrand.reveal-ready .lbrand__inner > * { opacity: 1; transform: none; transition: none; } }
+
+/* 2026-12-14 PC: 리쥬베리 구성 — 흰 둥근 패널(은은한 그림자) 윗변에 순수안 심볼, 패널 안 제목 아래 테두리만 있는 로그인 박스 */
+@media (min-width: 1025px) {
+  .xet-section .xm { position: relative; box-shadow: 0 16px 50px rgba(20, 72, 149, .09); }
+  .xet-section .xm::before { content: ""; position: absolute; left: 50%; top: -50px; width: 100px; height: 100px; transform: translateX(-50%); border-radius: 50%; background: #fff url('../assets/img/icon/apple-touch-icon.png') center / 72px no-repeat; box-shadow: 0 10px 30px rgba(20, 72, 149, .16); }
+  .xet-section .xm .signin { position: relative; border: 1px solid #dfe8f1 !important; box-shadow: 0 6px 22px rgba(20, 72, 149, .05); padding: 36px; }
+  .xm .signin::before { display: none !important; }
+  .xm .signin>.login-header { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 26px; }
+  .xm .signin>.login-header h1 { font-size: 30px; font-weight: 600; color: #0b2547; }
+  .xm .signin>.login-header::after { font-size: 15px; }
+  .xm .signin>.login-body { padding-top: 0; }
 }
