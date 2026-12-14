@@ -182,3 +182,8 @@ html body { overflow: visible !important; overflow-x: clip !important; }
   .lbrand.is-light .lbrand__links a:hover { border-color: #144895; background: #144895 !important; color: #fff; }
   .lbrand.is-light .lbrand__links a:hover b { color: #fff; }
 }
+/* 2026-12-14 PC: 로고를 「로그인」 글자 위로 */
+@media (min-width: 1025px) {
+  .xm .signin>.login-header h1 { flex-direction: column; gap: 14px; }
+  .xm .signin>.login-header h1::before { width: 200px; height: 48px; }
+}
