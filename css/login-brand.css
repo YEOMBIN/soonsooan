@@ -197,13 +197,11 @@ html body { overflow: visible !important; overflow-x: clip !important; }
   .xm .signin>.login-header h1::before { width: 187px; height: 63px; background-size: 260px auto; }
 }
 
-/* 2026-12-14 로그인 영역 하단 흐르는 영문 띠(메인 의료진 소개 아래 띠와 같은 글꼴·색). PC 전용, 태블릿·모바일은 숨김 */
-.lmarq { display: none; }
-@media (min-width: 1025px) {
-  .xet-section { padding-bottom: 90px; }
-  .lmarq { display: block; position: relative; z-index: 2; overflow: hidden; padding: 34px 0 40px; background: linear-gradient(180deg, #fff 0%, #e6f3fc 100%); }
-  .lmarq::before { content: ""; position: absolute; inset: 0; background: url('../assets/img/news/news-head-bg.jpg') center 70% / cover no-repeat; opacity: .18; pointer-events: none; }
-  .lmarq__track { position: relative; display: flex; align-items: center; width: max-content; will-change: transform; }
-  .lmarq__track span { flex: none; font-family: 'KMU80', 'Times New Roman', serif; font-size: 64px; line-height: 1.2; white-space: nowrap; color: #a8d8f5; }
-  .lmarq__track i { flex: none; padding: 0 56px; font-style: normal; font-family: 'KMU80', 'Times New Roman', serif; font-size: 40px; color: #a8d8f5; }
-}
+/* 2026-12-14 Contact Us 섹션 위쪽 안에서 흐르는 영문 'SOONSOOAN DERMATOLOGY'(반투명 흰색). 진한 블루일 땐 흰색, 연한 배경으로 바뀌면 하늘색 */
+.lmarq { position: absolute; z-index: 0; left: 0; right: 0; top: 26px; overflow: hidden; pointer-events: none; }
+.lmarq__track { display: flex; align-items: center; width: max-content; will-change: transform; }
+.lmarq__track span { flex: none; font-family: 'KMU80', 'Times New Roman', serif; font-size: 64px; line-height: 1.2; white-space: nowrap; color: rgba(255, 255, 255, .16); transition: color .9s ease-in-out; }
+.lmarq__track i { flex: none; padding: 0 56px; font-style: normal; font-family: 'KMU80', 'Times New Roman', serif; font-size: 40px; color: rgba(255, 255, 255, .16); transition: color .9s ease-in-out; }
+.lbrand.is-light .lmarq__track span, .lbrand.is-light .lmarq__track i { color: rgba(46, 143, 214, .16); }
+.lbrand__inner { position: relative; z-index: 1; }
+@media (max-width: 1024px) { .lmarq { display: none; } } /* PC 전용 */
