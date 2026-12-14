@@ -83,3 +83,6 @@ body { background: #fff; overflow-x: clip; }
   .xet-section::before, .xet-section::after { height: 270px; }
 }
 .xm .signin>.login-header::after { word-break: keep-all; line-height: 1.55; }
+/* 2026-12-14 상단 이미지 띠를 더 은은하게: 원본 색 그대로, 흰색을 덮어 농도만 낮춤 */
+.xet-section::before { background-color: #eaf4fb; opacity: .7; }
+.xet-section::after { background: linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .35) 55%, rgba(255, 255, 255, .6) 100%); }
