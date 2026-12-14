@@ -191,3 +191,8 @@ html body { overflow: visible !important; overflow-x: clip !important; }
 @media (min-width: 1025px) {
   .xm .signin>.login-header h1::before { width: 144px; height: 49px; background-size: 200px auto; background-position: right center; }
 }
+/* 2026-12-14 PC: 글자 로고 크게(1.3배) */
+@media (min-width: 1025px) {
+  .xm .signin>.login-header h1 { gap: 16px; }
+  .xm .signin>.login-header h1::before { width: 187px; height: 63px; background-size: 260px auto; }
+}
