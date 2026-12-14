@@ -718,8 +718,8 @@
 }
 
 /* 2026-12-14 쥬베룩 정품 인증마크(바임 인증 패널, 세로형) — 병 오른쪽 아래 빈 자리에 작게 */
-.pslide--juvelook .pslide__media { --bx: .88; --by: .148; --bw: .19; }
-@media (max-width: 767px) { .pslide--juvelook .pslide__media { --bx: .88; --by: .08; --bw: .16; } }
+.pslide--juvelook .pslide__media { --bx: .80; --by: .70; --bw: .30; }
+@media (max-width: 767px) { .pslide--juvelook .pslide__media { --bx: .80; --by: .70; --bw: .30; } }
 
 /* 2026-12-14 태블릿·모바일: SPECIALIST(01) 카드를 펼쳤을 때 피부과 전문의 로고를 오른쪽 위에 표시 (PC 변경 없음) */
 @media (max-width: 1024px) {
