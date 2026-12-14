@@ -205,3 +205,15 @@ html body { overflow: visible !important; overflow-x: clip !important; }
 .lbrand.is-light .lmarq__track span, .lbrand.is-light .lmarq__track i { color: rgba(46, 143, 214, .16); }
 .lbrand__inner { position: relative; z-index: 1; }
 @media (max-width: 1024px) { .lmarq { display: none; } } /* PC 전용 */
+
+/* 2026-12-14 PC: 제목을 로고 이미지 대신 글자로 — 영문 서브(SOONSOOAN DERMATOLOGY) + 「순수안피부과 로그인」. 태블릿·모바일은 기존 「로그인」 그대로 */
+.login-eyebrow, .login-brandname { display: none; }
+@media (min-width: 1025px) {
+  .xm .signin>.login-header h1::before { content: none; display: none; }
+  .xm .signin>.login-header h1 { display: block; font-size: 32px; font-weight: 700; line-height: 1.35; color: #0b2547; }
+  .xm .signin>.login-header h1 .login-brandname { display: inline; color: #144895; }
+  .xm .signin>.login-header .login-eyebrow { display: block; margin: 0 0 8px; font-family: 'KMU80', 'Times New Roman', serif; font-size: 17px; letter-spacing: .08em; color: #2e8fd6; }
+}
+/* 2026-12-14 PC: 스크롤해서 푸터가 드러나기 시작하면(.is-light) 롤링 영문은 부드럽게 사라짐 */
+.lmarq { transition: opacity .9s ease-in-out; }
+.lbrand.is-light .lmarq { opacity: 0; }
