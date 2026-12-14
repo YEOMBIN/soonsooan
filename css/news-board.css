@@ -182,3 +182,10 @@
   .snews__table td { height: auto; }
 }
 .snews:not(.is-view-list) .snews__table { display: none !important; }
+
+/* 2026-12-14 갤러리: 1:1(1080×1080 비율) 카드 박스 안에 썸네일 전체를 맞춰 표시.
+   가로·세로가 모자란 이미지는 잘리지 않고 박스 안에 가운데 정렬, 남는 부분은 박스 바탕색 */
+.snews__grid .snews__thumb { aspect-ratio: 1 / 1; width: 100%; background: #f3f7fb; border: 1px solid #e3ecf4; border-radius: 14px; overflow: hidden; }
+.snews__grid .snews__thumb img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; border-radius: 0; }
+.snews__grid .snews__thumb--empty { background: #fff; }
+.snews__grid .snews__thumb--empty img { object-fit: cover; }
