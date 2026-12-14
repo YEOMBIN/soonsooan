@@ -189,3 +189,22 @@
 .snews__grid .snews__thumb img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; border-radius: 0; }
 .snews__grid .snews__thumb--empty { background: #fff; }
 .snews__grid .snews__thumb--empty img { object-fit: cover; }
+
+/* 2026-12-14 제목 영역(News & Notice · 순수안 소식 · 탭)에만 은은한 배경 이미지
+   이미지는 원본 색 그대로(필터 없음) 투명도만 낮추고, 글자 쪽(왼쪽)과 아래쪽은 흰색 그라데이션으로 덮어 가독성 유지 */
+.snews { --snews-pt: 120px; overflow-x: clip; }
+.snews__head { position: relative; isolation: isolate; padding-bottom: 48px; }
+.snews__head::before, .snews__head::after { content: ""; position: absolute; z-index: -1; top: calc(-1 * var(--snews-pt)); bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none; }
+.snews__head::before { background: url('../assets/img/news/news-head-bg.jpg') center 60% / cover no-repeat; opacity: .5; }
+.snews__head::after {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0) 55%, #fff 100%),
+    linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.82) 34%, rgba(255,255,255,.5) 62%, rgba(255,255,255,.28) 100%);
+}
+@media (max-width: 1440px) { .snews { --snews-pt: 100px; } }
+@media (max-width: 1024px) {
+  .snews { --snews-pt: 72px; }
+  .snews__head { padding-bottom: 36px; }
+  .snews__head::after { background: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.72) 60%, #fff 100%); }
+}
+@media (max-width: 599px) { .snews { --snews-pt: 48px; } .snews__head { padding-bottom: 28px; } }
