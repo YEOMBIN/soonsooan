@@ -122,9 +122,9 @@ _old-2026-10-13/            이전 시안 백업 (이번 가시안과 무관)
 
 ```
 node tools/update-feeds.js      # 공지사항(soonsooan.co.kr/s_4_1 게시판 전체) · 블로그 RSS · 유튜브 RSS 수집
-node tools/sync-news-pages.js   # 하위 페이지(column.html 목록, notice.html 새 글)를 같은 데이터로 맞춤
+node tools/build-board.js       # 칼럼·공지사항 목록 페이지 + 메인 탭을 data/board.json 으로 다시 만듦 (update-feeds.js 가 끝에 자동 실행)
 ```
-- 칼럼 = 게시판(s_4_1) 글 중 제목이 `[순수안 보톡스 가이드]`·`[울쎄라피 프라임]`으로 시작하는 시리즈 (2026-12-02~, 클라이언트 요청). 새 시리즈는 `tools/update-feeds.js`의 `COLUMN_SERIES`에 머리말을 추가. 기존 칼럼 글은 삭제하지 않고 새 글과 합쳐 유지
+- 칼럼·공지 분류 = `data/board.json` (2026-12-14 공지사항 게시판 전수조사: 전체 98건 → 칼럼 53 / 공지 유지 40 / 확인 필요 5, 확인 필요 글은 확정 전까지 공지사항 목록). 글을 복제하지 않고 한 게시판을 분류로 나눠 보여 주는 구조이며, 정식 적용 시 XE 분류(category)로 같은 값을 지정 → `docs/xe-column-board/`. 분류를 바꾸려면 board.json 의 category 만 고친 뒤 `node tools/build-board.js`
 - 공지사항 = 그 외 게시판 글(휴진 안내·이벤트·도입 안내 등). 칼럼 시리즈는 `notice.html` 목록에 넣지 않음
 - 썸네일은 `assets/img/data/`에 저장(png/jpg로 받음 → 필요하면 webp로 변환하면 다음 실행부터 webp 사용)
 - 가져오지 못한 카테고리는 기존 데이터를 그대로 둡니다. 임의 데이터는 만들지 않습니다.

@@ -4,9 +4,7 @@
    사용: soonsooan-site 폴더에서  node tools/update-feeds.js
    출처
      - 공지사항·칼럼: https://soonsooan.co.kr/s_4_1 (게시판 목록) — 2026-12-02~
-         · 칼럼     = 제목이 [순수안 보톡스 가이드]·[울쎄라피 프라임] 으로 시작하는 시리즈 글 (COLUMN_SERIES)
-         · 공지사항 = 그 외 글(휴진 안내·이벤트·도입 안내 등)
-       칼럼은 새로 수집한 시리즈 글과 기존 column.items 를 합쳐 유지(기존 글 삭제 안 함)
+         · 글별 분류는 data/board.json (전수조사 2026-12-14: 칼럼 53 / 공지 40 / 확인 필요 5). 새 글만 추가, 목록 화면은 tools/build-board.js
      - 블로그: https://rss.blog.naver.com/soonsooan.xml
      - 유튜브: https://www.youtube.com/feeds/videos.xml?channel_id=UCJyz6ST2HHb90yAJZ_Rt7SQ (@purelogue)
    썸네일은 assets/img/data/ 에 저장(이미 있으면 다시 받지 않음). 공지·칼럼 썸네일은 게시글 본문 첫 이미지.
@@ -37,39 +35,30 @@ async function saveImg(url, name, referer) {
   return 'assets/img/data/' + name;
 }
 
-const COLUMN_SERIES = /^\s*\[(순수안 보톡스 가이드|울쎄라피 프라임)/; // 칼럼으로 보낼 시리즈 머리말 — 새 시리즈는 여기에 추가
+const COLUMN_SERIES = /^\s*\[(순수안 보톡스 가이드|울쎄라피 프라임|안면홍조\/주사|써마지 |쥬베룩|메디컬 화이트닝|젊어지는 보톡스)/; // 새 글 기본 분류(시안 미리보기용). 정식 적용 후에는 XE 분류가 기준
+const BOARD = path.join(ROOT, 'data', 'board.json');
+// 2026-12-14~ 게시판 1페이지에서 data/board.json 에 없는 새 글만 추가(기존 글의 분류는 그대로). 목록 화면·메인 탭은 tools/build-board.js 가 만듦
 async function board() {
+  const B = JSON.parse(fs.readFileSync(BOARD, 'utf8'));
+  const known = new Set(B.posts.map(p => String(p.srl)).concat((B.hiddenOnList || []).map(p => String(p.srl))));
   const html = await get('https://soonsooan.co.kr/s_4_1');
-  const notice = [], column = [];
+  const added = [];
   for (const row of html.split('<tr').slice(1)) {
     const a = row.match(/href="https:\/\/soonsooan\.co\.kr\/s_4_1\/(\d+)"[^>]*>([\s\S]*?)<\/a>/);
-    const d = row.match(/(\d{4}\.\d{2}\.\d{2})/);
-    if (!a || !d) continue;
+    if (!a || known.has(a[1])) continue;
     const srl = a[1], title = dec(a[2].replace(/<[^>]+>/g, ''));
-    (COLUMN_SERIES.test(title) ? column : notice).push({ srl, title, date: d[1] });
+    const post = await get('https://soonsooan.co.kr/s_4_1/' + srl);
+    const d = post.match(/(\d{4}\.\d{2}\.\d{2}) \d{2}:\d{2}/);
+    const body = post.split('xe_content')[1] || '';
+    const m = body.match(/<img[^>]+src="([^"]+)"/);
+    let thumb = null;
+    if (m) { const u = m[1].startsWith('http') ? m[1] : 'https://soonsooan.co.kr' + m[1]; thumb = await saveImg(u, 'notice-' + srl + path.extname(u.split('?')[0])); }
+    B.posts.push({ srl: +srl, title, date: d ? d[1] : '', pinned: /class="notice"/.test(row), category: COLUMN_SERIES.test(title) ? 'column' : 'notice', thumb, w: 800, h: 800, local: false });
+    known.add(srl); added.push(srl);
   }
-  const byDate = (x, y) => y.date.localeCompare(x.date);
-  const pick = async (list, max) => {
-    const out = [];
-    for (const p of list.sort(byDate).slice(0, max)) {
-      let thumb = null;
-      for (const ext of ['webp', 'jpg', 'png']) {
-        for (const base of ['assets/img/news/notice-' + p.srl, 'assets/img/data/notice-' + p.srl, 'assets/img/news/news-' + p.srl]) {
-          if (!thumb && fs.existsSync(path.join(ROOT, base + '.' + ext))) thumb = base + '.' + ext;
-        }
-      }
-      if (!thumb) {
-        const post = await get('https://soonsooan.co.kr/s_4_1/' + p.srl);
-        const body = post.split('xe_content')[1] || '';
-        const m = body.match(/<img[^>]+src="([^"]+)"/);
-        if (m) { const u = m[1].startsWith('http') ? m[1] : 'https://soonsooan.co.kr' + m[1]; thumb = await saveImg(u, 'notice-' + p.srl + path.extname(u.split('?')[0])); }
-      }
-      if (!thumb) continue; // 대표 이미지가 없으면 넣지 않음
-      out.push({ title: p.title, date: p.date, url: LOCAL_POSTS.has(p.srl) ? 'pages/news/notice-' + p.srl + '.html' : 'https://soonsooan.co.kr/s_4_1/' + p.srl, source: 'https://soonsooan.co.kr/s_4_1/' + p.srl, thumb });
-    }
-    return out;
-  };
-  return { notice: await pick(notice, MAX * 2), column: await pick(column, MAX * 2) };
+  B.posts.sort((x, y) => y.srl - x.srl);
+  fs.writeFileSync(BOARD, JSON.stringify(B, null, 1));
+  return added;
 }
 
 async function blog() {
@@ -114,10 +103,7 @@ async function youtube() {
     else report.push(`${label}: 가져오지 못해 기존 데이터 유지`);
   };
   try {
-    const b = await board(); apply('notice', b.notice, '공지사항');
-    const seen = new Set(b.column.map(i => i.source));   // 칼럼: 새 시리즈 글 + 기존 칼럼(목록 밖으로 밀려난 글 포함) 합쳐 최신순
-    const merged = b.column.concat(cats.column.items.filter(i => !seen.has(i.source))).sort((x, y) => y.date.localeCompare(x.date));
-    apply('column', merged, '칼럼');
+    const added = await board(); report.push('게시판 새 글 ' + (added.length ? added.join(',') : '없음') + ' (data/board.json)');
   } catch (e) { report.push('공지·칼럼 실패(기존 유지): ' + e.message); }
   try { apply('youtube', await youtube(), '유튜브'); } catch (e) { report.push('유튜브 실패(기존 유지): ' + e.message); }
   try { apply('blog', await blog(), '블로그'); } catch (e) { report.push('블로그 실패(기존 유지): ' + e.message); }
@@ -129,4 +115,5 @@ async function youtube() {
   F.categories = sorted;
   fs.writeFileSync(DATA, '/* 순수안 소식 데이터 — node tools/update-feeds.js 로 갱신 (README 6장) */\nwindow.SS_FEEDS = ' + JSON.stringify(F, null, 2) + ';\n');
   console.log(report.join('\n'));
+  require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'build-board.js')], { stdio: 'inherit' }); // 칼럼·공지 목록 + 메인 탭
 })();

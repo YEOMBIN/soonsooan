@@ -44,46 +44,11 @@ window.SS_FEEDS = {
           "thumb": "assets/img/news/notice-5292.webp"
         },
         {
-          "title": "[울쎄라피 프라임] 울쎄라 후 볼꺼짐과 볼패임, 원인과 예방법과 해결책까지 총정리",
-          "date": "2026.05.11",
-          "url": "pages/news/notice-5168.html",
-          "source": "https://soonsooan.co.kr/s_4_1/5168",
-          "thumb": "assets/img/news/notice-5168.webp"
-        },
-        {
-          "title": "[울쎄라피 프라임] 왜 사람마다 효과가 다를까? 만족도를 결정 짓는 4가지 핵심 요인",
-          "date": "2026.04.03",
-          "url": "pages/news/notice-4973.html",
-          "source": "https://soonsooan.co.kr/s_4_1/4973",
-          "thumb": "assets/img/news/notice-4973.webp"
-        },
-        {
-          "title": "[울쎄라피 프라임] 울쎄라 효과 얼마나 지속되나요? 울쎄라 효과 오래 유지하는 꿀팁",
-          "date": "2026.03.18",
-          "url": "pages/news/notice-4971.html",
-          "source": "https://soonsooan.co.kr/s_4_1/4971",
-          "thumb": "assets/img/news/notice-4971.webp"
-        },
-        {
-          "title": "[울쎄라피 프라임] 울쎄라 효과 언제 나타나요? 원리를 알면 바로 이해되는 울쎄라 시술 직후 효과 보는 법",
-          "date": "2026.02.23",
-          "url": "pages/news/notice-4934.html",
-          "source": "https://soonsooan.co.kr/s_4_1/4934",
-          "thumb": "assets/img/news/notice-4934.webp"
-        },
-        {
-          "title": "[울쎄라피 프라임] 울쎄라에 비해서 어떤 점이 업그레이드 되었나요?",
-          "date": "2026.01.26",
-          "url": "pages/news/notice-4920.html",
-          "source": "https://soonsooan.co.kr/s_4_1/4920",
-          "thumb": "assets/img/news/notice-4920.webp"
-        },
-        {
-          "title": "[울쎄라피 프라임] 울쎄라 리프팅, 초음파 리프팅이란? 어떤 효과가 있나요?",
-          "date": "2026.01.19",
-          "url": "pages/news/notice-4903.html",
-          "source": "https://soonsooan.co.kr/s_4_1/4903",
-          "thumb": "assets/img/news/notice-4903.webp"
+          "title": "울쎄라 vs 써마지 차이점 완벽 비교: 내 피부엔 어떤 리프팅이 맞을까?",
+          "date": "2026.06.04",
+          "url": "pages/news/notice-5252.html",
+          "source": "https://soonsooan.co.kr/s_4_1/5252",
+          "thumb": "assets/img/news/notice-5252.webp"
         }
       ]
     },
@@ -186,13 +151,6 @@ window.SS_FEEDS = {
           "thumb": "assets/img/news/notice-5624.webp"
         },
         {
-          "title": "울쎄라 vs 써마지 차이점 완벽 비교: 내 피부엔 어떤 리프팅이 맞을까?",
-          "date": "2026.06.04",
-          "url": "pages/news/notice-5252.html",
-          "source": "https://soonsooan.co.kr/s_4_1/5252",
-          "thumb": "assets/img/news/notice-5252.webp"
-        },
-        {
           "title": "울쎄라피 프라임 (울쎄라2, 신형 울쎄라) 도입",
           "date": "2026.01.14",
           "url": "pages/news/notice-4898.html",
@@ -214,11 +172,18 @@ window.SS_FEEDS = {
           "thumb": "assets/img/news/notice-4127.webp"
         },
         {
-          "title": "높은 예방 효능의 대상포진 백신, 싱그릭스 도입",
-          "date": "2022.12.21",
-          "url": "pages/news/notice-2651.html",
-          "source": "https://soonsooan.co.kr/s_4_1/2651",
-          "thumb": "assets/img/news/notice-2651.webp"
+          "title": "LDM MED Tri 신규 도입",
+          "date": "2025.05.10",
+          "url": "https://soonsooan.co.kr/s_4_1/4090",
+          "source": "https://soonsooan.co.kr/s_4_1/4090",
+          "thumb": "assets/img/board/4090.jpg"
+        },
+        {
+          "title": "[메디컬 화이트닝] 벨라소닉 미백 관리",
+          "date": "2025.02.20",
+          "url": "https://soonsooan.co.kr/s_4_1/3941",
+          "source": "https://soonsooan.co.kr/s_4_1/3941",
+          "thumb": "assets/img/board/3941.jpg"
         }
       ]
     },
