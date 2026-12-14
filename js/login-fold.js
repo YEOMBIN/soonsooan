@@ -55,3 +55,31 @@
   }, { rootMargin: '0px 0px -15% 0px' });
   io.observe(lb);
 })();
+
+/* 로그인 영역 하단 영문 띠: 메인(js/marquee.js)과 같은 속도로 오른쪽으로 끊김 없이 흐름. 화면 밖·동작 줄이기 설정이면 멈춤 */
+(function () {
+  'use strict';
+  var track = document.querySelector('.lmarq__track');
+  if (!track) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.from(track.children).forEach(function (n) { track.appendChild(n.cloneNode(true)); });
+  var w = 0, x = 0, last = 0, visible = false;
+  function measure() { w = track.scrollWidth / 2; if (x <= -w || x > 0) x = -w / 2; }
+  measure(); x = -w / 2;
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  function speed() { return (70 * Math.min(1, window.innerWidth / 1920) + 18) * 0.6; }
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
+    last = t;
+    if (!visible || document.hidden || reduce || !w) return;
+    x += speed() * dt;
+    if (x >= 0) x -= w;
+    track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+  }
+  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { rootMargin: '100px 0px' }).observe(track.parentNode);
+  if (!reduce) track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+  requestAnimationFrame(frame);
+})();
