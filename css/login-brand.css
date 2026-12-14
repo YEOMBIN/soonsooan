@@ -102,30 +102,33 @@ body { background: #fff; overflow-x: clip; }
 .lbrand__links img[src*="icon-pin"] { padding: 7px 9px; object-fit: contain; }
 @media (prefers-reduced-motion: reduce) { .lbrand::before, .lbrand__eyebrow, .lbrand__title, .lbrand__desc { transition: none; } }
 
-/* 2026-12-14 PC: 로그인 화면 첫 화면에 Contact Us까지 모두 보이도록 세로 간격 압축.
-   대표전화·푸터는 첫 화면 아래(스크롤해야 보임). 태블릿·모바일은 그대로 */
+/* 2026-12-14 PC: 리쥬베리(rejuberry.com/login) 로그인 페이지와 같은 크기 (1920px 기준 실측)
+   이미지 띠 371px(박스와 겹치지 않음) · 로그인 박스 650px / 여백 36px / 모서리 30px · 입력칸·버튼 48px · 글자 16px
+   박스 아래 100px · Contact 섹션 479px(제목 45px, 설명 18px, 링크 18px 세로 나열). 태블릿·모바일은 그대로 */
 @media (min-width: 1025px) {
-  .xet-section { margin-top: 0 !important; margin-bottom: 0 !important; padding: 84px 20px 36px; }
-  .xet-section::before, .xet-section::after { top: -50px; height: 400px; }
-  .xm .signin { padding: 56px 60px 30px; }
+  .xet-section { margin-top: 0 !important; margin-bottom: 0 !important; padding: 480px 20px 100px; }
+  .xet-section::before, .xet-section::after { top: 0; height: 371px; clip-path: none; }
+  .xm .signin { max-width: 650px; padding: 64px 36px 36px; border-radius: 30px; }
   .xm .signin::before { width: 80px; height: 80px; top: -40px; }
-  .xm .signin>.login-header h1 { font-size: 27px; }
-  .xm .signin>.login-header::after { margin-top: 8px; font-size: 14.5px; }
-  .xm .signin>.login-body { padding-top: 26px; }
-  .xm .signin>.login-body input[type="email"], .xm .signin>.login-body input[type="password"] { height: 50px; margin-bottom: 10px; }
-  .xm .signin>.login-body label[for="keepid_opt"] { margin: 4px 0 16px 4px; }
-  .xm .signin>.login-body input.submit { height: 52px !important; }
-  .xm .signin>.login-footer { margin-top: 18px; padding-top: 14px; }
-  /* 로그인 박스가 주인공: 헤더와 Contact 사이 남는 높이의 세로 가운데에 배치(배지 높이 포함) */
-  .xet-section { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 96px - var(--lbrand-h, 190px)); padding: 76px 20px 36px; box-sizing: border-box; }
-  /* Contact: 가로형 얇은 띠(왼쪽 문구 · 오른쪽 버튼)로 줄여 로그인보다 덜 두드러지게 */
-  .lbrand__inner { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "eye links" "title links" "desc links"; align-items: center; column-gap: 48px; width: 100%; padding: 34px 60px 36px; box-sizing: border-box; }
-  .lbrand__eyebrow { grid-area: eye; font-size: 15px; }
-  .lbrand__title { grid-area: title; margin-top: 4px; font-size: 34px; }
-  .lbrand__desc { grid-area: desc; margin-top: 10px; font-size: 15px; line-height: 1.6; }
-  .lbrand__links { grid-area: links; margin: 0; flex-wrap: nowrap; gap: 10px; }
-  .lbrand__links a { height: 46px; padding: 0 20px 0 14px; font-size: 15px; }
-  .lbrand__links img { width: 28px; height: 28px; }
+  .xm .signin>.login-header h1 { font-size: 30px; }
+  .xm .signin>.login-header::after { margin-top: 10px; font-size: 16px; }
+  .xm .signin>.login-body { padding-top: 32px; }
+  .xm .signin>.login-body input[type="email"], .xm .signin>.login-body input[type="password"] { height: 48px; margin-bottom: 16px; padding: 0 18px; border-radius: 30px; font-size: 16px; }
+  .xm .signin>.login-body label[for="keepid_opt"] { margin: 0 0 24px 2px; font-size: 16px; }
+  .xm .signin>.login-body input.submit { height: 48px !important; border-radius: 30px; font-size: 16px; font-weight: 700; }
+  .xm .signin>.login-footer { margin-top: 24px; padding-top: 18px; }
+  .xm .signin>.login-footer a { font-size: 16px; }
+  .lbrand { min-height: 479px; }
+  .lbrand__inner { padding: 127px 60px 80px; }
+  .lbrand__eyebrow { font-size: 18px; }
+  .lbrand__title { margin-top: 6px; font-size: 45px; line-height: 70px; }
+  .lbrand__desc { margin-top: 10px; font-size: 18px; line-height: 1.5; }
+  .lbrand__links { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 25px; }
+  .lbrand__links a { height: auto; padding: 0; border: 0; background: none !important; font-size: 18px; gap: 12px; }
+  .lbrand__links a:hover { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  .lbrand.is-light .lbrand__links a:hover { color: #144895; }
+  .lbrand.is-light .lbrand__links a:hover b { color: #144895; }
+  .lbrand__links img { width: 30px; height: 30px; }
 }
 
 /* 2026-12-14 하단 푸터 모션: 메인 페이지와 동일(js/footer-reveal.js 같은 값)
