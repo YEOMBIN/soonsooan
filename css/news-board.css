@@ -208,3 +208,25 @@
   .snews__head::after { background: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.72) 60%, #fff 100%); }
 }
 @media (max-width: 599px) { .snews { --snews-pt: 48px; } .snews__head { padding-bottom: 28px; } }
+
+/* 2026-12-14 치료후기: 회원 전용 안내(운영 게시판이 회원 전용이라 비로그인 시 표시). 공지사항·칼럼과 같은 머리말 아래 */
+.snews__gate { max-width: 720px; margin: 24px auto 0; padding: 72px 40px 64px; border: 1px solid #e3ecf4; border-radius: 24px; background: #fff; text-align: center; font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -0.02em; }
+.snews__gate-icon { display: block; width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 50%; background: #f3f7fb; position: relative; }
+.snews__gate-icon::before { content: ""; position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; background: #144895; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10.5' width='16' height='10.5' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10.5' width='16' height='10.5' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.snews__gate-en { margin: 0; font-family: 'KMU80', 'Times New Roman', serif; font-size: 16px; letter-spacing: .06em; color: #2e8fd6; }
+.snews__gate-title { margin: 10px 0 0; font-size: 26px; font-weight: 700; line-height: 1.4; color: #0b2547; word-break: keep-all; }
+.snews__gate-desc { margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #5b6774; word-break: keep-all; }
+.snews__gate-btns { display: flex; justify-content: center; gap: 10px; margin-top: 32px; }
+.snews__gate-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 150px; height: 52px; padding: 0 28px; border: 1px solid #c9d9e8; border-radius: 999px; background: #fff; font-size: 16px; font-weight: 600; color: #144895; text-decoration: none; transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+.snews__gate-btn:hover { border-color: #144895; background: #144895; color: #fff; }
+.snews__gate-btn.is-primary { border-color: #144895; background: #144895; color: #fff; }
+.snews__gate-btn.is-primary:hover { border-color: #0b2547; background: #0b2547; }
+@media (max-width: 599px) {
+  .snews__gate { margin-top: 12px; padding: 48px 20px 40px; border-radius: 18px; }
+  .snews__gate-icon { width: 60px; height: 60px; margin-bottom: 18px; }
+  .snews__gate-title { font-size: 21px; }
+  .snews__gate-desc { font-size: 14.5px; }
+  .snews__gate-desc br { display: none; }
+  .snews__gate-btns { flex-direction: column; align-items: stretch; margin-top: 26px; }
+  .snews__gate-btn { height: 50px; }
+}
