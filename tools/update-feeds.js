@@ -4,7 +4,7 @@
    사용: soonsooan-site 폴더에서  node tools/update-feeds.js
    출처
      - 공지사항·칼럼: https://soonsooan.co.kr/s_4_1 (게시판 목록) — 2026-12-02~
-         · 글별 분류는 data/board.json (전수조사 2026-12-14: 칼럼 53 / 공지 40 / 확인 필요 5). 새 글만 추가, 목록 화면은 tools/build-board.js
+         · 글별 분류는 data/board.json (전수조사 2026-12-14: 칼럼 54 / 공지 44 (확인 필요 5건 12-14 확정)). 새 글만 추가, 목록 화면은 tools/build-board.js
      - 블로그: https://rss.blog.naver.com/soonsooan.xml
      - 유튜브: https://www.youtube.com/feeds/videos.xml?channel_id=UCJyz6ST2HHb90yAJZ_Rt7SQ (@purelogue)
    썸네일은 assets/img/data/ 에 저장(이미 있으면 다시 받지 않음). 공지·칼럼 썸네일은 게시글 본문 첫 이미지.

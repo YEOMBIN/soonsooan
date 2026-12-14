@@ -179,11 +179,11 @@ window.SS_FEEDS = {
           "thumb": "assets/img/board/4090.jpg"
         },
         {
-          "title": "[메디컬 화이트닝] 벨라소닉 미백 관리",
-          "date": "2025.02.20",
-          "url": "https://soonsooan.co.kr/s_4_1/3941",
-          "source": "https://soonsooan.co.kr/s_4_1/3941",
-          "thumb": "assets/img/board/3941.jpg"
+          "title": "[언론보도] 순수안피부과 김민호 원장, 셀퓨전씨 엑스퍼트 신제품 론칭 기념 심포지엄 참석",
+          "date": "2024.07.04",
+          "url": "https://soonsooan.co.kr/s_4_1/3545",
+          "source": "https://soonsooan.co.kr/s_4_1/3545",
+          "thumb": "assets/img/board/3545.jpg"
         }
       ]
     },
