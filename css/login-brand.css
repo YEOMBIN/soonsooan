@@ -86,3 +86,15 @@ body { background: #fff; overflow-x: clip; }
 /* 2026-12-14 상단 이미지 띠를 더 은은하게: 원본 색 그대로, 흰색을 덮어 농도만 낮춤 */
 .xet-section::before { background-color: #eaf4fb; opacity: .7; }
 .xet-section::after { background: linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .35) 55%, rgba(255, 255, 255, .6) 100%); }
+/* 2026-12-14 Contact Us 섹션도 은은하게: 연한 바탕 + 이미지는 흰색으로 덮어 농도만 낮춤, 글자는 네이비 계열 */
+.lbrand { background: #eef6fc; }
+.lbrand::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url('../assets/img/section/branding-bg.webp') center / cover no-repeat; opacity: .35; }
+.lbrand::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, .35) 100%); }
+.lbrand__eyebrow { color: #2e8fd6; }
+.lbrand__title { color: #0b2547; }
+.lbrand__desc { color: #4a5562; }
+.lbrand__links a { border-color: #b9d3ea; background: rgba(255, 255, 255, .75); color: #1d2733; }
+.lbrand__links a b { color: #144895; }
+.lbrand__links a:hover { border-color: #144895; background: #144895; color: #fff; }
+.lbrand__links a:hover b { color: #fff; }
+.lbrand__links img { background: #eaf4fb; }
