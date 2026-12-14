@@ -39,17 +39,36 @@ const card = (p, badge) => {
 			</li>`;
 };
 const PAGER = '<nav class="snews__pager" aria-label="페이지" data-per="' + PER + '"></nav>';
+// 텍스트(목록형) 보기 — 기존 게시판 항목 그대로: 번호 · 제목 · 글쓴이 · 날짜 · 조회 수
+const row = (p, no, badge) => `<tr${p.pinned && badge ? ' class="is-pinned"' : ''}>
+					<td class="snews__no">${p.pinned && badge ? '<em class="snews__badge">공지</em>' : no}</td>
+					<td class="snews__subject"><a href="${esc(href(p))}"${p.local ? '' : ' target="_blank" rel="noopener"'}>${esc(p.title)}</a></td>
+					<td class="snews__author">${esc(p.author || '-')}</td>
+					<td class="snews__when">${esc(p.date)}</td>
+					<td class="snews__hit">${p.views == null ? '-' : Number(p.views).toLocaleString('ko-KR')}</td>
+				</tr>`;
+const table = rows => `<table class="snews__table">
+			<caption class="snews__sr">게시글 목록</caption>
+			<colgroup><col class="c-no"><col><col class="c-author"><col class="c-date"><col class="c-hit"></colgroup>
+			<thead><tr><th scope="col">번호</th><th scope="col">제목</th><th scope="col">글쓴이</th><th scope="col">날짜</th><th scope="col">조회 수</th></tr></thead>
+			<tbody data-pager>
+				${rows.join('\n\t\t\t\t')}
+			</tbody>
+		</table>`;
+const VIEW = n => `<div class="snews__toolbar"><p class="snews__count">전체 <b>${n}</b>건</p><div class="snews__view" role="group" aria-label="보기 방식"><button type="button" data-view="gallery" aria-pressed="true"><span class="snews__ico snews__ico--grid" aria-hidden="true"></span>갤러리</button><button type="button" data-view="list" aria-pressed="false"><span class="snews__ico snews__ico--list" aria-hidden="true"></span>목록</button></div></div>`;
 
-function write(file, items) {
+function write(file, items, rows) {
   const f = path.join(ROOT, 'pages', 'news', file);
   let h = fs.readFileSync(f, 'utf8');
-  h = h.replace(/<ul class="snews__grid[^"]*">[\s\S]*?<\/ul>\s*(<nav class="snews__pager"[\s\S]*?<\/nav>)?/,
-    '<ul class="snews__grid" data-pager>\n\t\t\t' + items.join('\n\t\t\t') + '\n\t\t</ul>\n\t\t' + PAGER);
-  if (!h.includes('js/news-pager.js')) h = h.replace('</body>', '<script src="../../js/news-pager.js?v=20261214"></script>\n</body>');
+  h = h.replace(/(<div class="snews__toolbar">[\s\S]*?<\/div><\/div>\s*)?<ul class="snews__grid[^"]*"[^>]*>[\s\S]*?<\/ul>\s*(<table class="snews__table">[\s\S]*?<\/table>\s*)?(<nav class="snews__pager"[\s\S]*?<\/nav>)?/,
+    VIEW(items.length) + '\n\t\t<ul class="snews__grid" data-pager>\n\t\t\t' + items.join('\n\t\t\t') + '\n\t\t</ul>\n\t\t' + table(rows) + '\n\t\t' + PAGER);
+  h = h.replace(/js\/news-pager\.js\?v=\w+/, 'js/news-pager.js?v=20261214b');
+  if (!h.includes('js/news-pager.js')) h = h.replace('</body>', '<script src="../../js/news-pager.js?v=20261214b"></script>\n</body>');
   fs.writeFileSync(f, h);
 }
-write('column.html', columns.map(p => card(p, '칼럼')));
-write('notice.html', pinned.map(p => card(p, '공지')).concat(general.map(p => card(p, ''))));
+write('column.html', columns.map(p => card(p, '칼럼')), columns.map((p, i) => row(p, columns.length - i, false)));
+write('notice.html', pinned.map(p => card(p, '공지')).concat(general.map(p => card(p, ''))),
+  pinned.map(p => row(p, '', true)).concat(general.map((p, i) => row(p, general.length - i, true))));
 
 // 메인 「순수안 소식」 탭
 const DATA = path.join(ROOT, 'data', 'feeds.js');

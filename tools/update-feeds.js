@@ -53,7 +53,7 @@ async function board() {
     const m = body.match(/<img[^>]+src="([^"]+)"/);
     let thumb = null;
     if (m) { const u = m[1].startsWith('http') ? m[1] : 'https://soonsooan.co.kr' + m[1]; thumb = await saveImg(u, 'notice-' + srl + path.extname(u.split('?')[0])); }
-    B.posts.push({ srl: +srl, title, date: d ? d[1] : '', pinned: /class="notice"/.test(row), category: COLUMN_SERIES.test(title) ? 'column' : 'notice', thumb, w: 800, h: 800, local: false });
+    B.posts.push({ srl: +srl, title, date: d ? d[1] : '', author: '', views: null, pinned: /class="notice"/.test(row), category: COLUMN_SERIES.test(title) ? 'column' : 'notice', thumb, w: 800, h: 800, local: false });
     known.add(srl); added.push(srl);
   }
   B.posts.sort((x, y) => y.srl - x.srl);

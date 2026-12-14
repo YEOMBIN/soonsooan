@@ -111,3 +111,74 @@
 .snews__item[hidden] { display: none !important; }
 .snews__thumb--empty { background: #fff; border: 1px solid #e3ecf4; border-radius: 14px; overflow: hidden; }
 .snews__thumb--empty img { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; }
+
+/* ===== 2026-12-14 보기 방식 전환: 갤러리 / 목록(번호·제목·글쓴이·날짜·조회 수) ===== */
+.snews__toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 36px; }
+.snews__count { margin: 0; font-size: 15px; color: #8a96a3; }
+.snews__count b { font-weight: 600; color: var(--navy); }
+.snews__view { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--ice); }
+.snews__view button { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: #7d8a97; cursor: pointer; transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.snews__view button[aria-pressed="true"] { background: #fff; color: var(--navy); font-weight: 600; box-shadow: 0 2px 8px rgba(11, 37, 71, .08); }
+.snews__view button:hover { color: var(--navy); }
+.snews__view button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.snews__ico { width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.snews__ico--grid { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Crect width='6' height='6' rx='1.5'/%3E%3Crect x='8' width='6' height='6' rx='1.5'/%3E%3Crect y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='8' y='8' width='6' height='6' rx='1.5'/%3E%3C/svg%3E"); }
+.snews__ico--list { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Crect y='1' width='14' height='2' rx='1'/%3E%3Crect y='6' width='14' height='2' rx='1'/%3E%3Crect y='11' width='14' height='2' rx='1'/%3E%3C/svg%3E"); }
+.snews__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.snews__table { display: none; width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 2px solid var(--navy); }
+.snews.is-view-list .snews__grid { display: none; }
+.snews.is-view-list .snews__table { display: table; }
+.snews__table tr[hidden] { display: none !important; }
+.snews__table col.c-no { width: 96px; }
+.snews__table col.c-author { width: 140px; }
+.snews__table col.c-date { width: 132px; }
+.snews__table col.c-hit { width: 104px; }
+.snews__table th { height: 60px; padding: 0 12px; border-bottom: 1px solid #d9e2ea; font-size: 15px; font-weight: 600; color: var(--navy); text-align: center; }
+.snews__table td { height: 72px; padding: 14px 12px; border-bottom: 1px solid #e8eef3; font-size: 15px; line-height: 1.5; color: #8a96a3; text-align: center; font-variant-numeric: tabular-nums; }
+.snews__table td.snews__subject { text-align: left; padding-left: 24px; }
+.snews__subject a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 500; color: #222; transition: color .3s ease; }
+.snews__table tr.is-pinned td { background: #f6fafd; }
+.snews__table tr.is-pinned .snews__subject a { font-weight: 600; color: var(--navy); }
+.snews__table .snews__badge { font-size: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .snews__table tbody tr { transition: background-color .3s ease; }
+  .snews__table tbody tr:hover td { background: #f3f8fc; }
+  .snews__table tbody tr:hover .snews__subject a { color: var(--navy); }
+}
+.snews__subject a:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; border-radius: 4px; }
+
+@media (max-width: 1024px) {
+  .snews__table col.c-no { width: 72px; }
+  .snews__table col.c-author { width: 112px; }
+  .snews__table col.c-date { width: 112px; }
+  .snews__table col.c-hit { width: 80px; }
+  .snews__subject a { font-size: 16px; }
+}
+/* 모바일: 제목 한 줄(최대 2줄) + 아래에 글쓴이 · 날짜 · 조회 수 */
+@media (max-width: 767px) {
+  .snews__toolbar { margin-bottom: 24px; }
+  .snews__count { font-size: 14px; }
+  .snews__view button { height: 34px; padding: 0 12px; font-size: 13px; gap: 6px; }
+  .snews__table, .snews__table tbody { display: block; }
+  .snews.is-view-list .snews__table { display: block; }
+  .snews__table colgroup, .snews__table thead { display: none; }
+  .snews__table tr { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 0; padding: 18px 4px; border-bottom: 1px solid #e8eef3; }
+  .snews__table tr.is-pinned { background: #f6fafd; padding-left: 12px; padding-right: 12px; }
+  .snews__table td { display: block; height: auto; padding: 0; border: 0; background: none !important; font-size: 13px; text-align: left; }
+  .snews__table td.snews__no { display: none; }
+  .snews__table tr.is-pinned td.snews__no { display: block; grid-column: 1 / -1; margin-bottom: 8px; }
+  .snews__table td.snews__subject { grid-column: 1 / -1; padding: 0 0 8px; }
+  .snews__subject a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; font-size: 16px; line-height: 1.55; }
+  .snews__table td.snews__author::after, .snews__table td.snews__when::after { content: "·"; margin: 0 8px; color: #c8d2db; }
+  .snews__table td.snews__hit::before { content: "조회 "; }
+}
+.snews__table th, .snews__table td { vertical-align: middle; }
+.snews__table th { padding-top: 0; padding-bottom: 0; line-height: 60px; }
+.snews__table td { height: 68px; padding-top: 0; padding-bottom: 0; }
+.snews__table .snews__badge { display: inline-flex; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #cfe1f0; font-style: normal; font-weight: 600; line-height: 1.5; color: var(--navy); }
+@media (max-width: 767px) {
+  .snews__table th, .snews__table td { line-height: 1.5; vertical-align: baseline; }
+  .snews__table td { height: auto; }
+}
+.snews:not(.is-view-list) .snews__table { display: none !important; }

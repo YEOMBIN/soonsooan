@@ -20,7 +20,9 @@
    "thumb": "assets/img/data/notice-5687.webp",
    "w": 400,
    "h": 400,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 222
   },
   {
    "srl": 5624,
@@ -31,7 +33,9 @@
    "thumb": "assets/img/news/notice-5624.webp",
    "w": 563,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 1315
   },
   {
    "srl": 5610,
@@ -42,7 +46,9 @@
    "thumb": "assets/img/news/notice-5610.webp",
    "w": 400,
    "h": 400,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 799
   },
   {
    "srl": 5580,
@@ -53,7 +59,9 @@
    "thumb": "assets/img/news/notice-5580.webp",
    "w": 400,
    "h": 400,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 1979
   },
   {
    "srl": 5457,
@@ -64,7 +72,9 @@
    "thumb": "assets/img/news/notice-5457.webp",
    "w": 400,
    "h": 400,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 773
   },
   {
    "srl": 5292,
@@ -75,7 +85,9 @@
    "thumb": "assets/img/news/notice-5292.webp",
    "w": 800,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 3059
   },
   {
    "srl": 5252,
@@ -86,7 +98,9 @@
    "thumb": "assets/img/news/notice-5252.webp",
    "w": 800,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 2167
   },
   {
    "srl": 5168,
@@ -97,7 +111,9 @@
    "thumb": "assets/img/news/notice-5168.webp",
    "w": 800,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 3151
   },
   {
    "srl": 4973,
@@ -108,7 +124,9 @@
    "thumb": "assets/img/news/notice-4973.webp",
    "w": 800,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 1004
   },
   {
    "srl": 4971,
@@ -119,7 +137,9 @@
    "thumb": "assets/img/news/notice-4971.webp",
    "w": 800,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 578
   },
   {
    "srl": 4934,
@@ -130,7 +150,9 @@
    "thumb": "assets/img/news/notice-4934.webp",
    "w": 800,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 1793
   },
   {
    "srl": 4920,
@@ -141,7 +163,9 @@
    "thumb": "assets/img/news/notice-4920.webp",
    "w": 800,
    "h": 503,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 168
   },
   {
    "srl": 4903,
@@ -152,7 +176,9 @@
    "thumb": "assets/img/news/notice-4903.webp",
    "w": 800,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 161
   },
   {
    "srl": 4898,
@@ -163,7 +189,9 @@
    "thumb": "assets/img/news/notice-4898.webp",
    "w": 800,
    "h": 548,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 348
   },
   {
    "srl": 4588,
@@ -174,7 +202,9 @@
    "thumb": "assets/img/board/4588.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 272
   },
   {
    "srl": 4575,
@@ -185,7 +215,9 @@
    "thumb": "assets/img/board/4575.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 675
   },
   {
    "srl": 4516,
@@ -196,7 +228,9 @@
    "thumb": "assets/img/board/4516.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 176
   },
   {
    "srl": 4493,
@@ -207,7 +241,9 @@
    "thumb": "assets/img/board/4493.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 708
   },
   {
    "srl": 4485,
@@ -218,7 +254,9 @@
    "thumb": "assets/img/board/4485.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 157
   },
   {
    "srl": 4446,
@@ -229,7 +267,9 @@
    "thumb": "assets/img/board/4446.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 3526
   },
   {
    "srl": 4437,
@@ -240,7 +280,9 @@
    "thumb": "assets/img/board/4437.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 1119
   },
   {
    "srl": 4324,
@@ -251,7 +293,9 @@
    "thumb": "assets/img/board/4324.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 903
   },
   {
    "srl": 4314,
@@ -262,7 +306,9 @@
    "thumb": "assets/img/board/4314.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 769
   },
   {
    "srl": 4269,
@@ -273,7 +319,9 @@
    "thumb": "assets/img/board/4269.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 994
   },
   {
    "srl": 4266,
@@ -284,7 +332,9 @@
    "thumb": "assets/img/news/notice-4266.webp",
    "w": 564,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 693
   },
   {
    "srl": 4263,
@@ -295,7 +345,9 @@
    "thumb": "assets/img/board/4263.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 1036
   },
   {
    "srl": 4252,
@@ -306,7 +358,9 @@
    "thumb": "assets/img/board/4252.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 197
   },
   {
    "srl": 4248,
@@ -317,7 +371,9 @@
    "thumb": "assets/img/board/4248.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 207
   },
   {
    "srl": 4127,
@@ -328,7 +384,9 @@
    "thumb": "assets/img/news/notice-4127.webp",
    "w": 800,
    "h": 800,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 706
   },
   {
    "srl": 4090,
@@ -339,7 +397,9 @@
    "thumb": "assets/img/board/4090.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 1036
   },
   {
    "srl": 4039,
@@ -350,7 +410,9 @@
    "thumb": "assets/img/board/4039.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 284
   },
   {
    "srl": 4018,
@@ -361,7 +423,9 @@
    "thumb": "assets/img/board/4018.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 382
   },
   {
    "srl": 3985,
@@ -372,7 +436,9 @@
    "thumb": "assets/img/board/3985.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 251
   },
   {
    "srl": 3969,
@@ -383,7 +449,9 @@
    "thumb": "assets/img/board/3969.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 658
   },
   {
    "srl": 3941,
@@ -394,7 +462,9 @@
    "thumb": "assets/img/board/3941.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 197
   },
   {
    "srl": 3914,
@@ -405,7 +475,9 @@
    "thumb": "assets/img/board/3914.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 753
   },
   {
    "srl": 3880,
@@ -416,7 +488,9 @@
    "thumb": "assets/img/board/3880.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 174
   },
   {
    "srl": 3859,
@@ -427,7 +501,9 @@
    "thumb": "assets/img/board/3859.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 560
   },
   {
    "srl": 3836,
@@ -438,7 +514,9 @@
    "thumb": "assets/img/board/3836.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 334
   },
   {
    "srl": 3823,
@@ -449,7 +527,9 @@
    "thumb": "assets/img/board/3823.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 501
   },
   {
    "srl": 3816,
@@ -460,7 +540,9 @@
    "thumb": "assets/img/board/3816.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 318
   },
   {
    "srl": 3775,
@@ -471,7 +553,9 @@
    "thumb": "assets/img/board/3775.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 349
   },
   {
    "srl": 3769,
@@ -482,7 +566,9 @@
    "thumb": "assets/img/board/3769.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 201
   },
   {
    "srl": 3758,
@@ -493,7 +579,9 @@
    "thumb": "assets/img/board/3758.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 482
   },
   {
    "srl": 3750,
@@ -504,7 +592,9 @@
    "thumb": "assets/img/board/3750.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 3948
   },
   {
    "srl": 3738,
@@ -515,7 +605,9 @@
    "thumb": "assets/img/board/3738.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 3930
   },
   {
    "srl": 3730,
@@ -526,7 +618,9 @@
    "thumb": "assets/img/board/3730.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 490
   },
   {
    "srl": 3721,
@@ -537,7 +631,9 @@
    "thumb": "assets/img/board/3721.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 978
   },
   {
    "srl": 3701,
@@ -548,7 +644,9 @@
    "thumb": "assets/img/board/3701.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 7182
   },
   {
    "srl": 3687,
@@ -559,7 +657,9 @@
    "thumb": "assets/img/board/3687.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 9811
   },
   {
    "srl": 3675,
@@ -570,7 +670,9 @@
    "thumb": "assets/img/board/3675.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 2032
   },
   {
    "srl": 3669,
@@ -581,7 +683,9 @@
    "thumb": "assets/img/board/3669.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 10063
   },
   {
    "srl": 3619,
@@ -592,7 +696,9 @@
    "thumb": "assets/img/board/3619.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 2282
   },
   {
    "srl": 3599,
@@ -603,7 +709,9 @@
    "thumb": "assets/img/board/3599.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 2115
   },
   {
    "srl": 3593,
@@ -614,7 +722,9 @@
    "thumb": "assets/img/board/3593.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 3113
   },
   {
    "srl": 3584,
@@ -625,7 +735,9 @@
    "thumb": "assets/img/board/3584.jpg",
    "w": 550,
    "h": 550,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 4141
   },
   {
    "srl": 3580,
@@ -636,7 +748,9 @@
    "thumb": "assets/img/board/3580.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 227
   },
   {
    "srl": 3568,
@@ -647,7 +761,9 @@
    "thumb": "assets/img/board/3568.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 411
   },
   {
    "srl": 3557,
@@ -658,7 +774,9 @@
    "thumb": "assets/img/board/3557.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 244
   },
   {
    "srl": 3545,
@@ -669,7 +787,9 @@
    "thumb": "assets/img/board/3545.jpg",
    "w": 500,
    "h": 500,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 191
   },
   {
    "srl": 3417,
@@ -680,7 +800,9 @@
    "thumb": "assets/img/board/3417.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 176
   },
   {
    "srl": 3401,
@@ -691,7 +813,9 @@
    "thumb": "assets/img/board/3401.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 128
   },
   {
    "srl": 3352,
@@ -702,7 +826,9 @@
    "thumb": null,
    "w": null,
    "h": null,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 111
   },
   {
    "srl": 3213,
@@ -713,7 +839,9 @@
    "thumb": "assets/img/board/3213.jpg",
    "w": 409,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 1403
   },
   {
    "srl": 3192,
@@ -724,7 +852,9 @@
    "thumb": "assets/img/board/3192.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 138
   },
   {
    "srl": 3160,
@@ -735,7 +865,9 @@
    "thumb": "assets/img/board/3160.jpg",
    "w": 600,
    "h": 599,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 697
   },
   {
    "srl": 3073,
@@ -746,7 +878,9 @@
    "thumb": "assets/img/board/3073.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 171
   },
   {
    "srl": 3061,
@@ -757,7 +891,9 @@
    "thumb": "assets/img/board/3061.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 142
   },
   {
    "srl": 2986,
@@ -768,7 +904,9 @@
    "thumb": "assets/img/board/2986.jpg",
    "w": 424,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 206
   },
   {
    "srl": 2943,
@@ -779,7 +917,9 @@
    "thumb": null,
    "w": null,
    "h": null,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 1048
   },
   {
    "srl": 2651,
@@ -790,7 +930,9 @@
    "thumb": "assets/img/news/notice-2651.webp",
    "w": 600,
    "h": 408,
-   "local": true
+   "local": true,
+   "author": "soonsooan",
+   "views": 949
   },
   {
    "srl": 2423,
@@ -801,7 +943,9 @@
    "thumb": "assets/img/board/2423.jpg",
    "w": 600,
    "h": 586,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 1597
   },
   {
    "srl": 2241,
@@ -812,7 +956,9 @@
    "thumb": "assets/img/board/2241.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 180
   },
   {
    "srl": 2205,
@@ -823,7 +969,9 @@
    "thumb": "assets/img/board/2205.jpg",
    "w": 444,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 191
   },
   {
    "srl": 2143,
@@ -834,7 +982,9 @@
    "thumb": "assets/img/board/2143.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 210
   },
   {
    "srl": 2100,
@@ -845,7 +995,9 @@
    "thumb": "assets/img/board/2100.jpg",
    "w": 600,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 419
   },
   {
    "srl": 2053,
@@ -856,7 +1008,9 @@
    "thumb": "assets/img/board/2053.jpg",
    "w": 600,
    "h": 329,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 919
   },
   {
    "srl": 1928,
@@ -867,7 +1021,9 @@
    "thumb": "assets/img/board/1928.jpg",
    "w": 576,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 1202
   },
   {
    "srl": 1892,
@@ -878,7 +1034,9 @@
    "thumb": "assets/img/board/1892.jpg",
    "w": 600,
    "h": 335,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 247
   },
   {
    "srl": 1859,
@@ -889,7 +1047,9 @@
    "thumb": null,
    "w": null,
    "h": null,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 271
   },
   {
    "srl": 1845,
@@ -900,7 +1060,9 @@
    "thumb": null,
    "w": null,
    "h": null,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 191
   },
   {
    "srl": 1766,
@@ -911,7 +1073,9 @@
    "thumb": "assets/img/board/1766.jpg",
    "w": 400,
    "h": 339,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 686
   },
   {
    "srl": 1648,
@@ -922,7 +1086,9 @@
    "thumb": "assets/img/board/1648.jpg",
    "w": 600,
    "h": 413,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 850
   },
   {
    "srl": 1546,
@@ -933,7 +1099,9 @@
    "thumb": "assets/img/board/1546.jpg",
    "w": 600,
    "h": 595,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 1312
   },
   {
    "srl": 1544,
@@ -944,7 +1112,9 @@
    "thumb": "assets/img/board/1544.jpg",
    "w": 471,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 907
   },
   {
    "srl": 1146,
@@ -955,7 +1125,9 @@
    "thumb": "assets/img/board/1146.jpg",
    "w": 600,
    "h": 221,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 245
   },
   {
    "srl": 829,
@@ -966,7 +1138,9 @@
    "thumb": "assets/img/board/829.jpg",
    "w": 600,
    "h": 253,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 284
   },
   {
    "srl": 781,
@@ -977,7 +1151,9 @@
    "thumb": "assets/img/board/781.jpg",
    "w": 415,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 316
   },
   {
    "srl": 748,
@@ -988,7 +1164,9 @@
    "thumb": "assets/img/board/748.jpg",
    "w": 570,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 1244
   },
   {
    "srl": 746,
@@ -999,7 +1177,9 @@
    "thumb": "assets/img/board/746.jpg",
    "w": 597,
    "h": 573,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 344
   },
   {
    "srl": 669,
@@ -1010,7 +1190,9 @@
    "thumb": "assets/img/board/669.jpg",
    "w": 556,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 329
   },
   {
    "srl": 635,
@@ -1021,7 +1203,9 @@
    "thumb": null,
    "w": null,
    "h": null,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 299
   },
   {
    "srl": 542,
@@ -1032,7 +1216,9 @@
    "thumb": "assets/img/board/542.jpg",
    "w": 600,
    "h": 286,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 847
   },
   {
    "srl": 438,
@@ -1043,7 +1229,9 @@
    "thumb": "assets/img/board/438.jpg",
    "w": 415,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 338
   },
   {
    "srl": 341,
@@ -1054,7 +1242,9 @@
    "thumb": "assets/img/board/341.jpg",
    "w": 350,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 817
   },
   {
    "srl": 274,
@@ -1065,7 +1255,9 @@
    "thumb": "assets/img/board/274.jpg",
    "w": 417,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 342
   },
   {
    "srl": 259,
@@ -1076,7 +1268,9 @@
    "thumb": "assets/img/board/259.jpg",
    "w": 417,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 369
   },
   {
    "srl": 241,
@@ -1087,7 +1281,9 @@
    "thumb": "assets/img/board/241.jpg",
    "w": 412,
    "h": 600,
-   "local": false
+   "local": false,
+   "author": "soonsooan",
+   "views": 445
   }
  ]
 }
