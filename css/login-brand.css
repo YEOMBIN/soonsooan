@@ -1,0 +1,85 @@
+/* 2026-12-14 로그인 페이지 리디자인 (이 페이지에서만 사용)
+   상단 블루 이미지 띠(아래쪽 완만한 곡선) + 그 위에 겹치는 흰 로그인 카드 + 아래 Contact 섹션 → 대표전화·푸터
+   XE 로그인 폼(input name·id·action)은 그대로 두고 모양만 바꿈 */
+body { background: #fff; overflow-x: clip; }
+.xet-section { position: relative; isolation: isolate; padding: 140px 20px 120px; }
+.xet-section::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: 0; height: 380px; background: #144895 url('../assets/img/news/news-head-bg.jpg') center 55% / cover no-repeat; clip-path: ellipse(85% 100% at 50% 0); }
+.xet-section::after { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: 0; height: 380px; background: linear-gradient(180deg, rgba(20, 72, 149, .18) 0%, rgba(255, 255, 255, .12) 100%); clip-path: ellipse(85% 100% at 50% 0); }
+.xet-container { max-width: none; padding: 0; }
+.xm .signin { position: relative; width: 100%; max-width: 560px; margin: 0 auto; padding: 72px 64px 48px; border: 0; border-radius: 28px; background: #fff; box-shadow: 0 24px 60px rgba(11, 37, 71, .12); font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -0.02em; }
+.xm .signin::before { content: ""; position: absolute; top: -44px; left: 50%; width: 88px; height: 88px; transform: translateX(-50%); border-radius: 50%; background: #fff url('../assets/img/icon/apple-touch-icon.png') center / 64px no-repeat; box-shadow: 0 10px 28px rgba(11, 37, 71, .14); }
+.xm .signin>.login-header { padding: 0; border: 0; background: none; text-align: center; }
+.xm .signin>.login-header h1 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.3; color: #111; }
+.xm .signin>.login-header h1 i { display: none; }
+.xm .signin>.login-header::after { content: "순수안피부과 회원 서비스를 이용하시려면 로그인해 주세요."; display: block; margin-top: 10px; font-size: 15px; color: #7b8794; }
+.xm .signin>.login-body { padding: 36px 0 0; border: 0; background: none; }
+.xm .signin>.login-body fieldset { margin: 0; padding: 0; border: 0; }
+.xm .signin>.login-body .control-group { margin: 0; }
+.xm .signin>.login-body input[type="email"], .xm .signin>.login-body input[type="password"] { display: block; box-sizing: border-box; width: 100%; height: 56px; margin: 0 0 12px; padding: 0 22px; border: 1px solid #dbe5ee; border-radius: 999px; background: #f8fbfe; font: inherit; font-size: 16px; color: #1d2733; box-shadow: none; transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
+.xm .signin>.login-body input[type="email"]::placeholder, .xm .signin>.login-body input[type="password"]::placeholder { color: #9aa5b1; }
+.xm .signin>.login-body input[type="email"]:focus, .xm .signin>.login-body input[type="password"]:focus { outline: 0; border-color: #77c3e6; background: #fff; box-shadow: 0 0 0 4px rgba(119, 195, 230, .2); }
+.xm .signin>.login-body label[for="keepid_opt"] { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 22px 4px; font-size: 15px; color: #4a5562; cursor: pointer; }
+.xm .signin>.login-body #keepid_opt { width: 18px; height: 18px; margin: 0; accent-color: #144895; }
+.xm .signin #warning { margin: -8px 0 18px; padding: 14px 18px; border-radius: 14px; background: #f3f9fe; font-size: 13px; line-height: 1.6; color: #5b6774; }
+.xm .signin #warning p { margin: 0; }
+.xm .signin>.login-body input.submit { display: block; float: none; width: 100%; height: 56px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: #144895; background-image: none; font: inherit; font-size: 17px; font-weight: 600; color: #fff; text-shadow: none; box-shadow: none; cursor: pointer; transition: background-color .3s ease; }
+.xm .signin>.login-body input.submit:hover { background: #0b2f66; }
+.xm .signin>.login-body input.submit:focus-visible { outline: 2px solid #77c3e6; outline-offset: 3px; }
+.xm .signin>.login-footer { display: flex; justify-content: space-between; margin-top: 24px; padding: 20px 4px 0; border: 0; border-top: 1px solid #e8eef3; background: none; font-size: 0; color: transparent; }
+.xm .signin>.login-footer a { font-size: 15px; color: #2e8fd6; text-decoration: none; }
+.xm .signin>.login-footer a:hover { color: #144895; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Contact 섹션 */
+.lbrand { position: relative; isolation: isolate; overflow: hidden; background: #144895 url('../assets/img/section/branding-bg.webp') center / cover no-repeat; color: #fff; }
+.lbrand__inner { max-width: 1200px; margin: 0 auto; padding: 96px 60px; }
+.lbrand__eyebrow { margin: 0; font-family: 'KMU80', 'Times New Roman', serif; font-size: 20px; letter-spacing: .05em; color: #c8eafe; }
+.lbrand__title { margin: 12px 0 0; font-family: 'KMU80', 'Times New Roman', serif; font-size: 52px; font-weight: 400; line-height: 1.15; color: #fff; }
+.lbrand__desc { margin: 24px 0 0; font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 18px; line-height: 1.7; letter-spacing: -0.02em; color: rgba(255, 255, 255, .88); word-break: keep-all; }
+.lbrand__links { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 0; padding: 0; list-style: none; font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+.lbrand__links a { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px 0 18px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; background: rgba(255, 255, 255, .1); font-size: 16px; color: #fff; text-decoration: none; transition: background-color .3s ease, color .3s ease; }
+.lbrand__links a b { font-weight: 600; }
+.lbrand__links a:hover { background: #fff; color: #144895; }
+.lbrand__links img { box-sizing: border-box; width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: #fff; }
+
+@media (max-width: 1024px) {
+  .xet-section { padding-top: 120px; }
+  .xet-section::before, .xet-section::after { height: 300px; }
+  .lbrand__inner { padding: 80px 40px; }
+  .lbrand__title { font-size: 42px; }
+}
+@media (max-width: 599px) {
+  .xet-section { padding: 96px 16px 72px; }
+  .xet-section::before, .xet-section::after { height: 220px; clip-path: ellipse(120% 100% at 50% 0); }
+  .xm .signin { padding: 60px 24px 32px; border-radius: 22px; }
+  .xm .signin::before { top: -36px; width: 72px; height: 72px; background-size: 52px; }
+  .xm .signin>.login-header h1 { font-size: 24px; }
+  .xm .signin>.login-header::after { font-size: 14px; }
+  .xm .signin>.login-body input[type="email"], .xm .signin>.login-body input[type="password"], .xm .signin>.login-body input.submit { height: 52px; }
+  .lbrand__inner { padding: 64px 24px; }
+  .lbrand__title { font-size: 34px; }
+  .lbrand__desc { font-size: 15px; }
+  .lbrand__links a { height: 48px; font-size: 15px; }
+}
+
+/* XE 기본 스킨 규칙 덮어쓰기 */
+.xm .signin { border: 0 !important; }
+.xm .signin .control-group { padding: 0; }
+.xm .signin .control-group::before { display: none; }
+.xm .signin .submit { position: static; }
+.xm .signin #warning { margin-right: 0; }
+.xm .signin>.login-body { max-height: none; }
+.xm .signin>.login-header>h1 { font-size: 30px; font-weight: 700; color: #111; }
+.xm .signin>.login-footer { border-radius: 0; }
+.xm .signin>.login-footer::before, .xm .signin>.login-footer::after { display: none; }
+@media (max-width: 599px) { .xm .signin>.login-header>h1 { font-size: 24px; } }
+@media all and (max-width: 480px) { .xm .signin { margin: 0 auto; } }
+.xm .signin>.login-body input.submit { height: 56px !important; line-height: 56px !important; }
+.xet-section { padding-bottom: 96px; }
+.xet-section::before, .xet-section::after { top: -50px; height: 430px; }
+@media (max-width: 1024px) { .xet-section::before, .xet-section::after { height: 350px; } }
+@media (max-width: 599px) {
+  .xm .signin>.login-body input.submit { height: 52px !important; line-height: 52px !important; }
+  .xet-section { padding-bottom: 64px; }
+  .xet-section::before, .xet-section::after { height: 270px; }
+}
+.xm .signin>.login-header::after { word-break: keep-all; line-height: 1.55; }
