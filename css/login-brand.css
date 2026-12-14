@@ -86,15 +86,55 @@ body { background: #fff; overflow-x: clip; }
 /* 2026-12-14 상단 이미지 띠를 더 은은하게: 원본 색 그대로, 흰색을 덮어 농도만 낮춤 */
 .xet-section::before { background-color: #eaf4fb; opacity: .7; }
 .xet-section::after { background: linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .35) 55%, rgba(255, 255, 255, .6) 100%); }
-/* 2026-12-14 Contact Us 섹션도 은은하게: 연한 바탕 + 이미지는 흰색으로 덮어 농도만 낮춤, 글자는 네이비 계열 */
-.lbrand { background: #eef6fc; }
-.lbrand::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url('../assets/img/section/branding-bg.webp') center / cover no-repeat; opacity: .35; }
-.lbrand::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, .35) 100%); }
-.lbrand__eyebrow { color: #2e8fd6; }
-.lbrand__title { color: #0b2547; }
-.lbrand__desc { color: #4a5562; }
-.lbrand__links a { border-color: #b9d3ea; background: rgba(255, 255, 255, .75); color: #1d2733; }
-.lbrand__links a b { color: #144895; }
-.lbrand__links a:hover { border-color: #144895; background: #144895; color: #fff; }
-.lbrand__links a:hover b { color: #fff; }
-.lbrand__links img { background: #eaf4fb; }
+/* 2026-12-14 Contact Us: 처음엔 기존 진한 블루, 스크롤해 하단 푸터가 드러나기 시작하면 연한 하늘빛으로 부드럽게 전환(js/login-fold.js 가 .is-light 표시) */
+.lbrand::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .9s ease-in-out;
+  background: linear-gradient(90deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.55) 50%, rgba(255,255,255,.35) 100%), linear-gradient(rgba(238,246,252,.65), rgba(238,246,252,.65)), url('../assets/img/section/branding-bg.webp') center / cover no-repeat, #eef6fc; }
+.lbrand.is-light::before { opacity: 1; }
+.lbrand__eyebrow, .lbrand__title, .lbrand__desc { transition: color .9s ease-in-out; }
+.lbrand__links a { transition: background-color .5s ease, border-color .5s ease, color .5s ease; }
+.lbrand.is-light .lbrand__eyebrow { color: #2e8fd6; } .lbrand.is-light .lbrand__title { color: #0b2547; } .lbrand.is-light .lbrand__desc { color: #4a5562; }
+.lbrand.is-light .lbrand__links a { border-color: #b9d3ea; background: rgba(255,255,255,.75); color: #1d2733; }
+.lbrand.is-light .lbrand__links a b { color: #144895; }
+.lbrand.is-light .lbrand__links a:hover { border-color: #144895; background: #144895; color: #fff; }
+.lbrand.is-light .lbrand__links a:hover b { color: #fff; }
+.lbrand.is-light .lbrand__links img { background: #eaf4fb; }
+/* 오시는 길 핀 아이콘(23×32 세로형)이 정사각형 칸에서 눌려 보이지 않게 원래 비율 유지 */
+.lbrand__links img[src*="icon-pin"] { padding: 7px 9px; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .lbrand::before, .lbrand__eyebrow, .lbrand__title, .lbrand__desc { transition: none; } }
+
+/* 2026-12-14 PC: 로그인 화면 첫 화면에 Contact Us까지 모두 보이도록 세로 간격 압축.
+   대표전화·푸터는 첫 화면 아래(스크롤해야 보임). 태블릿·모바일은 그대로 */
+@media (min-width: 1025px) {
+  .xet-section { margin-top: 0 !important; margin-bottom: 0 !important; padding: 84px 20px 36px; }
+  .xet-section::before, .xet-section::after { top: -50px; height: 400px; }
+  .xm .signin { padding: 56px 60px 30px; }
+  .xm .signin::before { width: 80px; height: 80px; top: -40px; }
+  .xm .signin>.login-header h1 { font-size: 27px; }
+  .xm .signin>.login-header::after { margin-top: 8px; font-size: 14.5px; }
+  .xm .signin>.login-body { padding-top: 26px; }
+  .xm .signin>.login-body input[type="email"], .xm .signin>.login-body input[type="password"] { height: 50px; margin-bottom: 10px; }
+  .xm .signin>.login-body label[for="keepid_opt"] { margin: 4px 0 16px 4px; }
+  .xm .signin>.login-body input.submit { height: 52px !important; }
+  .xm .signin>.login-footer { margin-top: 18px; padding-top: 14px; }
+  /* Contact: 남는 세로 공간은 이 섹션이 채워, 대표전화가 정확히 첫 화면 바로 아래에서 시작 */
+  .lbrand { display: flex; align-items: center; min-height: calc(100vh - var(--lbrand-top, 600px)); }
+  .lbrand__inner { width: 100%; padding: 40px 60px; }
+  .lbrand__eyebrow { font-size: 18px; }
+  .lbrand__title { margin-top: 8px; font-size: 44px; }
+  .lbrand__desc { margin-top: 14px; font-size: 17px; line-height: 1.65; }
+  .lbrand__links { margin-top: 24px; }
+}
+
+/* 2026-12-14 하단 푸터 모션: 메인 페이지와 동일(js/footer-reveal.js 같은 값)
+   본문이 위로 걷히면서 뒤에 고정된 푸터가 드러나고, 푸터 내용이 위에서 내려오며 커지고 선명해짐 */
+html body { overflow: visible !important; overflow-x: clip !important; }
+.v2c--bottom { display: contents; }
+.xet-section, .lbrand, .v2c--bottom .callbar { position: relative; z-index: 2; }
+.xet-section { background-color: #fff; box-shadow: 0 0 0 100vw #fff; clip-path: inset(-60px -100vw -50px); } /* 로그인 영역 좌우·아래 여백까지 화면 가로 전체를 흰색으로 덮어, 뒤에 고정된 푸터가 비치지 않게 */
+.v2c .fr-footer { position: relative; z-index: 1; }
+.fr-on .v2c .fr-footer { position: sticky; bottom: 0; }
+.fr-on [data-fr-content] { will-change: transform, opacity; transform-origin: 50% 0; }
+@media (prefers-reduced-motion: reduce) {
+  .fr-on .v2c .fr-footer { position: relative; }
+  [data-fr-content] { opacity: 1 !important; transform: none !important; }
+}

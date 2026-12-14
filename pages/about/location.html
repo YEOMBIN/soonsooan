@@ -869,14 +869,11 @@ function initMap() {
 }
 </script>
 <script>
-/* 가시안: 구글 지도는 외부 서버 요청이므로 자동으로 불러오지 않음 → 버튼을 누르면 지도(키 없는 embed)를 불러옴 */
+/* 구글 지도(키 없는 embed)를 페이지 열 때 바로 표시 — 클릭 없이 확인 */
 (function () {
   var el = document.getElementById('map');
   if (!el) return;
-  el.innerHTML = '<button type="button" class="pv-map">구글 지도 불러오기 <small>(외부 연결)</small></button>';
-  el.querySelector('button').addEventListener('click', function () {
-    el.innerHTML = '<iframe src="https://maps.google.com/maps?q=%EC%88%9C%EC%88%98%EC%95%88%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%82%AC%EC%9E%84%EB%8B%B9%EB%A1%9C%20157&z=17&hl=ko&output=embed" title="순수안피부과 위치 (구글 지도)" style="display:block;width:100%;height:100%;min-height:360px;border:0" loading="lazy" allowfullscreen></iframe>';
-  });
+  el.innerHTML = '<iframe src="https://maps.google.com/maps?q=%EC%88%9C%EC%88%98%EC%95%88%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%82%AC%EC%9E%84%EB%8B%B9%EB%A1%9C%20157&z=17&hl=ko&output=embed" title="순수안피부과 위치 (구글 지도)" style="display:block;width:100%;height:100%;min-height:360px;border:0" allowfullscreen></iframe>';
 })();
 </script>		        
 	<section class="xet-section">
