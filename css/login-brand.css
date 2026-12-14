@@ -116,13 +116,16 @@ body { background: #fff; overflow-x: clip; }
   .xm .signin>.login-body label[for="keepid_opt"] { margin: 4px 0 16px 4px; }
   .xm .signin>.login-body input.submit { height: 52px !important; }
   .xm .signin>.login-footer { margin-top: 18px; padding-top: 14px; }
-  /* Contact: 남는 세로 공간은 이 섹션이 채워, 대표전화가 정확히 첫 화면 바로 아래에서 시작 */
-  .lbrand { display: flex; align-items: center; min-height: calc(100vh - var(--lbrand-top, 600px)); }
-  .lbrand__inner { width: 100%; padding: 40px 60px; }
-  .lbrand__eyebrow { font-size: 18px; }
-  .lbrand__title { margin-top: 8px; font-size: 44px; }
-  .lbrand__desc { margin-top: 14px; font-size: 17px; line-height: 1.65; }
-  .lbrand__links { margin-top: 24px; }
+  /* 로그인 박스가 주인공: 헤더와 Contact 사이 남는 높이의 세로 가운데에 배치(배지 높이 포함) */
+  .xet-section { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 96px - var(--lbrand-h, 190px)); padding: 76px 20px 36px; box-sizing: border-box; }
+  /* Contact: 가로형 얇은 띠(왼쪽 문구 · 오른쪽 버튼)로 줄여 로그인보다 덜 두드러지게 */
+  .lbrand__inner { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "eye links" "title links" "desc links"; align-items: center; column-gap: 48px; width: 100%; padding: 34px 60px 36px; box-sizing: border-box; }
+  .lbrand__eyebrow { grid-area: eye; font-size: 15px; }
+  .lbrand__title { grid-area: title; margin-top: 4px; font-size: 34px; }
+  .lbrand__desc { grid-area: desc; margin-top: 10px; font-size: 15px; line-height: 1.6; }
+  .lbrand__links { grid-area: links; margin: 0; flex-wrap: nowrap; gap: 10px; }
+  .lbrand__links a { height: 46px; padding: 0 20px 0 14px; font-size: 15px; }
+  .lbrand__links img { width: 28px; height: 28px; }
 }
 
 /* 2026-12-14 하단 푸터 모션: 메인 페이지와 동일(js/footer-reveal.js 같은 값)

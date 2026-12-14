@@ -8,6 +8,7 @@
   function setTop() {
     if (!lb) return;
     root.style.setProperty('--lbrand-top', Math.round(lb.getBoundingClientRect().top + window.scrollY) + 'px');
+    root.style.setProperty('--lbrand-h', Math.round(lb.offsetHeight) + 'px');
   }
   setTop();
   window.addEventListener('load', setTop);
