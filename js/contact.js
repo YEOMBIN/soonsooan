@@ -24,8 +24,9 @@
     e.preventDefault();
     var first = null;
     form.querySelectorAll('[required]').forEach(function (el) {
+      if (el === agreeBox) return;   // 동의 체크는 아래에서 따로 확인
       var bad = !el.value.trim() || (el === tel && el.value.replace(/\D/g, '').length < 9);
-      el.closest('.field').classList.toggle('is-error', bad);
+      var fld = el.closest('.field'); if (fld) fld.classList.toggle('is-error', bad);
       el.setAttribute('aria-invalid', String(bad));
       if (bad && !first) first = el;
     });

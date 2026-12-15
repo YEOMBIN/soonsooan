@@ -70,7 +70,13 @@ function copy(rel) {
   if (fs.statSync(src).isDirectory()) { for (const f of fs.readdirSync(src)) copy(rel + '/' + f); return; }
   copied.add(rel); const dst = path.join(LDIR, rel); ensure(path.dirname(dst));
   if (/\.js$/.test(rel) && rel.startsWith('js/')) {        // 문서 기준 상대 경로 → 레이아웃 절대 경로
-    fs.writeFileSync(dst, fs.readFileSync(src, 'utf8').replace(/(['"`])assets\//g, `$1${L}assets/`));
+    let js = fs.readFileSync(src, 'utf8').replace(/(['"`])assets\//g, `$1${L}assets/`);
+    if (rel === 'js/contact.js') {                           // 빠른상담: 가시안 '전송 안 함' → 운영 빠른상담 게시판(counsel) 접수
+      const before = js;
+      js = js.replace(/notice\.textContent = '가시안에서는 실제로 전송되지 않습니다\.[^']*';/, "if (window.SSA_submitConsult) window.SSA_submitConsult(form, notice); else notice.textContent = '접수 기능을 불러오지 못했습니다. 02-522-8975로 전화 주세요.';");
+      if (js === before) throw new Error('js/contact.js 의 가시안 전송 문구를 찾지 못함 — 빠른상담 연결 확인 필요');
+    }
+    fs.writeFileSync(dst, js);
   } else fs.copyFileSync(src, dst);
   if (/\.css$/.test(rel)) for (const m of fs.readFileSync(src, 'utf8').matchAll(/url\(\s*['"]?(?!data:|https?:|#|%23)([^'")]+)/g)) copy(path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1])));
 }
@@ -90,6 +96,13 @@ const load = (list) => list.map((f, i) => `<load target="${f.replace(/^\//, '')}
 const scripts = list => list.map(f => `<script src="${L}${f}?v=${CV}"></script>`).join('\n');
 const INIT = `{@ require_once(_XE_PATH_ . 'layouts/${LNAME}/lib/ssa.php')}`;
 
+/* 로그인 화면 하단 Contact Us 섹션·모션 (검수용 pages/etc/login.html 에서 가져옴) */
+const loginPage = read('pages/etc/login.html');
+const lsm = loginPage.match(/<section class="lbrand"[^]*?<\/section>/); if (!lsm) throw new Error('login.html 의 lbrand 섹션 없음');
+const loginSection = rewriteHtml(lsm[0], 'pages/etc');
+for (const m of loginSection.matchAll(new RegExp(`(?:src|href)="${L}([^"]+)"`, 'g'))) copy(m[1]);
+const loginJs = [...loginPage.matchAll(/<script src="\.\.\/\.\.\/(js\/(?:footer-reveal|login-fold)\.js)/g)].map(m => m[1]);
+
 const mainCss = cssList.filter(c => !c.startsWith('assets/libraries')).concat();
 const mainJs = jsList.filter(j => !j.startsWith('data/'));
 const popupIdx = mainJs.indexOf('js/popup.js');
@@ -105,6 +118,17 @@ ${INIT}
 <load target="assets/libraries/swiper/swiper-bundle.min.css" index="1" />
 ${load(mainCss.map(c => c)).replace(/index="(\d+)"/g, (m, n) => `index="${+n + 1}"`)}
 ${body}
+<!--// 빠른상담 접수용 숨김 폼: 기존 main_layout 빠른상담과 같은 항목으로 counsel 게시판에 비밀글 등록 -->
+<form id="ssa-xe-consult" action="./" method="post" hidden aria-hidden="true">
+<input type="hidden" name="error_return_url" value="/"><input type="hidden" name="act" value=""><input type="hidden" name="vid" value=""><input type="hidden" name="mid" value="counsel">
+<input type="hidden" name="password" value="{ssa_cfg('counsel_password')}"><input type="hidden" name="nick_name" value=""><input type="hidden" name="title" value="">
+<input type="hidden" name="is_secret" value="Y"><input type="hidden" name="content" value=""><input type="hidden" name="category_srl" value=""><input type="hidden" name="comment_status" value="ALLOW">
+<input type="hidden" name="user_name" value=""><input type="hidden" name="tel" value=""><input type="hidden" name="tel2" value=""><input type="hidden" name="tel3" value="">
+<textarea name="contents"></textarea><input type="checkbox" name="agree" value="Y" checked>
+</form>
+<!--// [배포 때 확인] main_layout/include/contact/contact.html 안의 게시판 필터 load 줄(procFilter 의 insert)을 아래에 그대로 복사 -->
+<load target="../main_layout/include/contact/js/contact.js" type="body" index="200" />
+<script src="${L}js/consult-xe.js?v=${CV}"></script>
 <script>window.SS_FEEDS = {ssa_feeds_json()};</script>
 ${scripts(mainJs.slice(0, popupIdx))}
 <script>window.SS_POPUPS = {ssa_popups_json($layout_info)};</script>
@@ -117,7 +141,14 @@ ${scripts(mainJs.slice(popupIdx))}
 <load target="css/login-brand.css" index="90" cond="$act == 'dispMemberLoginForm'" />
 <include target="_v2c_top.html" />
 <div class="ssa-content">{$content}</div>
+<block cond="$act == 'dispMemberLoginForm'">
+${loginSection}
+</block>
 <include target="_v2c_bottom.html" />
+<block cond="$act == 'dispMemberLoginForm'">
+<script src="${L}js/login-xe.js?v=${CV}"></script>
+${scripts(loginJs)}
+</block>
 </block>
 `;
 
@@ -145,7 +176,7 @@ write(path.join(LDIR, '_v2c_top.html'), v2cTop);
 write(path.join(LDIR, '_v2c_bottom.html'), v2cBottom);
 write(path.join(OUT, 'patches', 'main_layout.sub-top.html'), subPatchTop);
 write(path.join(OUT, 'patches', 'main_layout.sub-bottom.html'), subPatchBottom);
-for (const f of ['conf/info.xml', 'lib/ssa.php', 'lib/feeds.php', 'img/news-placeholder.svg']) {
+for (const f of ['conf/info.xml', 'lib/ssa.php', 'lib/feeds.php', 'img/news-placeholder.svg', 'js/consult-xe.js', 'js/login-xe.js']) {
   const src = path.join(__dirname, 'xe-layout-src', f); write(path.join(LDIR, f), fs.readFileSync(src));
 }
 
@@ -181,7 +212,7 @@ const mockPop = JSON.parse(JSON.stringify(window.SS_POPUPS)); mockPop.items.forE
 function mock(tpl, act) {
   let s = tpl.replace(/<!--\/\/[^]*?-->\n?/g, '').replace(/\{@ [^\n]*\}\n?/g, '');
   s = s.replace(/<block cond="ssa_is_main_view\(\$act\)">([^]*?)<\/block>\n*<block cond="!ssa_is_main_view\(\$act\)">([^]*?)<\/block>/, (m, a, b) => act ? b : a);
-  s = s.replace(/<load target="([^"]+)"[^>]*\/>/g, (m, t) => `<link rel="stylesheet" href="${L}${t}">`);
+  s = s.replace(/<load target="([^"]+)"[^>]*\/>/g, (m, t) => /\.js$/.test(t) ? '' : `<link rel="stylesheet" href="${L}${t}">`).replace(/\{ssa_cfg\('\w+'\)\}/g, '');
   s = s.replace(/<include target="([^"]+)" \/>/g, (m, t) => mock(fs.readFileSync(path.join(LDIR, t), 'utf8')));
   s = s.replace(/\{ssa_feeds_json\(\)\}/g, JSON.stringify(mockFeeds)).replace(/\{ssa_popups_json\(\$layout_info\)\}/g, JSON.stringify(mockPop));
   s = s.replace(/\{ssa_url\('(\w+)'\)\}/g, '/s_4_1').replace(/\{\$content\}/g, act ? '<div style="padding:200px 20px;text-align:center">[XE 본문 자리 — 로그인 폼 등]</div>' : '');

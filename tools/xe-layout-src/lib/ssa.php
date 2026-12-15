@@ -20,6 +20,7 @@ if (!defined('SSA_V2')) {
 		'cache_ttl'       => 3600,   // 유튜브·블로그 다시 받기 간격(초)
 		'remote_timeout'  => 3,      // 외부 요청 제한 시간(초) — 넘으면 이전 캐시 사용
 		'cache_dir'       => 'files/ssa_v2/',
+		'counsel_password' => '',   // 빠른상담 비밀글 비밀번호: 배포 때 main_layout/include/contact/contact.html 의 hidden password 값을 그대로 옮김(문서에 기록하지 않음)
 	);
 
 	function ssa_cfg($k) { return isset($GLOBALS['ssa_cfg'][$k]) ? $GLOBALS['ssa_cfg'][$k] : null; }
