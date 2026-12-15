@@ -88,3 +88,5 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 /* 2026-12-15 「관리」: 메뉴 글자(16px·600·네이비)와 통일, 높이는 로그인 아이콘(42px)에 맞춤 */
 .gnb__admin { height: 42px; padding: 0 18px; margin-right: 8px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg); transition: color .25s ease, background-color .25s ease; }
 .gnb__admin:hover { color: var(--v2-sky); background: #fff; }
+/* 2026-12-15 「관리」 호버·클릭: 홈페이지 공통 네이비 버튼 효과 */
+.gnb__admin:hover, .gnb__admin:focus-visible, .gnb__admin:active { background: var(--v2-navy, #0b2547); border-color: var(--v2-navy, #0b2547); color: #fff; }
