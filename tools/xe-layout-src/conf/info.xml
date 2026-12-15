@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="0.2">
+	<title xml:lang="ko">순수안피부과 V2 (리디자인 메인)</title>
+	<description xml:lang="ko">2026 리디자인 메인 레이아웃. 메인(index) 메뉴에만 지정합니다. 서브페이지는 기존 main_layout 을 그대로 쓰고 공통 영역만 덧씌웁니다. 팝업은 아래 3칸에서 관리합니다.</description>
+	<version>2.0.0</version>
+	<date>2026-12-15</date>
+	<author email_address="" link="">
+		<name xml:lang="ko">열정의시간 디자인팀</name>
+	</author>
+	<extra_vars>
+		<var name="popup_version" type="text">
+			<title xml:lang="ko">◆팝업◆ 버전</title>
+			<description xml:lang="ko">팝업 내용을 바꾼 뒤 이 값을 바꾸면(예: 2027-01-a) '오늘 열지 않기'를 눌렀던 방문자에게도 다시 보입니다.</description>
+		</var>
+		<var name="popup1_use" type="select"><title xml:lang="ko">팝업 1 사용</title><options value="N"><title xml:lang="ko">사용 안 함</title></options><options value="Y"><title xml:lang="ko">사용</title></options></var>
+		<var name="popup1_img" type="image"><title xml:lang="ko">팝업 1 이미지</title><description xml:lang="ko">정사각형 572×572px 이상 권장 (WebP/JPG/PNG, 200KB 이하)</description></var>
+		<var name="popup1_url" type="text"><title xml:lang="ko">팝업 1 이동 주소</title></var>
+		<var name="popup1_newtab" type="select"><title xml:lang="ko">팝업 1 새 창</title><options value="N"><title xml:lang="ko">같은 창</title></options><options value="Y"><title xml:lang="ko">새 창</title></options></var>
+		<var name="popup1_alt" type="text"><title xml:lang="ko">팝업 1 설명(대체 텍스트)</title></var>
+		<var name="popup2_use" type="select"><title xml:lang="ko">팝업 2 사용</title><options value="N"><title xml:lang="ko">사용 안 함</title></options><options value="Y"><title xml:lang="ko">사용</title></options></var>
+		<var name="popup2_img" type="image"><title xml:lang="ko">팝업 2 이미지</title></var>
+		<var name="popup2_url" type="text"><title xml:lang="ko">팝업 2 이동 주소</title></var>
+		<var name="popup2_newtab" type="select"><title xml:lang="ko">팝업 2 새 창</title><options value="N"><title xml:lang="ko">같은 창</title></options><options value="Y"><title xml:lang="ko">새 창</title></options></var>
+		<var name="popup2_alt" type="text"><title xml:lang="ko">팝업 2 설명(대체 텍스트)</title></var>
+		<var name="popup3_use" type="select"><title xml:lang="ko">팝업 3 사용</title><options value="N"><title xml:lang="ko">사용 안 함</title></options><options value="Y"><title xml:lang="ko">사용</title></options></var>
+		<var name="popup3_img" type="image"><title xml:lang="ko">팝업 3 이미지</title></var>
+		<var name="popup3_url" type="text"><title xml:lang="ko">팝업 3 이동 주소</title></var>
+		<var name="popup3_newtab" type="select"><title xml:lang="ko">팝업 3 새 창</title><options value="N"><title xml:lang="ko">같은 창</title></options><options value="Y"><title xml:lang="ko">새 창</title></options></var>
+		<var name="popup3_alt" type="text"><title xml:lang="ko">팝업 3 설명(대체 텍스트)</title></var>
+	</extra_vars>
+</layout>

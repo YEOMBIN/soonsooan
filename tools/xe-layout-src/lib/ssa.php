@@ -1,0 +1,67 @@
+<?php
+/* 순수안 V2 레이아웃 공용 함수 — 레이아웃 템플릿에서 require_once 로 불러씀
+   PHP 5.4 이상 호환으로 작성(운영 PHP 버전 미확인). 접속 정보·계정은 넣지 않음 */
+if (!defined('__XE__')) exit();
+if (!defined('SSA_V2')) {
+	define('SSA_V2', '2.0.0');
+	define('SSA_PATH', '/layouts/soonsooan_v2/');
+	define('SSA_PLACEHOLDER', SSA_PATH . 'img/news-placeholder.svg');
+
+	/* ▼ 운영 적용 때 채우는 값 — 공지사항 게시판에 분류를 만든 뒤 category_srl 을 넣음 (0 이면 분류 없이 동작) */
+	$GLOBALS['ssa_cfg'] = array(
+		'board_mid'       => 's_4_1',
+		'module_srl'      => 163,
+		'cat_column'      => 0,      // 「칼럼」 분류 번호
+		'cat_notice'      => 0,      // 「공지·이벤트」 분류 번호
+		'list_count'      => 6,      // 메인 탭별 글 수
+		'youtube_channel' => 'UCJyz6ST2HHb90yAJZ_Rt7SQ',
+		'youtube_more'    => 'https://www.youtube.com/@purelogue',
+		'blog_id'         => 'soonsooan',
+		'cache_ttl'       => 3600,   // 유튜브·블로그 다시 받기 간격(초)
+		'remote_timeout'  => 3,      // 외부 요청 제한 시간(초) — 넘으면 이전 캐시 사용
+		'cache_dir'       => 'files/ssa_v2/',
+	);
+
+	function ssa_cfg($k) { return isset($GLOBALS['ssa_cfg'][$k]) ? $GLOBALS['ssa_cfg'][$k] : null; }
+
+	/* 메인 화면 여부: 회원 기능(act) 요청이면 서브 공통 영역 + XE 본문으로 출력 */
+	function ssa_is_main_view($act) { return !$act || $act == 'dispPageIndex'; }
+
+	function ssa_url($kind) {
+		$c = ssa_cfg($kind == 'column' ? 'cat_column' : 'cat_notice');
+		return $c ? getUrl('', 'mid', ssa_cfg('board_mid'), 'category', $c) : getUrl('', 'mid', ssa_cfg('board_mid'));
+	}
+
+	function ssa_json($v) {
+		$f = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+		if (defined('JSON_UNESCAPED_UNICODE')) $f |= JSON_UNESCAPED_UNICODE;
+		if (defined('JSON_UNESCAPED_SLASHES')) $f |= JSON_UNESCAPED_SLASHES;
+		$s = json_encode($v, $f);
+		return $s === false ? 'null' : $s;
+	}
+
+	/* 팝업: 레이아웃 설정의 3칸 → 리디자인 팝업(js/popup.js) 형식 */
+	function ssa_popups_json($li) {
+		$items = array();
+		for ($i = 1; $i <= 3; $i++) {
+			$use = isset($li->{'popup' . $i . '_use'}) ? $li->{'popup' . $i . '_use'} : 'N';
+			$img = isset($li->{'popup' . $i . '_img'}) ? trim($li->{'popup' . $i . '_img'}) : '';
+			if ($use != 'Y' || !$img) continue;
+			$local = _XE_PATH_ . preg_replace('#^\./#', '', $img);
+			$w = 572; $h = 572;
+			if (is_file($local)) { $sz = @getimagesize($local); if ($sz) { $w = $sz[0]; $h = $sz[1]; } }
+			$url = isset($li->{'popup' . $i . '_url'}) ? trim($li->{'popup' . $i . '_url'}) : '';
+			$items[] = array(
+				'image'  => preg_replace('#^\./#', '/', $img),
+				'width'  => $w, 'height' => $h,
+				'alt'    => isset($li->{'popup' . $i . '_alt'}) ? $li->{'popup' . $i . '_alt'} : '',
+				'link'   => $url !== '' ? $url : null,
+				'newTab' => isset($li->{'popup' . $i . '_newtab'}) && $li->{'popup' . $i . '_newtab'} == 'Y',
+			);
+		}
+		$ver = isset($li->popup_version) && $li->popup_version !== '' ? $li->popup_version : substr(md5(serialize($items)), 0, 8);
+		return ssa_json(array('enabled' => count($items) > 0, 'version' => $ver, 'items' => $items));
+	}
+
+	require_once dirname(__FILE__) . '/feeds.php';
+}

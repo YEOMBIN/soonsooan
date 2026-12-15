@@ -1,0 +1,201 @@
+#!/usr/bin/env node
+/* 순수안 리디자인 → XE 1.8 운영 적용용 레이아웃 패키지 생성기 (운영 서버에는 아무것도 보내지 않음)
+   사용: node tools/build-xe-layout.js <출력폴더>
+   결과: <출력폴더>/layouts/soonsooan_v2/  (운영 서버 /layouts/soonsooan_v2/ 에 그대로 올리는 새 폴더)
+         <출력폴더>/preview/               (로컬 모의 렌더링 — XE 없이 화면·리소스 검수용)
+   원칙
+   - 원본은 검수용 index.html · css · js · assets. 검수용을 고친 뒤 이 도구를 다시 돌리면 운영용이 다시 만들어짐
+   - noindex 는 절대 넣지 않음(마지막에 검사). 서버 접속 정보·계정은 어디에도 쓰지 않음
+   - XE 템플릿은 '{' 바로 뒤 글자를 명령으로 해석함(2026-12-11 사고). 생성물에서 의도하지 않은 '{x' 를 검사해 있으면 중단 */
+'use strict';
+const fs = require('fs'), path = require('path'), cp = require('child_process');
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.resolve(process.argv[2] || path.join(ROOT, '_xe-package'));
+const LNAME = 'soonsooan_v2';
+const L = '/layouts/' + LNAME + '/';               // 운영 사이트 루트 기준 절대 경로
+const LDIR = path.join(OUT, 'layouts', LNAME);
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const ensure = d => fs.mkdirSync(d, { recursive: true });
+const write = (f, s) => { ensure(path.dirname(f)); fs.writeFileSync(f, s); };
+
+/* ---------- 0. 검수용 페이지 → 운영 주소 표 (tools/clone-pages.js 의 목록을 그대로 사용) ---------- */
+const MAP = {};
+for (const m of read('tools/clone-pages.js').matchAll(/\['[^']*',\s*'[^']*',\s*'([^']+)',\s*'(pages\/[^']+)'(?:,\s*'([^']+)')?\]/g)) {
+  MAP[m[2]] = m[3] || '/' + m[1];
+}
+MAP['pages/news/notice.html'] = "{ssa_url('notice')}";
+MAP['pages/news/column.html'] = "{ssa_url('column')}";
+MAP['pages/news/review.html'] = '/s_4_2';
+const unmapped = new Set();
+function mapUrl(rootRel) {            // rootRel: 사이트 루트 기준 상대 경로 (예: pages/premium/thermage.html#a)
+  const m = rootRel.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/); const p = m[1], q = m[2] || '', h = m[3] || '';
+  if (p === '' || p === 'index.html') return '/' + h;
+  if (MAP[p]) return MAP[p] + h;
+  if (/^(assets|css|js)\//.test(p)) return L + p + q + h;
+  if (/^pages\/news\/notice-(\d+)\.html$/.test(p)) return '/s_4_1/' + p.match(/(\d+)/)[1];
+  unmapped.add(p); return '/' + h;
+}
+// HTML 안의 href/src/srcset 을 변환. base = 이 HTML 파일이 있던 폴더(루트 기준)
+function rewriteHtml(html, base) {
+  return html.replace(/\b(href|src|srcset)="([^"]*)"/g, (all, a, v) => {
+    if (/^(https?:|tel:|mailto:|javascript:|data:|#|\/|\{)/.test(v)) return all;
+    const conv = s => mapUrl(path.posix.normalize(path.posix.join(base, s.trim())));
+    if (a === 'srcset') return `${a}="${v.split(',').map(x => { const [u, d] = x.trim().split(/\s+/); return conv(u) + (d ? ' ' + d : ''); }).join(', ')}"`;
+    return `${a}="${conv(v)}"`;
+  });
+}
+
+/* ---------- 1. 메인 index.html 분해 ---------- */
+const index = read('index.html');
+const head = index.slice(0, index.indexOf('<body>'));
+const cssList = [...head.matchAll(/<link rel="stylesheet" href="([^"?]+)/g)].map(m => m[1]);
+const bodyAll = index.slice(index.indexOf('<body>') + 6, index.lastIndexOf('</body>'));
+const jsList = [...bodyAll.matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
+let body = bodyAll.replace(/<!--[^]*?-->\s*/g, '').replace(/<script[^>]*><\/script>\s*/g, '').trim();
+body = rewriteHtml(body, '');
+
+/* ---------- 2. 서브페이지 공통 영역(검수용 build-chrome 결과를 그대로 재사용) ---------- */
+const sample = read('pages/about/greeting.html');
+const cut = name => { const m = sample.match(new RegExp(`<!-- v2c:${name} -->([^]*?)<!-- /v2c:${name} -->`)); if (!m) throw new Error('v2c:' + name + ' 없음 — node tools/build-chrome.js 먼저'); return m[1]; };
+const chromeTop = rewriteHtml(cut('top'), 'pages/about');
+const chromeBottom = rewriteHtml(cut('bottom'), 'pages/about');
+const chromeJs = [...cut('js').matchAll(/src="([^"?]+)/g)].map(m => path.posix.normalize(path.posix.join('pages/about', m[1])));
+
+/* ---------- 3. 파일 복사 (참조되는 것만) ---------- */
+fs.rmSync(LDIR, { recursive: true, force: true }); ensure(LDIR);
+const copied = new Set();
+function copy(rel) {
+  rel = rel.split(/[?#]/)[0]; if (copied.has(rel)) return; const src = path.join(ROOT, rel);
+  if (!fs.existsSync(src)) { console.warn('  ! 없는 파일 건너뜀:', rel); return; }
+  if (fs.statSync(src).isDirectory()) { for (const f of fs.readdirSync(src)) copy(rel + '/' + f); return; }
+  copied.add(rel); const dst = path.join(LDIR, rel); ensure(path.dirname(dst));
+  if (/\.js$/.test(rel) && rel.startsWith('js/')) {        // 문서 기준 상대 경로 → 레이아웃 절대 경로
+    fs.writeFileSync(dst, fs.readFileSync(src, 'utf8').replace(/(['"`])assets\//g, `$1${L}assets/`));
+  } else fs.copyFileSync(src, dst);
+  if (/\.css$/.test(rel)) for (const m of fs.readFileSync(src, 'utf8').matchAll(/url\(\s*['"]?(?!data:|https?:|#|%23)([^'")]+)/g)) copy(path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1])));
+}
+const extraCss = ['css/v2-chrome.css', 'css/news-board.css', 'css/login-brand.css'];
+[...cssList, ...extraCss, ...jsList.filter(j => !j.startsWith('data/')), ...chromeJs, 'js/news-pager.js', 'js/login-fold.js'].forEach(copy);
+for (const html of [body, chromeTop, chromeBottom]) for (const m of html.matchAll(new RegExp(`(?:src|href|srcset)="${L}([^"]+)"`, 'g'))) m[1].split(/,\s*/).forEach(u => copy(u.split(' ')[0]));
+for (const m of body.matchAll(/url\((?:\.\.\/)?(assets\/[^)'"]+)/g)) copy(m[1]);  // style="--img:url(../assets/…)"
+for (const j of copied) if (j.startsWith('js/')) for (const m of fs.readFileSync(path.join(ROOT, j), 'utf8').matchAll(/['"`](assets\/[^'"`]*)['"`]/g)) copy(m[1].replace(/\/$/, ''));
+copy('assets/img/icon/favicon.png'); copy('assets/img/icon/apple-touch-icon.png'); copy('assets/img/og-image.png');
+copy('assets/img/icon/logo-footer.webp');
+
+/* ---------- 4. 레이아웃 템플릿 ---------- */
+const VER = (() => { try { return cp.execSync('git rev-parse --short HEAD', { cwd: ROOT }).toString().trim(); } catch (e) { return 'nogit'; } })();
+const DIRTY = (() => { try { return cp.execSync('git status --porcelain', { cwd: ROOT }).toString().trim() ? '-dirty' : ''; } catch (e) { return ''; } })();
+const CV = VER + DIRTY.replace('-', '');                       // CSS·JS 캐시 버전 = 검수용 커밋
+const load = (list) => list.map((f, i) => `<load target="${f.replace(/^\//, '')}" index="${i + 1}" />`).join('\n');
+const scripts = list => list.map(f => `<script src="${L}${f}?v=${CV}"></script>`).join('\n');
+const INIT = `{@ require_once(_XE_PATH_ . 'layouts/${LNAME}/lib/ssa.php')}`;
+
+const mainCss = cssList.filter(c => !c.startsWith('assets/libraries')).concat();
+const mainJs = jsList.filter(j => !j.startsWith('data/'));
+const popupIdx = mainJs.indexOf('js/popup.js');
+
+const layoutHtml = `<!--// 순수안피부과 V2 레이아웃 (검수용 ${VER}${DIRTY} 에서 생성 · 직접 고치지 말고 검수용 수정 후 재생성) -->
+${INIT}
+{@ Context::addHtmlHeader('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')}
+{@ Context::addHtmlHeader('<link rel="icon" type="image/png" href="${L}assets/img/icon/favicon.png"><link rel="apple-touch-icon" href="${L}assets/img/icon/apple-touch-icon.png">')}
+<script>document.documentElement.classList.add('js-on');</script>
+
+<!--// ① 메인 화면 (index, 회원 기능 요청이 아닐 때) -->
+<block cond="ssa_is_main_view($act)">
+<load target="assets/libraries/swiper/swiper-bundle.min.css" index="1" />
+${load(mainCss.map(c => c)).replace(/index="(\d+)"/g, (m, n) => `index="${+n + 1}"`)}
+${body}
+<script>window.SS_FEEDS = {ssa_feeds_json()};</script>
+${scripts(mainJs.slice(0, popupIdx))}
+<script>window.SS_POPUPS = {ssa_popups_json($layout_info)};</script>
+${scripts(mainJs.slice(popupIdx))}
+</block>
+
+<!--// ② 메인 주소로 들어오는 회원 기능(로그인·회원가입·정보수정 등): 서브 공통 영역 + XE 본문 -->
+<block cond="!ssa_is_main_view($act)">
+<include target="_v2c_head.html" />
+<load target="css/login-brand.css" index="90" cond="$act == 'dispMemberLoginForm'" />
+<include target="_v2c_top.html" />
+<div class="ssa-content">{$content}</div>
+<include target="_v2c_bottom.html" />
+</block>
+`;
+
+const v2cHead = `<!--// 서브 공통 영역 CSS (.v2c 안으로 한정 · 기존 본문 CSS와 충돌 방지 층 포함) -->
+<load target="css/v2-chrome.css" index="80" />
+`;
+const v2cTop = `${INIT}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n`;
+const v2cBottom = `<!--// 서브 공통 하단(대표전화·푸터·퀵메뉴) + 스크립트 -->\n${chromeBottom.trim()}\n${scripts(chromeJs)}\n`;
+
+/* 기존 main_layout 에 넣을 4줄 (서브페이지용). 스위치 파일이 있을 때만 작동 → 파일 이름만 바꾸면 즉시 원복 */
+const subPatchTop = `<!--// [V2 서브 공통영역 시작] 순수안 리디자인 · 제거하면 원복 -->
+{@ $ssa_v2_sub = file_exists(_XE_PATH_ . 'layouts/${LNAME}/SUB_ON') && $layout_info->layout_srl != 132}
+<include cond="$ssa_v2_sub" target="../${LNAME}/_v2c_head.html" />
+<include cond="$ssa_v2_sub" target="../${LNAME}/_v2c_top.html" />
+<!--// [V2 서브 공통영역 끝] -->
+`;
+const subPatchBottom = `<!--// [V2 서브 하단 시작] -->
+<include cond="$ssa_v2_sub" target="../${LNAME}/_v2c_bottom.html" />
+<!--// [V2 서브 하단 끝] -->
+`;
+
+write(path.join(LDIR, 'layout.html'), layoutHtml);
+write(path.join(LDIR, '_v2c_head.html'), v2cHead);
+write(path.join(LDIR, '_v2c_top.html'), v2cTop);
+write(path.join(LDIR, '_v2c_bottom.html'), v2cBottom);
+write(path.join(OUT, 'patches', 'main_layout.sub-top.html'), subPatchTop);
+write(path.join(OUT, 'patches', 'main_layout.sub-bottom.html'), subPatchBottom);
+for (const f of ['conf/info.xml', 'lib/ssa.php', 'lib/feeds.php', 'img/news-placeholder.svg']) {
+  const src = path.join(__dirname, 'xe-layout-src', f); write(path.join(LDIR, f), fs.readFileSync(src));
+}
+
+/* ---------- 5. 검사 ---------- */
+const problems = [];
+const tplFiles = ['layout.html', '_v2c_head.html', '_v2c_top.html', '_v2c_bottom.html'].map(f => [f, fs.readFileSync(path.join(LDIR, f), 'utf8')])
+  .concat([['patch-top', subPatchTop], ['patch-bottom', subPatchBottom]]);
+const OK_TPL = /^\{(@ |\$|ssa_[a-z_]+\(|ssa_url\()/;
+for (const [f, s] of tplFiles) {
+  for (const m of s.matchAll(/\{[^\s}]/g)) {
+    const frag = s.slice(m.index, m.index + 40);
+    if (!OK_TPL.test(frag)) problems.push(`${f}: XE 템플릿이 명령으로 읽을 수 있는 '{' → ${JSON.stringify(frag)}`);
+  }
+  if (/noindex/i.test(s)) problems.push(`${f}: noindex 포함`);
+  if (/yeombin\.github\.io/.test(s)) problems.push(`${f}: 검수용 주소 포함`);
+}
+for (const f of copied) if (/\.(css|js)$/.test(f) && /yeombin\.github\.io/.test(fs.readFileSync(path.join(LDIR, f), 'utf8'))) problems.push(`${f}: 검수용 주소 포함`);
+if (unmapped.size) problems.push('운영 주소로 바꾸지 못한 링크: ' + [...unmapped].join(', '));
+
+/* ---------- 6. 빌드 정보 · 파일 목록 ---------- */
+const files = [];
+(function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else files.push(path.relative(LDIR, p).replace(/\\/g, '/')); } })(LDIR);
+const total = files.reduce((s, f) => s + fs.statSync(path.join(LDIR, f)).size, 0);
+const info = { layout: LNAME, sourceCommit: VER + DIRTY, sourceBranch: (() => { try { return cp.execSync('git rev-parse --abbrev-ref HEAD', { cwd: ROOT }).toString().trim(); } catch (e) { return ''; } })(), builtAt: new Date(Date.now() + 9 * 3600e3).toISOString().replace('Z', '+09:00'), cacheVersion: CV, fileCount: files.length, totalBytes: total };
+write(path.join(LDIR, 'BUILD-INFO.json'), JSON.stringify(info, null, 2));
+write(path.join(OUT, 'FILES.txt'), files.sort().map(f => `/layouts/${LNAME}/${f}\t${fs.statSync(path.join(LDIR, f)).size}`).join('\n') + '\n');
+
+/* ---------- 7. 로컬 모의 렌더링 (XE 없이 검수) ---------- */
+global.window = {}; eval(read('data/feeds.js')); eval(read('data/popups.js'));
+const mockFeeds = JSON.parse(JSON.stringify(window.SS_FEEDS));
+for (const c of Object.values(mockFeeds.categories)) { (c.items || []).forEach(it => { if (!/^https?:/.test(it.url)) it.url = mapUrl(it.url).replace(/\{ssa_url\('(\w+)'\)\}/, '/s_4_1'); if (it.thumb && !/^https?:/.test(it.thumb)) it.thumb = '/_review/' + it.thumb; }); if (c.more && !/^https?:/.test(c.more)) c.more = '/s_4_1'; }
+const mockPop = JSON.parse(JSON.stringify(window.SS_POPUPS)); mockPop.items.forEach(it => { if (!/^https?:/.test(it.image)) it.image = '/_review/' + it.image; if (it.link && !/^https?:/.test(it.link)) it.link = '/'; });
+function mock(tpl, act) {
+  let s = tpl.replace(/<!--\/\/[^]*?-->\n?/g, '').replace(/\{@ [^\n]*\}\n?/g, '');
+  s = s.replace(/<block cond="ssa_is_main_view\(\$act\)">([^]*?)<\/block>\n*<block cond="!ssa_is_main_view\(\$act\)">([^]*?)<\/block>/, (m, a, b) => act ? b : a);
+  s = s.replace(/<load target="([^"]+)"[^>]*\/>/g, (m, t) => `<link rel="stylesheet" href="${L}${t}">`);
+  s = s.replace(/<include target="([^"]+)" \/>/g, (m, t) => mock(fs.readFileSync(path.join(LDIR, t), 'utf8')));
+  s = s.replace(/\{ssa_feeds_json\(\)\}/g, JSON.stringify(mockFeeds)).replace(/\{ssa_popups_json\(\$layout_info\)\}/g, JSON.stringify(mockPop));
+  s = s.replace(/\{ssa_url\('(\w+)'\)\}/g, '/s_4_1').replace(/\{\$content\}/g, act ? '<div style="padding:200px 20px;text-align:center">[XE 본문 자리 — 로그인 폼 등]</div>' : '');
+  return s;
+}
+const page = (t, b) => `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>${t}</title></head><body>\n${b}\n</body></html>\n`;
+const PV = path.join(OUT, 'preview'); fs.rmSync(PV, { recursive: true, force: true });
+write(path.join(PV, 'index.html'), page('V2 메인 모의 렌더링', mock(layoutHtml, false)));
+write(path.join(PV, 'member.html'), page('V2 회원 화면 모의 렌더링', mock(layoutHtml, true)));
+const subSample = sample.replace(/<!-- v2c:head -->[^]*?<!-- \/v2c:head -->/, `<link rel="stylesheet" href="${L}css/v2-chrome.css">`)
+  .replace(/<!-- v2c:top -->[^]*?<!-- \/v2c:top -->/, mock(v2cTop)).replace(/<!-- v2c:bottom -->[^]*?<!-- \/v2c:bottom -->/, mock(v2cBottom)).replace(/<!-- v2c:js -->[^]*?<!-- \/v2c:js -->/, '')
+  .replace(/(href|src)="\.\.\/\.\.\/assets\//g, '$1="/_review/assets/');
+write(path.join(PV, 'sub-greeting.html'), subSample);
+
+console.log(JSON.stringify(info));
+if (problems.length) { console.error('\n검사 실패:\n- ' + problems.join('\n- ')); process.exit(1); }
+console.log('검사 통과: XE 템플릿 충돌 없음 · noindex 없음 · 검수용 주소 없음 · 링크 전부 운영 주소로 변환');
