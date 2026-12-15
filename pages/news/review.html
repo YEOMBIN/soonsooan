@@ -74,8 +74,8 @@ xe.msg_no_shortcut = "바로가기는 선택 할 수 없습니다.";
 xe.msg_select_menu = "대상 메뉴 선택";
 //]]>
 </script>
-<link rel="stylesheet" href="../../css/news-board.css?v=20261214i">
-<!-- v2c:head --><link rel="stylesheet" href="../../css/v2-chrome.css?v=20261202c"><!-- /v2c:head -->
+<link rel="stylesheet" href="../../css/news-board.css?v=20261215a">
+<!-- v2c:head --><link rel="stylesheet" href="../../css/v2-chrome.css?v=20261215c"><!-- /v2c:head -->
 </head>
 <body>
 <!-- v2c:top --><div class="v2c v2c--sub v2c--top"><header class="gnb" id="gnb" data-tone="light">
@@ -152,6 +152,7 @@ xe.msg_select_menu = "대상 메뉴 선택";
       </ul>
     </nav>
     <div class="gnb__util">
+      <a class="gnb__admin" href="../../index.html#xe-admin" data-admin-only hidden title="XE 관리자 화면">관리</a>
       <a class="gnb__icon" href="../../pages/etc/login.html" aria-label="로그인 / 회원가입" title="로그인 / 회원가입"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.9-3.6 3.9-6 7.5-6s6.6 2.4 7.5 6"/></svg></a>
     </div>
     <button class="gnb__menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
@@ -215,8 +216,10 @@ xe.msg_select_menu = "대상 메뉴 선택";
       </li>
       </ul>
       <a class="drawer__login" href="../../pages/etc/login.html">로그인 ㅣ 회원가입</a>
+      <a class="drawer__admin" href="../../index.html#xe-admin" data-admin-only hidden>관리</a>
     </nav>
   </div>
+  <script id="ssa-admin-preview">(function(){try{var m=/[?&]admin=([01])/.exec(location.search);if(m){if(m[1]==='1')sessionStorage.setItem('ssaAdmin','1');else sessionStorage.removeItem('ssaAdmin');}if(sessionStorage.getItem('ssaAdmin')!=='1')return;document.querySelectorAll('[data-admin-only]').forEach(function(e){e.hidden=false;e.addEventListener('click',function(ev){ev.preventDefault();alert('검수용 시안입니다. 운영 홈페이지에서는 XE 관리자 화면으로 이동합니다.');});});}catch(e){}})();</script>
 </header></div><!-- /v2c:top -->
 
 <!--
@@ -537,6 +540,179 @@ Copyright inpleworks, Co.
 				<a class="snews__gate-btn" href="../etc/signup.html">회원가입</a>
 			</div>
 		</section>
+<!-- REVIEW-MEMBER:START -->
+		<div id="review-member" hidden>
+		<p class="snews__sample-note">검수용 예시 화면입니다. 운영 홈페이지에서는 로그인한 회원에게 실제 치료후기가 이 디자인으로 보입니다.</p>
+		<div class="snews__toolbar"><p class="snews__count">전체 <b>12</b>건</p><div class="snews__view" role="group" aria-label="보기 방식"><button type="button" data-view="gallery" aria-pressed="true"><span class="snews__ico snews__ico--grid" aria-hidden="true"></span>갤러리</button><button type="button" data-view="list" aria-pressed="false"><span class="snews__ico snews__ico--list" aria-hidden="true"></span>목록</button></div></div>
+		<ul class="snews__grid" data-pager>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">리프팅 시술 후기</strong><span class="snews__date">2026.12.01</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">색소 레이저 치료 후기</strong><span class="snews__date">2026.11.24</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">홍조 치료 후기</strong><span class="snews__date">2026.11.18</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">보톡스 시술 후기</strong><span class="snews__date">2026.11.10</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">여드름 흉터 치료 후기</strong><span class="snews__date">2026.11.03</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">피부결 관리 후기</strong><span class="snews__date">2026.10.27</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">탄력 관리 후기</strong><span class="snews__date">2026.10.20</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">기미 치료 후기</strong><span class="snews__date">2026.10.14</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">스킨부스터 시술 후기</strong><span class="snews__date">2026.10.06</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">리프팅 재방문 후기</strong><span class="snews__date">2026.09.29</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">트러블 관리 후기</strong><span class="snews__date">2026.09.22</span></span>
+				</a>
+			</li>
+			<li class="snews__item">
+				<a class="snews__card" href="review-sample.html">
+					<span class="snews__thumb"><img src="../../assets/img/news/review-sample.svg" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em class="snews__badge">예시</em><strong class="snews__name">잡티 치료 후기</strong><span class="snews__date">2026.09.15</span></span>
+				</a>
+			</li>
+		</ul>
+		<table class="snews__table">
+			<caption class="snews__sr">치료후기 목록(예시)</caption>
+			<colgroup><col class="c-no"><col><col class="c-author"><col class="c-date"><col class="c-hit"></colgroup>
+			<thead><tr><th scope="col">번호</th><th scope="col">제목</th><th scope="col">글쓴이</th><th scope="col">날짜</th><th scope="col">조회 수</th></tr></thead>
+			<tbody data-pager>
+				<tr>
+					<td class="snews__no">12</td>
+					<td class="snews__subject"><a href="review-sample.html">리프팅 시술 후기</a></td>
+					<td class="snews__author">회원A</td>
+					<td class="snews__when">2026.12.01</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">11</td>
+					<td class="snews__subject"><a href="review-sample.html">색소 레이저 치료 후기</a></td>
+					<td class="snews__author">회원B</td>
+					<td class="snews__when">2026.11.24</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">10</td>
+					<td class="snews__subject"><a href="review-sample.html">홍조 치료 후기</a></td>
+					<td class="snews__author">회원C</td>
+					<td class="snews__when">2026.11.18</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">9</td>
+					<td class="snews__subject"><a href="review-sample.html">보톡스 시술 후기</a></td>
+					<td class="snews__author">회원D</td>
+					<td class="snews__when">2026.11.10</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">8</td>
+					<td class="snews__subject"><a href="review-sample.html">여드름 흉터 치료 후기</a></td>
+					<td class="snews__author">회원E</td>
+					<td class="snews__when">2026.11.03</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">7</td>
+					<td class="snews__subject"><a href="review-sample.html">피부결 관리 후기</a></td>
+					<td class="snews__author">회원F</td>
+					<td class="snews__when">2026.10.27</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">6</td>
+					<td class="snews__subject"><a href="review-sample.html">탄력 관리 후기</a></td>
+					<td class="snews__author">회원G</td>
+					<td class="snews__when">2026.10.20</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">5</td>
+					<td class="snews__subject"><a href="review-sample.html">기미 치료 후기</a></td>
+					<td class="snews__author">회원H</td>
+					<td class="snews__when">2026.10.14</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">4</td>
+					<td class="snews__subject"><a href="review-sample.html">스킨부스터 시술 후기</a></td>
+					<td class="snews__author">회원I</td>
+					<td class="snews__when">2026.10.06</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">3</td>
+					<td class="snews__subject"><a href="review-sample.html">리프팅 재방문 후기</a></td>
+					<td class="snews__author">회원J</td>
+					<td class="snews__when">2026.09.29</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">2</td>
+					<td class="snews__subject"><a href="review-sample.html">트러블 관리 후기</a></td>
+					<td class="snews__author">회원K</td>
+					<td class="snews__when">2026.09.22</td>
+					<td class="snews__hit">0</td>
+				</tr>
+				<tr>
+					<td class="snews__no">1</td>
+					<td class="snews__subject"><a href="review-sample.html">잡티 치료 후기</a></td>
+					<td class="snews__author">회원L</td>
+					<td class="snews__when">2026.09.15</td>
+					<td class="snews__hit">0</td>
+				</tr>
+			</tbody>
+		</table>
+		<nav class="snews__pager" aria-label="페이지" data-per="12"></nav>
+		</div>
+		<script>(function(){try{var q=/[?&](member|admin)=1/.test(location.search);if(q)sessionStorage.setItem('ssaMember','1');if(sessionStorage.getItem('ssaMember')!=='1'&&sessionStorage.getItem('ssaAdmin')!=='1')return;var g=document.querySelector('.snews__gate'),m=document.getElementById('review-member');if(g)g.hidden=true;if(m)m.hidden=false;}catch(e){}})();</script>
+<!-- REVIEW-MEMBER:END -->
 	</div>
 </main>
 <footer id="footer">
@@ -740,6 +916,7 @@ Copyright inpleworks, Co.
   <button class="quick__top" type="button" aria-label="맨 위로 이동"><span class="quick__top-label">TOP <i aria-hidden="true">↑</i></span><img class="quick__top-arrow" src="../../assets/img/icon/quick-top.svg" alt="" width="19" height="11"></button>
   <button class="quick__fab" type="button" aria-expanded="false" aria-controls="quick-menu" aria-label="빠른 메뉴 열기"><span class="quick__fab-icon" aria-hidden="true"></span></button>
 </aside></div><!-- /v2c:bottom -->
-<!-- v2c:js --><script src="../../js/navigation.js?v=20261202c"></script><script src="../../js/quick.js?v=20261202c"></script><script src="../../js/v2-chrome-sub.js?v=20261202c"></script><!-- /v2c:js -->
+<!-- v2c:js --><script src="../../js/navigation.js?v=20261215c"></script><script src="../../js/quick.js?v=20261215c"></script><script src="../../js/v2-chrome-sub.js?v=20261215c"></script><!-- /v2c:js -->
+<script src="../../js/news-pager.js?v=20261214b"></script>
 </body>
 </html>

@@ -37,6 +37,9 @@ function mapUrl(rootRel) {            // rootRel: 사이트 루트 기준 상대
 }
 // HTML 안의 href/src/srcset 을 변환. base = 이 HTML 파일이 있던 폴더(루트 기준)
 function rewriteHtml(html, base) {
+  // 관리자 전용 「관리」: 검수용(?admin=1 스크립트) → 운영(XE 관리자 로그인일 때만 출력)
+  html = html.replace(/\s*<script id="ssa-admin-preview">[\s\S]*?<\/script>/g, '')
+    .replace(/href="[^"]*#xe-admin" data-admin-only hidden/g, 'href="/index.php?module=admin" cond="$logged_info->is_admin==\'Y\'"');
   return html.replace(/\b(href|src|srcset)="([^"]*)"/g, (all, a, v) => {
     if (/^(https?:|tel:|mailto:|javascript:|data:|#|\/|\{)/.test(v)) return all;
     const conv = s => mapUrl(path.posix.normalize(path.posix.join(base, s.trim())));

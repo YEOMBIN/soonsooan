@@ -78,3 +78,10 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .gnb, .gnb::before, .gnb__logo img, .gnb__drop, .drawer, .drawer__sub { transition: none !important; }
 }
+
+/* 2026-12-15 관리자 로그인 시에만 보이는 「관리」 (검수용: ?admin=1) */
+.gnb__admin { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; margin-right: 6px; border: 1px solid #d7e8f6; border-radius: 999px; background: #fff; color: var(--v2-blue, #1f5f99); font-size: 13px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
+.gnb__admin[hidden] { display: none; }
+.gnb__admin:hover { background: #eaf4fb; }
+.drawer__admin { display: block; margin-top: 10px; font-size: 14px; color: var(--v2-blue, #1f5f99); text-decoration: none; }
+.drawer__admin[hidden] { display: none; }

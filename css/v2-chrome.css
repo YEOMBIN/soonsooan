@@ -139,6 +139,11 @@ html.is-locked, html.is-locked .v2c body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
 .v2c .gnb, .v2c .gnb::before, .v2c .gnb__logo img, .v2c .gnb__drop, .v2c .drawer, .v2c .drawer__sub { transition: none !important; }
 }
+.v2c .gnb__admin { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; margin-right: 6px; border: 1px solid #d7e8f6; border-radius: 999px; background: #fff; color: var(--v2-blue, #1f5f99); font-size: 13px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
+.v2c .gnb__admin[hidden] { display: none; }
+.v2c .gnb__admin:hover { background: #eaf4fb; }
+.v2c .drawer__admin { display: block; margin-top: 10px; font-size: 14px; color: var(--v2-blue, #1f5f99); text-decoration: none; }
+.v2c .drawer__admin[hidden] { display: none; }
 .v2c .foot { background: #fff; }
 .v2c .foot__inner { position: relative; height: calc(297 * var(--s)); width: 100%; max-width: 1920px; margin-inline: auto; }
 .v2c .foot__logo { position: absolute; left: calc(357 * var(--s)); top: calc(92 * var(--s)); width: calc(399 * var(--s)); height: auto; }
