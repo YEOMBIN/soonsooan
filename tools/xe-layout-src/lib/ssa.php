@@ -29,6 +29,8 @@ if (!defined('SSA_V2')) {
 	function ssa_is_main_view($act) { return !$act || $act == 'dispPageIndex'; }
 
 	function ssa_url($kind) {
+		if ($kind == 'logout') return getUrl('', 'mid', 'index', 'act', 'dispMemberLogout');
+		if ($kind == 'member') return getUrl('', 'mid', 'index', 'act', 'dispMemberInfo');
 		$c = ssa_cfg($kind == 'column' ? 'cat_column' : 'cat_notice');
 		return $c ? getUrl('', 'mid', ssa_cfg('board_mid'), 'category', $c) : getUrl('', 'mid', ssa_cfg('board_mid'));
 	}
