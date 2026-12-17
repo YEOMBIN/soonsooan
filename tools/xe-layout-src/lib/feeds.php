@@ -13,12 +13,14 @@ function ssa_doc_items($category_srl, $skip_category) {
 	$args->page = 1;
 	$args->sort_index = 'regdate';
 	$args->order_type = 'desc';
+	$args->statusList = array('PUBLIC');   // 공개 글만. 숨김(비공개·임시저장)·비밀글은 메인에 절대 노출하지 않음
 	if ($category_srl) $args->category_srl = $category_srl;
 	$out = $oDocumentModel->getDocumentList($args, false, false);
 	$items = array();
 	if ($out && !empty($out->data)) {
 		foreach ($out->data as $doc) {
 			if (count($items) >= ssa_cfg('list_count')) break;
+			if ($doc->get('status') !== 'PUBLIC') continue;   // 이중 확인: 숨김 처리 글 제외
 			if ($doc->isSecret()) continue;
 			if ($skip_category && $doc->get('category_srl') == $skip_category) continue;
 			$t = $doc->getThumbnail(400, 400, 'crop');
