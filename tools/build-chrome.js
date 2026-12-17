@@ -10,7 +10,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const VER = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '') + 'c';
+const VER = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '') + (process.env.CHROME_REV || 'c');
 
 /* ---------- 1. 메인에서 공통 마크업 추출 ---------- */
 const index = read('index.html');

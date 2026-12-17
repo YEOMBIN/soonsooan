@@ -16,7 +16,7 @@
 
   function render() {
     var past = window.scrollY > OFFSET;
-    gnb.classList.toggle('is-solid', past || hovering || focused || !!openItem || gnb.classList.contains('is-menu'));
+    gnb.classList.toggle('is-solid', past || hovering || focused || !!openItem || gnb.classList.contains('is-menu') || gnb.classList.contains('is-member-open'));
   }
   window.addEventListener('scroll', function () {
     if (ticking) return;
@@ -147,6 +147,23 @@
     });
   });
   window.addEventListener('resize', function () { if (window.innerWidth > 1024 && menuBtn.getAttribute('aria-expanded') === 'true') setMenu(false); });
+
+  /* ----- 로그인 회원 메뉴(사람 아이콘): 클릭으로 열고, 바깥 클릭·Esc·다른 곳 포커스로 닫기 ----- */
+  var mBtn = gnb.querySelector('.gnb__member-btn');
+  var mMenu = mBtn && document.getElementById(mBtn.getAttribute('aria-controls'));
+  if (mBtn && mMenu) {
+    var setMember = function (open) {
+      mBtn.setAttribute('aria-expanded', String(open));
+      mMenu.hidden = !open;
+      gnb.classList.toggle('is-member-open', open);
+      render();
+    };
+    mBtn.addEventListener('click', function (e) { e.stopPropagation(); setMember(mMenu.hidden); });
+    document.addEventListener('click', function (e) { if (!mMenu.hidden && !mMenu.contains(e.target)) setMember(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mMenu.hidden) { setMember(false); mBtn.focus(); } });
+    mMenu.addEventListener('focusout', function (e) { if (e.relatedTarget && !mMenu.contains(e.relatedTarget) && e.relatedTarget !== mBtn) setMember(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth <= 1024 && !mMenu.hidden) setMember(false); });
+  }
 
   window.SSNav = { setTone: function (tone) { gnb.dataset.tone = tone; } };
 })();

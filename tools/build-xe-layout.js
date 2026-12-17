@@ -41,11 +41,20 @@ function rewriteHtml(html, base) {
   html = html.replace(/\s*<script id="ssa-admin-preview">[\s\S]*?<\/script>/g, '')
     .replace(/href="[^"]*#xe-counsel" data-admin-only hidden/g, 'href="/counsel" cond="$logged_info->is_admin==\'Y\'"')
     .replace(/href="[^"]*#xe-admin" data-admin-only hidden/g, 'href="/index.php?module=admin" cond="$logged_info->is_admin==\'Y\'"');
-  // 로그인 상태: 비로그인 = 로그인 아이콘, 로그인 = 로그아웃 아이콘 (+모바일 메뉴 「회원정보 ㅣ 로그아웃」)
-  html = html.replace(/(<a class="gnb__icon" href="[^"]*login\.html")( aria-label="로그인 \/ 회원가입" title="로그인 \/ 회원가입">)([\s\S]*?<\/a>)/g,
-      (m, a, b, c) => `${a} cond="!$is_logged"${b}${c}<a class="gnb__icon" href="{ssa_url('logout')}" cond="$is_logged" aria-label="로그아웃" title="로그아웃">${c}`)
-    .replace(/(<a class="drawer__login" href="[^"]*login\.html")(>로그인 ㅣ 회원가입<\/a>)/g,
-      '$1 cond="!$is_logged"$2<a class="drawer__login" href="{ssa_url(\'member\')}" cond="$is_logged">회원정보</a><a class="drawer__login" href="{ssa_url(\'logout\')}" cond="$is_logged">로그아웃</a>');
+  // 로그인 상태(검수용 ?member=1·?admin=1 → 운영 XE 조건)
+  //   비로그인: 사람 아이콘 = 로그인 화면 / 로그인: 사람 아이콘 = 회원 메뉴 드롭다운(XE 회원 메뉴 목록 그대로 + 비밀번호 변경)
+  //   관리자: 회원 메뉴에 「레이아웃 설정」「관리」 추가. 모바일 메뉴도 같은 목록
+  html = html.replace(/(?:\s*<li data-member-sample>[\s\S]*?<\/li>)+/g, m => {
+      const ind = (m.match(/\n([ \t]*)<li/) || [, ''])[1];
+      return `\n${ind}<li loop="$logged_info->menu_list=>$key,$val"><a href="{ssa_member_url($key)}">{ssa_lang($val)}</a></li>\n${ind}<li cond="!ssa_has_menu('dispMemberModifyPassword')"><a href="{ssa_member_url('dispMemberModifyPassword')}">비밀번호 변경</a></li>`;
+    })
+    .replace(/<li data-admin-only hidden/g, '<li cond="$logged_info->is_admin==\'Y\'"')
+    .replace(/href="[^"]*#xe-admin"/g, 'href="/index.php?module=admin"')
+    .replace(/href="[^"]*#xe-layout"/g, 'href="{ssa_layout_url($layout_info)}"')
+    .replace(/href="[^"]*#xe-logout"/g, 'href="{ssa_url(\'logout\')}"')
+    .replace(/ data-member-only hidden/g, ' cond="$is_logged"')
+    .replace(/ data-guest-only/g, ' cond="!$is_logged"');
+  if (/#xe-|data-(member|guest|admin)-only|data-member-sample/.test(html)) throw new Error('검수용 로그인 표시가 운영 변환 뒤에 남음');
   return html.replace(/\b(href|src|srcset)="([^"]*)"/g, (all, a, v) => {
     if (/^(https?:|tel:|mailto:|javascript:|data:|#|\/|\{)/.test(v)) return all;
     const conv = s => mapUrl(path.posix.normalize(path.posix.join(base, s.trim())));
