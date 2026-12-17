@@ -125,8 +125,10 @@ const mainCss = cssList.filter(c => !c.startsWith('assets/libraries')).concat();
 const mainJs = jsList.filter(j => !j.startsWith('data/'));
 const popupIdx = mainJs.indexOf('js/popup.js');
 
+const analyticsTag = `<script src="${L}js/analytics.js?v=${CV}" defer></script>`;
 const layoutHtml = `<!--// 순수안피부과 V2 레이아웃 (검수용 ${VER}${DIRTY} 에서 생성 · 직접 고치지 말고 검수용 수정 후 재생성) -->
 ${INIT}
+${analyticsTag}
 {@ Context::addHtmlHeader('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')}
 {@ Context::addHtmlHeader('<link rel="icon" type="image/png" href="${L}assets/img/icon/favicon.png"><link rel="apple-touch-icon" href="${L}assets/img/icon/apple-touch-icon.png">')}
 <script>document.documentElement.classList.add('js-on');</script>
@@ -170,7 +172,8 @@ ${scripts(loginJs)}
 </block>
 `;
 
-const v2cHead = `<!--// 서브 공통 영역 CSS (.v2c 안으로 한정 · 기존 본문 CSS와 충돌 방지 층 포함) -->
+const v2cHead = `${analyticsTag}
+<!--// 서브 공통 영역 CSS (.v2c 안으로 한정 · 기존 본문 CSS와 충돌 방지 층 포함) -->
 <load target="css/v2-chrome.css" index="80" />
 `;
 const v2cTop = `${INIT}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n`;
@@ -194,7 +197,9 @@ write(path.join(LDIR, '_v2c_top.html'), v2cTop);
 write(path.join(LDIR, '_v2c_bottom.html'), v2cBottom);
 write(path.join(OUT, 'patches', 'main_layout.sub-top.html'), subPatchTop);
 write(path.join(OUT, 'patches', 'main_layout.sub-bottom.html'), subPatchBottom);
-for (const f of ['conf/info.xml', 'lib/ssa.php', 'lib/feeds.php', 'img/news-placeholder.svg', 'js/consult-xe.js', 'js/login-xe.js']) {
+// 기존 운영본에는 이 한 조각만 공통 헤더에 추가. 레이아웃 교체와 독립.
+write(path.join(OUT, 'patches', 'ga4-common-header.html'), '<script>\n' + read('tools/xe-layout-src/js/analytics.js') + '</script>\n');
+for (const f of ['conf/info.xml', 'lib/ssa.php', 'lib/feeds.php', 'img/news-placeholder.svg', 'js/consult-xe.js', 'js/login-xe.js', 'js/analytics.js']) {
   const src = path.join(__dirname, 'xe-layout-src', f); write(path.join(LDIR, f), fs.readFileSync(src));
 }
 
