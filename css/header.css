@@ -90,3 +90,9 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .gnb__admin:hover { color: var(--v2-sky); background: #fff; }
 /* 2026-12-15 「관리」 호버·클릭: 홈페이지 공통 네이비 버튼 효과 */
 .gnb__admin:hover, .gnb__admin:focus-visible, .gnb__admin:active { background: var(--v2-navy, #0b2547); border-color: var(--v2-navy, #0b2547); color: #fff; }
+/* 2026-12-17 관리자 전용 「빠른 상담 관리」 추가: 줄바꿈 방지, 두 버튼 간격 */
+.gnb__admin { white-space: nowrap; }
+.gnb__admin + .gnb__admin { margin-left: 0; }
+@media (min-width: 1025px) and (max-width: 1200px) { .gnb__admin { padding: 0 12px; margin-right: 4px; font-size: 15px; } }
+/* 관리자 버튼 2개가 보일 때만(일반 방문자 화면 영향 없음) 좁은 PC 폭에서 좌우 여백·메뉴 간격을 줄여 겹침 방지 */
+@media (min-width: 1025px) and (max-width: 1240px) { .gnb__inner:has(.gnb__admin:not([hidden])) { padding-inline: 32px; } .gnb__inner:has(.gnb__admin:not([hidden])) .gnb__list { gap: 26px; } }

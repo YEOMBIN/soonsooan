@@ -27,7 +27,7 @@
 
 <link rel="stylesheet" href="css/fonts.css?v=20261202u">
 <link rel="stylesheet" href="css/base.css?v=20261202u">
-<link rel="stylesheet" href="css/header.css?v=20261215c">
+<link rel="stylesheet" href="css/header.css?v=20261217a">
 <link rel="stylesheet" href="css/hero.css?v=20261202u">
 <link rel="stylesheet" href="css/news.css?v=20261202u">
 <link rel="stylesheet" href="css/treatment.css?v=20261202u">
@@ -125,6 +125,7 @@
     </nav>
     <div class="gnb__util">
       <a class="gnb__admin" href="#xe-admin" data-admin-only hidden title="XE 관리자 화면">관리</a>
+      <a class="gnb__admin" href="#xe-counsel" data-admin-only hidden title="빠른 상담 접수 목록">빠른 상담 관리</a>
       <a class="gnb__icon" href="pages/etc/login.html" aria-label="로그인 / 회원가입" title="로그인 / 회원가입"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.9-3.6 3.9-6 7.5-6s6.6 2.4 7.5 6"/></svg></a>
     </div>
     <button class="gnb__menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
@@ -189,6 +190,7 @@
       </ul>
       <a class="drawer__login" href="pages/etc/login.html">로그인 ㅣ 회원가입</a>
       <a class="drawer__admin" href="#xe-admin" data-admin-only hidden>관리</a>
+      <a class="drawer__admin" href="#xe-counsel" data-admin-only hidden>빠른 상담 관리</a>
     </nav>
   </div>
   <script id="ssa-admin-preview">(function(){try{var m=/[?&]admin=([01])/.exec(location.search);if(m){if(m[1]==='1')sessionStorage.setItem('ssaAdmin','1');else sessionStorage.removeItem('ssaAdmin');}if(sessionStorage.getItem('ssaAdmin')!=='1')return;document.querySelectorAll('[data-admin-only]').forEach(function(e){e.hidden=false;e.addEventListener('click',function(ev){ev.preventDefault();alert('검수용 시안입니다. 운영 홈페이지에서는 XE 관리자 화면으로 이동합니다.');});});}catch(e){}})();</script>

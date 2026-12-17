@@ -147,6 +147,15 @@ html.is-locked, html.is-locked .v2c body { overflow: hidden; }
 .v2c .gnb__admin { height: 42px; padding: 0 18px; margin-right: 8px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg); transition: color .25s ease, background-color .25s ease; }
 .v2c .gnb__admin:hover { color: var(--v2-sky); background: #fff; }
 .v2c .gnb__admin:hover, .v2c .gnb__admin:focus-visible, .v2c .gnb__admin:active { background: var(--v2-navy, #0b2547); border-color: var(--v2-navy, #0b2547); color: #fff; }
+.v2c .gnb__admin { white-space: nowrap; }
+.v2c .gnb__admin + .gnb__admin { margin-left: 0; }
+@media (min-width: 1025px) and (max-width: 1200px) {
+.v2c .gnb__admin { padding: 0 12px; margin-right: 4px; font-size: 15px; }
+}
+@media (min-width: 1025px) and (max-width: 1240px) {
+.v2c .gnb__inner:has(.gnb__admin:not([hidden])) { padding-inline: 32px; }
+.v2c .gnb__inner:has(.gnb__admin:not([hidden])) .gnb__list { gap: 26px; }
+}
 .v2c .foot { background: #fff; }
 .v2c .foot__inner { position: relative; height: calc(297 * var(--s)); width: 100%; max-width: 1920px; margin-inline: auto; }
 .v2c .foot__logo { position: absolute; left: calc(357 * var(--s)); top: calc(92 * var(--s)); width: calc(399 * var(--s)); height: auto; }

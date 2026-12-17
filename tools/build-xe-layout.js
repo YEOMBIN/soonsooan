@@ -39,6 +39,7 @@ function mapUrl(rootRel) {            // rootRel: 사이트 루트 기준 상대
 function rewriteHtml(html, base) {
   // 관리자 전용 「관리」: 검수용(?admin=1 스크립트) → 운영(XE 관리자 로그인일 때만 출력)
   html = html.replace(/\s*<script id="ssa-admin-preview">[\s\S]*?<\/script>/g, '')
+    .replace(/href="[^"]*#xe-counsel" data-admin-only hidden/g, 'href="/counsel" cond="$logged_info->is_admin==\'Y\'"')
     .replace(/href="[^"]*#xe-admin" data-admin-only hidden/g, 'href="/index.php?module=admin" cond="$logged_info->is_admin==\'Y\'"');
   // 로그인 상태: 비로그인 = 로그인 아이콘, 로그인 = 로그아웃 아이콘 (+모바일 메뉴 「회원정보 ㅣ 로그아웃」)
   html = html.replace(/(<a class="gnb__icon" href="[^"]*login\.html")( aria-label="로그인 \/ 회원가입" title="로그인 \/ 회원가입">)([\s\S]*?<\/a>)/g,
