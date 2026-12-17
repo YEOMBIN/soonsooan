@@ -107,6 +107,8 @@ html.v2c-sub body { padding-top: var(--gnb-h) !important; }
 .v2c--top { position: relative; z-index: 1000; }
 .v2c--bottom { position: relative; z-index: 5; clear: both; }
 `;
+// 기존 상세페이지 가로 넘침 수정(선택자 그대로, 접두사 없이)
+css += "\n" + read('css/legacy-fix.css');
 fs.writeFileSync(path.join(ROOT, 'css/v2-chrome.css'), css);
 
 /* ---------- 3. 페이지에 주입 ---------- */
