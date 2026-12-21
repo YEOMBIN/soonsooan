@@ -4,7 +4,7 @@
    PC·태블릿: 가로 스크롤(드래그·휠·스크롤바) + 맨 끝 '자세히 보기' 카드
    모바일(≤767): 1행 가로 캐러셀(scroll-snap, 다음 카드 살짝 보임) + 하단 [이전 | 진행선 | 다음] + '자세히 보기' 버튼 (2026-11-21)
    썸네일: 정사각형 칸 안에 원본 비율 그대로(높이 기준, 크롭·변형 없음)
-   데이터: data/feeds.js (window.SS_FEEDS, 수동 갱신)
+   데이터: 검수용 = data/feeds.js(수동 갱신) / 운영 XE = lib/feeds.php 가 출력(게시판 즉시, 유튜브·블로그 1시간 캐시)
    ========================================================= */
 (function () {
   'use strict';
@@ -24,13 +24,14 @@
   var swiper = null, current = 'column', busy = false; // 2026-12-02 탭 순서 칼럼→유튜브→블로그→공지사항, 기본 칼럼
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function ext(url) { return /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''; }
+  // 다른 사이트(유튜브·블로그)만 새 탭. 같은 사이트 게시글은 절대 주소여도 같은 탭 (2026-12-21)
+  function ext(url) { try { return new URL(url, document.baseURI).origin !== location.origin ? ' target="_blank" rel="noopener"' : ''; } catch (e) { return ''; } }
 
   function card(key, it) {
     var src = it.thumb + (window.SS_FEEDS.version ? '?v=' + window.SS_FEEDS.version : '');
     var abs = new URL(src, document.baseURI).href; // CSS 변수 안 url()은 스타일시트 기준으로 풀리므로 절대 주소로
     return '<a class="ncard ncard--' + key + '" href="' + esc(it.url) + '"' + ext(it.url) + '>' +
-      '<span class="ncard__thumb" style="--thumb:url(' + esc(abs) + ')"><img src="' + esc(src) + '" alt="" loading="lazy" draggable="false"></span>' +
+      '<span class="ncard__thumb" style="--thumb:url(' + esc(abs) + ')"><img src="' + esc(src) + '"' + (it.fallback ? ' data-fallback="' + esc(it.fallback) + '"' : '') + ' alt="" loading="lazy" draggable="false"></span>' +
       '<span class="ncard__title">' + esc(it.title) + '</span>' +
       (it.date ? '<span class="ncard__date">' + esc(it.date) + '</span>' : '') + '</a>';
   }
@@ -41,6 +42,17 @@
       '<span class="ncard-more__label">' + esc(label) + '</span>' +
       (cat.empty ? '<span class="ncard-more__note">' + esc(cat.empty) + '</span>' : '') + '</a>';
   }
+
+  /* 이미지 실패 시: fallback(유튜브 4:3) → 기본 이미지 → 그래도 없으면 빈 칸(배경색) (2026-12-21) */
+  wrap.addEventListener('error', function (e) {
+    var img = e.target; if (!img || img.tagName !== 'IMG') return;
+    var next = img.getAttribute('data-fallback') || (img.getAttribute('data-ph') ? '' : (window.SS_FEEDS.placeholder || ''));
+    img.removeAttribute('data-fallback');
+    if (!next) { img.style.visibility = 'hidden'; return; }
+    if (next === window.SS_FEEDS.placeholder) img.setAttribute('data-ph', '1');
+    img.src = next;
+    if (img.parentNode && img.parentNode.style) img.parentNode.style.setProperty('--thumb', 'url(' + new URL(next, document.baseURI).href + ')');
+  }, true);
 
   function render(key) {
     var cat = feeds[key];

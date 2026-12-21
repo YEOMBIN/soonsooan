@@ -118,7 +118,7 @@ function ssa_news_item($doc, $pinned, $no, $tab) {
 	$secret = $doc->isSecret();
 	$it->cls = $pinned ? ' is-pinned' : '';
 	$it->url = ssa_news_h($doc->getPermanentUrl());
-	$it->title = ssa_news_h($doc->getTitleText());
+	$it->title = ssa_news_h(html_entity_decode($doc->getTitleText(), ENT_QUOTES, 'UTF-8'));   // XE 저장값(이미 코드화) 이중 변환 방지
 	$it->date = ssa_news_h($doc->getRegdate('Y.m.d'));
 	$it->author = ssa_news_h($doc->getNickName());
 	$it->hits = number_format((int)$doc->get('readed_count'));

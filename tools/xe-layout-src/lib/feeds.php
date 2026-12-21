@@ -5,8 +5,17 @@
    - 블로그 대표 이미지는 네이버 외부 표시 차단 때문에 서버에 내려받아(files/ssa_v2/) 사용
    - 방문자 대기 방지(2026-12-21): 캐시가 1시간 넘으면 화면은 이전 캐시로 바로 그리고, 브라우저가 lib/refresh.php 를
      따로 불러 뒤에서 갱신. 캐시가 아예 없거나 6시간 넘게 갱신 못 했을 때만 그 요청 안에서 직접 갱신.
-     한 번 갱신할 때 블로그 이미지는 최대 3장만 새로 내려받음(나머지는 다음 갱신 때) */
+     한 번 갱신할 때 블로그 이미지는 최대 3장만 새로 내려받음(나머지는 다음 갱신 때)
+   - 2026-12-21 보완: 썸네일 크롭 없이 원본 비율(ratio), 제목 특수문자 복원, 게시판 글은 같은 탭(상대 주소),
+     블로그 고해상도(type=w2, 네이버 Referer), 유튜브 쇼츠 원본 비율(oar2.jpg, 실패 시 hqdefault), 날짜 한국 시간 */
 if (!defined('__XE__') && !defined('SSA_STANDALONE')) exit();
+
+/* XE 는 제목을 저장할 때 HTML 특수문자를 코드로 바꿔 둠 → 원래 글자로 되돌림(화면에서는 js/news.js 가 다시 안전하게 처리) */
+function ssa_plain($s) { return html_entity_decode(strip_tags((string)$s), ENT_QUOTES, 'UTF-8'); }
+function ssa_kdate($s) {
+	try { $d = new DateTime((string)$s); $d->setTimezone(new DateTimeZone('Asia/Seoul')); return $d->format('Y.m.d'); } catch (Exception $e) { return ''; }
+}
+function ssa_https($u) { return preg_match('#^https://#i', (string)$u) ? (string)$u : ''; }
 
 function ssa_doc_items($category_srl, $skip_category) {
 	$oDocumentModel = getModel('document');
@@ -26,11 +35,11 @@ function ssa_doc_items($category_srl, $skip_category) {
 			if ($doc->get('status') !== 'PUBLIC') continue;   // 이중 확인: 숨김 처리 글 제외
 			if ($doc->isSecret()) continue;
 			if ($skip_category && $doc->get('category_srl') == $skip_category) continue;
-			$t = $doc->getThumbnail(400, 400, 'crop');
+			$t = $doc->getThumbnail(600, 600, 'ratio');   // 본문 첫 이미지, 크롭 없이 원본 비율(시안과 같음)
 			$items[] = array(
-				'title' => $doc->getTitleText(),
+				'title' => ssa_plain($doc->getTitleText()),
 				'date'  => $doc->getRegdate('Y.m.d'),
-				'url'   => $doc->getPermanentUrl(),
+				'url'   => getUrl('', 'mid', ssa_cfg('board_mid'), 'document_srl', $doc->get('document_srl')),   // 같은 사이트 상대 주소 → 같은 탭
 				'thumb' => $t ? $t : SSA_PLACEHOLDER,
 			);
 		}
@@ -38,22 +47,24 @@ function ssa_doc_items($category_srl, $skip_category) {
 	return $items;
 }
 
-function ssa_remote($url) {
+function ssa_remote($url, $referer = '') {
 	$t = ssa_cfg('remote_timeout');
+	$h = array('User-Agent' => 'Mozilla/5.0 (compatible; SoonsooanSite/2.0)');
+	if ($referer) $h['Referer'] = $referer;
 	if (class_exists('FileHandler') && method_exists('FileHandler', 'getRemoteResource')) {
-		$body = FileHandler::getRemoteResource($url, null, $t, 'GET', null, array('User-Agent' => 'Mozilla/5.0 (compatible; SoonsooanSite/2.0)'));
+		$body = FileHandler::getRemoteResource($url, null, $t, 'GET', null, $h);
 		if ($body) return $body;
 	}
 	if (function_exists('curl_init')) {
 		$ch = curl_init($url);
 		curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3,
-			CURLOPT_CONNECTTIMEOUT => $t, CURLOPT_TIMEOUT => $t, CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; SoonsooanSite/2.0)'));
+			CURLOPT_CONNECTTIMEOUT => $t, CURLOPT_TIMEOUT => $t, CURLOPT_USERAGENT => $h['User-Agent'], CURLOPT_REFERER => $referer));
 		$body = curl_exec($ch);
 		$code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 		curl_close($ch);
 		if ($body && $code >= 200 && $code < 300) return $body;
 	}
-	$ctx = stream_context_create(array('http' => array('timeout' => $t, 'header' => "User-Agent: Mozilla/5.0 (compatible; SoonsooanSite/2.0)\r\n")));
+	$ctx = stream_context_create(array('http' => array('timeout' => $t, 'header' => 'User-Agent: ' . $h['User-Agent'] . "\r\n" . ($referer ? 'Referer: ' . $referer . "\r\n" : ''))));
 	$body = @file_get_contents($url, false, $ctx);
 	return $body ? $body : null;
 }
@@ -67,11 +78,16 @@ function ssa_parse_youtube($xml) {
 		$yt = $e->children('http://www.youtube.com/xml/schemas/2015');
 		$id = (string) $yt->videoId;
 		if (!$id) continue;
+		if (!preg_match('/^[A-Za-z0-9_-]{6,20}$/', $id)) continue;
+		$link = '';
+		foreach ($e->link as $l) { if ((string) $l['rel'] == 'alternate') $link = ssa_https((string) $l['href']); }
 		$items[] = array(
-			'title' => (string) $e->title,
-			'date'  => date('Y.m.d', strtotime((string) $e->published)),
-			'url'   => 'https://www.youtube.com/watch?v=' . $id,
-			'thumb' => 'https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg',
+			'title' => ssa_plain($e->title),
+			'date'  => ssa_kdate($e->published),
+			'url'   => $link ? $link : 'https://www.youtube.com/watch?v=' . $id,   // 쇼츠는 /shorts/ 주소 그대로
+			// 원본 비율 이미지(쇼츠 1080×1920). 없는 영상이면 js/news.js 가 fallback(4:3)으로, 그것도 실패하면 기본 이미지로
+			'thumb' => 'https://i.ytimg.com/vi/' . $id . '/oar2.jpg',
+			'fallback' => 'https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg',
 		);
 	}
 	return $items;
@@ -83,7 +99,7 @@ function ssa_blog_thumb($src, $dir) {
 	if (is_file($file)) return '/' . $dir . $name;
 	if ($GLOBALS['ssa_thumb_budget'] <= 0) return null;   // 이번 갱신에서 내려받을 수 있는 수를 다 씀
 	$GLOBALS['ssa_thumb_budget']--;
-	$img = ssa_remote($src);
+	$img = ssa_remote($src, 'https://blog.naver.com/');
 	if (!$img || strlen($img) > 3 * 1024 * 1024) return null;
 	$tmp = $file . '.tmp';
 	if (@file_put_contents($tmp, $img) === false) return null;
@@ -99,12 +115,17 @@ function ssa_parse_blog($xml, $dir) {
 	if (!$x || !isset($x->channel)) return null;
 	foreach ($x->channel->item as $it) {
 		if (count($items) >= ssa_cfg('list_count')) break;
-		$link = preg_replace('/\?.*$/', '', (string) $it->link);
+		$link = ssa_https(preg_replace('/\?.*$/', '', trim((string) $it->link)));
+		if (!$link) continue;
 		$thumb = null;
-		if (preg_match('/<img[^>]+src=["\']([^"\']+)/i', (string) $it->description, $m)) $thumb = ssa_blog_thumb(html_entity_decode($m[1]), $dir);
+		// RSS 이미지는 작은 썸네일(type=s3, 365px) → 고해상도(type=w2, 약 740px)로 받음
+		if (preg_match('/<img[^>]+src=["\']([^"\']+)/i', (string) $it->description, $m)) {
+			$src = ssa_https(html_entity_decode($m[1]));
+			if ($src && preg_match('#^https://[a-z0-9.-]+\.pstatic\.net/#i', $src)) $thumb = ssa_blog_thumb(preg_replace('/\?.*$/', '', $src) . '?type=w2', $dir);
+		}
 		$items[] = array(
-			'title' => html_entity_decode(strip_tags((string) $it->title), ENT_QUOTES, 'UTF-8'),
-			'date'  => date('Y.m.d', strtotime((string) $it->pubDate)),
+			'title' => ssa_plain($it->title),
+			'date'  => ssa_kdate($it->pubDate),
 			'url'   => $link,
 			'thumb' => $thumb ? $thumb : SSA_PLACEHOLDER,
 		);
@@ -164,6 +185,7 @@ function ssa_feeds_json() {
 	$ext = ssa_external_feeds();
 	$feeds = array(
 		'updatedAt' => date('Y-m-d'),
+		'placeholder' => SSA_PLACEHOLDER,   // 이미지를 못 불러오면 js/news.js 가 이 기본 이미지로 바꿈
 		'stale' => !empty($ext['stale']),
 		'categories' => array(
 			'column'  => array('label' => '칼럼', 'more' => ssa_url('column'), 'moreLabel' => '칼럼 더보기',
