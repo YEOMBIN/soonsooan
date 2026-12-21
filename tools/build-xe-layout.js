@@ -16,7 +16,11 @@ const L = '/layouts/' + LNAME + '/';               // 운영 사이트 루트 �
 const LDIR = path.join(OUT, 'layouts', LNAME);
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const ensure = d => fs.mkdirSync(d, { recursive: true });
-const write = (f, s) => { ensure(path.dirname(f)); fs.writeFileSync(f, s); };
+/* XE 템플릿은 {함수()} 를 "컴파일 시점에 함수가 이미 있을 때만" PHP로 바꾼다(TemplateHandler::_parseResource).
+   ssa_* 함수는 실행 중 require_once 로 불러오므로 첫 컴파일 때는 없음 → 글자 그대로 찍힌다(2026-12-21 운영에서 확인).
+   그래서 레이아웃 파일의 {ssa_…()} 는 항상 {@echo ssa_…()} 로 바꿔서 쓴다. */
+const xeFn = s => s.replace(/\{(ssa_[a-z_]+\([^{}]*\))\}/g, '{@echo $1}');
+const write = (f, s) => { ensure(path.dirname(f)); fs.writeFileSync(f, typeof s === 'string' && /\.html$/.test(f) && f.startsWith(LDIR) ? xeFn(s) : s); };
 
 /* ---------- 0. 검수용 페이지 → 운영 주소 표 (tools/clone-pages.js 의 목록을 그대로 사용) ---------- */
 const MAP = {};
