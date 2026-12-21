@@ -1,0 +1,128 @@
+/* 2026-12-21 회원 페이지 2종(아이디·비밀번호 찾기 / 회원가입) — 로그인 페이지와 같은 디자인 언어
+   - 상단 블루 띠·시작 위치: login-brand.css 의 .xet-section 그대로 사용(이 두 페이지에서도 불러옴)
+   - 이 파일의 모든 규칙은 .ssa-mpage 안으로 한정 → 다른 회원 페이지·게시판·로그인 화면에 영향 없음
+   - XE 회원 스킨의 폼 필드(name·id)·검사 규칙(ruleset)은 그대로, 모양만 바꿈
+   - XE 공통 xe.min.css 의 .btn(높이 24px 등 !important)은 같은 강도(!important)로 덮어씀 */
+
+.ssa-mpage { --mp-navy: #144895; --mp-navy-d: #0b2f66; --mp-sky: #2e8fd6; --mp-ink: #1d2733; --mp-sub: #6b7785; --mp-line: #dbe5ee; --mp-soft: #f6f9fc; }
+
+/* ---------- 카드 ---------- */
+.ssa-mcard { position: relative; box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; padding: 72px 56px 52px; border-radius: 28px; background: #fff; box-shadow: 0 24px 60px rgba(11, 37, 71, .12); font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -0.02em; color: var(--mp-ink); text-align: left; }
+.ssa-mpage--signup .ssa-mcard { max-width: 800px; }
+.ssa-mcard::before { content: ""; position: absolute; top: -44px; left: 50%; width: 88px; height: 88px; transform: translateX(-50%); border-radius: 50%; background: #fff url('../assets/img/icon/apple-touch-icon.png') center / 64px no-repeat; box-shadow: 0 10px 28px rgba(11, 37, 71, .14); }
+.ssa-mcard *, .ssa-mcard *::before, .ssa-mcard *::after { box-sizing: border-box; }
+
+.ssa-mcard__head { margin: 0 0 36px; text-align: center; }
+.ssa-mcard__eyebrow { margin: 0 0 8px; font-family: 'KMU80', 'Times New Roman', serif; font-size: 17px; letter-spacing: .08em; color: var(--mp-sky); }
+.ssa-mcard__title { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; color: #0b2547; }
+.ssa-mcard__title b { font-weight: 700; color: var(--mp-navy); }
+.ssa-mcard__desc { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #7b8794; word-break: keep-all; }
+
+/* ---------- XE 회원 스킨 공통 초기화 ---------- */
+.ssa-mpage .xm { position: static; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: inherit; color: inherit; }
+.ssa-mpage .xm::before, .ssa-mpage .xm::after { content: none !important; display: none !important; }   /* 로그인용 바깥 패널 로고(login-brand.css .xet-section .xm::before) 제외 */
+.ssa-mpage .xm form { margin: 0; }
+.ssa-mpage .xm label { margin: 0; font-weight: 400; line-height: 1.5; }
+.ssa-mpage .xm hr { display: none; }
+.ssa-mpage .xm em { font-style: normal; }
+
+/* 입력창 · 선택창 */
+.ssa-mpage .xm input[type="text"], .ssa-mpage .xm input[type="email"], .ssa-mpage .xm input[type="password"], .ssa-mpage .xm input[type="url"], .ssa-mpage .xm input[type="tel"], .ssa-mpage .xm select {
+  display: block; width: 100%; max-width: none; height: 52px; margin: 0; padding: 0 20px; border: 1px solid var(--mp-line); border-radius: 999px; background: #fff; box-shadow: none;
+  font: inherit; font-size: 15px; line-height: 1.4; color: var(--mp-ink); vertical-align: middle; transition: border-color .3s ease, box-shadow .3s ease, background-color .3s ease; }
+.ssa-mpage .xm input::placeholder { color: #9aa5b1; }
+.ssa-mpage .xm input:focus, .ssa-mpage .xm select:focus { outline: 0; border-color: #77c3e6; box-shadow: 0 0 0 4px rgba(119, 195, 230, .2); }
+.ssa-mpage .xm input[readonly] { background: #f8fbfe; cursor: pointer; }
+.ssa-mpage .xm select { -webkit-appearance: none; appearance: none; padding-right: 48px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23144895' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 20px center / 16px no-repeat; }
+.ssa-mpage .xm input[type="checkbox"], .ssa-mpage .xm input[type="radio"] { width: 18px; height: 18px; margin: 0; padding: 0; flex: none; accent-color: var(--mp-navy); vertical-align: middle; }
+
+/* 버튼 (XE .btn 덮어쓰기) */
+.ssa-mpage .xm .btn, .ssa-mpage .xm input[type="submit"], .ssa-mpage .xm input[type="button"] {
+  display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 0; height: 52px !important; margin: 0 !important; padding: 0 26px !important; float: none;
+  border: 0; border-radius: 999px !important; background: var(--mp-navy); background-image: none; box-shadow: none; text-shadow: none; filter: none;
+  font: inherit; font-size: 15px; font-weight: 600; line-height: 52px !important; letter-spacing: -0.01em; color: #fff; text-decoration: none !important; white-space: nowrap; vertical-align: middle; cursor: pointer; transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+.ssa-mpage .xm .btn:hover, .ssa-mpage .xm input[type="submit"]:hover { background: var(--mp-navy-d); color: #fff; }
+.ssa-mpage .xm .btn:focus-visible, .ssa-mpage .xm input[type="submit"]:focus-visible { outline: 2px solid #77c3e6; outline-offset: 3px; }
+
+/* ---------- 아이디·비밀번호 찾기 ---------- */
+.ssa-mpage--find .xm { display: flex; flex-direction: column; gap: 16px; }
+.ssa-mpage--find .xm > section, .ssa-mpage--find .xm > section > section { margin: 0; padding: 28px 28px 30px; border-radius: 20px; background: var(--mp-soft); }
+.ssa-mpage--find .xm > section:has(> section) { display: contents; }
+.ssa-mpage--find .xm h1 { margin: 0; padding: 0; border: 0; font-size: 18px; font-weight: 700; line-height: 1.4; color: #0b2547; }
+.ssa-mpage--find .xm h1 + p { margin: 6px 0 18px; font-size: 14px; line-height: 1.65; color: var(--mp-sub); word-break: keep-all; }
+.ssa-mpage--find .xm h1 + p br:last-child { display: none; }
+.ssa-mpage--find .xm .input-append { display: flex; gap: 8px; width: 100%; margin: 0; white-space: normal; font-size: inherit; }
+.ssa-mpage--find .xm .input-append input[type="email"] { flex: 1 1 auto; min-width: 0; }
+.ssa-mpage--find .xm .input-append input[type="submit"] { flex: none; min-width: 140px; }
+.ssa-mpage--find .xm form > div { margin: 0 0 8px; }
+.ssa-mpage--find .xm form > div:empty { display: none; }
+.ssa-mpage--find .xm form > input[type="submit"] { display: flex; width: 100%; min-width: 0 !important; margin-top: 8px !important; }
+
+/* ---------- 회원가입 ---------- */
+.ssa-mpage--signup .xm > h1 { display: none; }   /* 제목은 카드 머리말로 */
+.ssa-mpage--signup .xm .agreement { margin: 0 0 32px; padding: 0; overflow: hidden; border: 1px solid #e3ebf2; border-radius: 20px; background: #fff; }
+.ssa-mpage--signup .xm .agreement .text { height: auto; max-height: 240px; margin: 0; padding: 22px 26px; overflow-y: auto; border: 0; background: #f8fbfe; font-size: 13.5px; line-height: 1.75; color: #5b6774; word-break: keep-all; }
+.ssa-mpage--signup .xm .agreement .text p { margin: 0 0 .4em; }
+.ssa-mpage--signup .xm .agreement .text p:first-child { margin-bottom: 10px; font-size: 15px; font-weight: 700; color: #0b2547; }
+.ssa-mpage--signup .xm .agreement .confirm { margin: 0; padding: 16px 26px; border-top: 1px solid #e3ebf2; background: #fff; }
+.ssa-mpage--signup .xm .agreement .confirm label { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--mp-ink); cursor: pointer; }
+
+.ssa-mpage--signup .xm .control-group { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: 20px; align-items: start; margin: 0; padding: 10px 0; border: 0; }
+.ssa-mpage--signup .xm .control-group::before, .ssa-mpage--signup .xm .control-group::after { content: none; display: none; }
+.ssa-mpage--signup .xm .control-label { float: none; width: auto; margin: 0; padding: 15px 0 0; text-align: left; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--mp-ink); word-break: keep-all; }
+.ssa-mpage--signup .xm .control-label em { margin-right: 3px; color: #e5484d !important; }
+.ssa-mpage--signup .xm .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0 !important; min-height: 52px; }
+.ssa-mpage--signup .xm .controls > input[type="text"], .ssa-mpage--signup .xm .controls > input[type="email"], .ssa-mpage--signup .xm .controls > input[type="password"], .ssa-mpage--signup .xm .controls > input[type="url"], .ssa-mpage--signup .xm .controls > select { flex: 1 1 100%; margin: 0 !important; }
+.ssa-mpage--signup .xm .controls > input.inputDate { flex: 1 1 0; }
+.ssa-mpage--signup .xm .controls .help-inline, .ssa-mpage--signup .xm .controls p { flex: 1 1 100%; display: block; margin: 0; padding: 0 6px; font-size: 13px; line-height: 1.55; color: #7b8794; }
+.ssa-mpage--signup .xm .controls > label { display: inline-flex; align-items: center; gap: 8px; margin: 0 22px 0 4px; font-size: 15px; color: var(--mp-ink); cursor: pointer; }
+.ssa-mpage--signup .xm input.dateRemover { background: #eef4fa; color: var(--mp-navy); }
+.ssa-mpage--signup .xm input.dateRemover:hover { background: var(--mp-navy); color: #fff; }
+
+.ssa-mpage--signup .xm .btnArea { display: flex; flex-direction: row-reverse; justify-content: center; gap: 12px; margin: 30px 0 0; padding: 32px 0 0 !important; border-top: 1px solid #e8eef3 !important; text-align: center; }
+.ssa-mpage--signup .xm .btnArea::after { content: none; }
+.ssa-mpage--signup .xm .btnArea .btn { min-width: 168px; height: 56px !important; line-height: 56px !important; font-size: 16px; }
+.ssa-mpage--signup .xm .btnArea a.btn { border: 1px solid var(--mp-line); background: #fff; color: #4a5562; }
+.ssa-mpage--signup .xm .btnArea a.btn:hover { border-color: var(--mp-navy); background: #fff; color: var(--mp-navy); }
+
+/* XE 검사 메시지(빨간 안내 문구 등)가 붙을 때 */
+.ssa-mpage .xm .message, .ssa-mpage .xm .msg, .ssa-mpage .xm #warning { margin: 10px 0 0; padding: 12px 16px; border-radius: 14px; background: #fff5f5; font-size: 13.5px; line-height: 1.6; color: #c0392b; }
+
+/* ---------- PC(1025px~): 로그인과 같은 구성 — 파스텔 스카이 바깥 패널 + 심볼, 안쪽 흰 테두리 상자 ---------- */
+@media (min-width: 1025px) {
+  .ssa-mcard { max-width: 750px; padding: 86px 50px 56px; border-radius: 30px; background: #eaf5fd; box-shadow: 0 16px 50px rgba(20, 72, 149, .08); }
+  .ssa-mpage--signup .ssa-mcard { max-width: 920px; }
+  .ssa-mcard::before { top: -50px; width: 100px; height: 100px; background-size: 72px; box-shadow: 0 10px 30px rgba(20, 72, 149, .16); }
+  .ssa-mcard__head { margin-bottom: 32px; }
+  .ssa-mpage--find .xm > section, .ssa-mpage--find .xm > section > section { padding: 32px 36px 34px; border: 1px solid #dfe8f1; border-radius: 24px; background: #fff; box-shadow: 0 6px 22px rgba(20, 72, 149, .05); }
+  .ssa-mpage--find .xm input[type="email"], .ssa-mpage--find .xm input[type="text"], .ssa-mpage--find .xm select { background-color: #f8fbfe; }
+  .ssa-mpage--signup .xm { padding: 40px 44px 40px; border: 1px solid #dfe8f1; border-radius: 30px; background: #fff; box-shadow: 0 6px 22px rgba(20, 72, 149, .05); }
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1024px) {
+  .ssa-mcard__title { font-size: 28px; }
+}
+@media (max-width: 767px) {
+  .ssa-mpage--signup .xm .control-group { grid-template-columns: minmax(0, 1fr); padding: 8px 0; }
+  .ssa-mpage--signup .xm .control-label { padding: 0 0 8px 6px; }
+  .ssa-mpage--signup .xm .controls { min-height: 0; }
+}
+@media (max-width: 599px) {
+  .ssa-mcard { padding: 60px 20px 32px; border-radius: 22px; }
+  .ssa-mcard::before { top: -36px; width: 72px; height: 72px; background-size: 52px; }
+  .ssa-mcard__head { margin-bottom: 28px; }
+  .ssa-mcard__eyebrow { font-size: 14px; }
+  .ssa-mcard__title { font-size: 24px; }
+  .ssa-mcard__desc { font-size: 14px; }
+  .ssa-mpage .xm input[type="text"], .ssa-mpage .xm input[type="email"], .ssa-mpage .xm input[type="password"], .ssa-mpage .xm input[type="url"], .ssa-mpage .xm select { height: 50px; padding: 0 18px; }
+  .ssa-mpage .xm .btn, .ssa-mpage .xm input[type="submit"], .ssa-mpage .xm input[type="button"] { height: 50px !important; line-height: 50px !important; padding: 0 20px !important; }
+  .ssa-mpage--find .xm > section, .ssa-mpage--find .xm > section > section { padding: 22px 18px 24px; border-radius: 18px; }
+  .ssa-mpage--find .xm .input-append { flex-direction: column; }
+  .ssa-mpage--find .xm .input-append input[type="submit"] { width: 100%; }
+  .ssa-mpage--signup .xm .agreement .text { max-height: 200px; padding: 18px 18px; }
+  .ssa-mpage--signup .xm .agreement .confirm { padding: 14px 18px; }
+  .ssa-mpage--signup .xm .btnArea .btn { flex: 1 1 0; min-width: 0; height: 52px !important; line-height: 52px !important; }
+}
+.ssa-mcard__desc em { font-style: normal; color: #e5484d; }

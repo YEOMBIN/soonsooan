@@ -103,7 +103,7 @@ function copy(rel) {
   } else fs.copyFileSync(src, dst);
   if (/\.css$/.test(rel)) for (const m of fs.readFileSync(src, 'utf8').matchAll(/url\(\s*['"]?(?!data:|https?:|#|%23)([^'")]+)/g)) copy(path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1])));
 }
-const extraCss = ['css/v2-chrome.css', 'css/news-board.css', 'css/login-brand.css'];
+const extraCss = ['css/v2-chrome.css', 'css/news-board.css', 'css/login-brand.css', 'css/member-pages.css'];
 [...cssList, ...extraCss, ...jsList.filter(j => !j.startsWith('data/')), ...chromeJs, 'js/news-pager.js', 'js/login-fold.js'].forEach(copy);
 for (const html of [body, chromeTop, chromeBottom]) for (const m of html.matchAll(new RegExp(`(?:src|href|srcset)="${L}([^"]+)"`, 'g'))) m[1].split(/,\s*/).forEach(u => copy(u.split(' ')[0]));
 for (const m of body.matchAll(/url\((?:\.\.\/)?(assets\/[^)'"]+)/g)) copy(m[1]);  // style="--img:url(../assets/…)"
@@ -154,12 +154,22 @@ ${scripts(mainJs.slice(popupIdx))}
 <!--// ② 메인 주소로 들어오는 회원 기능(로그인·회원가입·정보수정 등): 서브 공통 영역 + XE 본문 -->
 <block cond="!ssa_is_main_view($act)">
 <include target="_v2c_head.html" />
-<load target="css/login-brand.css" index="90" cond="$act == 'dispMemberLoginForm'" />
+<load target="css/login-brand.css" index="90" cond="$act == 'dispMemberLoginForm' || $act == 'dispMemberFindAccount' || $act == 'dispMemberSignUpForm'" />
+<load target="css/member-pages.css" index="91" cond="$act == 'dispMemberFindAccount' || $act == 'dispMemberSignUpForm'" />
 <include target="_v2c_top.html" />
 <div class="ssa-content">
 <!--// 로그인: 시안과 같은 감싸기(.xet-section > .xet-container) — login-brand.css 의 상단 블루 띠·카드가 이 구조에 걸림 -->
 <section class="xet-section" cond="$act == 'dispMemberLoginForm'"><div class="xet-container">{$content}</div></section>
-<block cond="$act != 'dispMemberLoginForm'">{$content}</block>
+<!--// 아이디·비밀번호 찾기 / 회원가입 (2026-12-21): 로그인과 같은 상단 블루 띠 + 카드(머리말은 여기서, 폼은 XE 회원 스킨 그대로) — 모양은 css/member-pages.css -->
+<section class="xet-section ssa-mpage ssa-mpage--find" cond="$act == 'dispMemberFindAccount'"><div class="xet-container"><div class="ssa-mcard">
+<div class="ssa-mcard__head"><p class="ssa-mcard__eyebrow">SOONSOOAN DERMATOLOGY</p><h1 class="ssa-mcard__title"><b>아이디·비밀번호</b> 찾기</h1><p class="ssa-mcard__desc">가입할 때 등록한 이메일 주소로 계정을 찾을 수 있습니다.</p></div>
+{$content}
+</div></div></section>
+<section class="xet-section ssa-mpage ssa-mpage--signup" cond="$act == 'dispMemberSignUpForm'"><div class="xet-container"><div class="ssa-mcard">
+<div class="ssa-mcard__head"><p class="ssa-mcard__eyebrow">SOONSOOAN DERMATOLOGY</p><h1 class="ssa-mcard__title"><b>순수안피부과</b> 회원가입</h1><p class="ssa-mcard__desc">약관을 확인하신 뒤 회원 정보를 입력해 주세요. <em>*</em> 표시는 필수 항목입니다.</p></div>
+{$content}
+</div></div></section>
+<block cond="$act != 'dispMemberLoginForm' && $act != 'dispMemberFindAccount' && $act != 'dispMemberSignUpForm'">{$content}</block>
 </div>
 <block cond="$act == 'dispMemberLoginForm'">
 ${loginSection}
