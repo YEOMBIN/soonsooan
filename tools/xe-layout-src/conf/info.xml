@@ -12,6 +12,19 @@
 			<title xml:lang="ko">◆팝업◆ 버전</title>
 			<description xml:lang="ko">팝업 내용을 바꾼 뒤 이 값을 바꾸면(예: 2027-01-a) '오늘 열지 않기'를 눌렀던 방문자에게도 다시 보입니다.</description>
 		</var>
+		<var name="popup_blog_auto" type="select">
+			<title xml:lang="ko">◆블로그 팝업 자동 연동◆</title>
+			<description xml:lang="ko">사용: 아래 '자동 연동 칸'으로 정한 팝업의 이미지·이동 주소를 공식 블로그의 최신 공개 글 대표 이미지·글 주소로 자동 교체합니다(새 창으로 열림, 순수안 소식과 같은 24시간 주기). 대표 이미지를 못 받으면 마지막으로 정상 표시된 글을 유지합니다. 사용 안 함: 그 칸에 직접 등록한 이미지·주소를 그대로 씁니다. 어느 쪽이든 그 칸의 '팝업 사용'이 '사용'이어야 보입니다.</description>
+			<options value="Y"><title xml:lang="ko">사용 (최신 블로그 글 자동)</title></options>
+			<options value="N"><title xml:lang="ko">사용 안 함 (직접 등록한 이미지·주소)</title></options>
+		</var>
+		<var name="popup_blog_slot" type="select">
+			<title xml:lang="ko">블로그 자동 연동 칸</title>
+			<description xml:lang="ko">자동 연동을 '사용'할 때 블로그 글로 바뀌는 팝업 칸입니다. 다른 칸은 직접 등록한 내용 그대로입니다.</description>
+			<options value="1"><title xml:lang="ko">팝업 1</title></options>
+			<options value="2"><title xml:lang="ko">팝업 2</title></options>
+			<options value="3"><title xml:lang="ko">팝업 3</title></options>
+		</var>
 		<var name="popup1_use" type="select"><title xml:lang="ko">팝업 1 사용</title><options value="N"><title xml:lang="ko">사용 안 함</title></options><options value="Y"><title xml:lang="ko">사용</title></options></var>
 		<var name="popup1_img" type="image"><title xml:lang="ko">팝업 1 이미지</title><description xml:lang="ko">정사각형 572×572px 이상 권장 (WebP/JPG/PNG, 200KB 이하)</description></var>
 		<var name="popup1_url" type="text"><title xml:lang="ko">팝업 1 이동 주소</title></var>

@@ -147,6 +147,29 @@ function ssa_parse_blog($xml, $dir) {
 	return $items;
 }
 
+/* 2026-12-21 블로그 팝업 자동 연동 — 순수안 소식 블로그 캐시(feeds.json)의 최신 공개 글 1건을 팝업 형식으로.
+   외부 접속 없음(캐시만 읽음, 갱신 주기는 순수안 소식과 같은 24시간). 대표 이미지를 못 받은 글이면
+   마지막으로 정상 표시한 글(files/ssa_v2/popup-blog.json)을, 그것도 없으면 그 칸에 직접 등록한 내용($manual)을 씀 */
+function ssa_popup_blog($manual) {
+	$dir = ssa_cfg('cache_dir');
+	$lastFile = _XE_PATH_ . $dir . 'popup-blog.json';
+	$cache = ssa_feed_cache();
+	$b = !empty($cache['blog'][0]) ? $cache['blog'][0] : null;
+	if ($b && !empty($b['thumb']) && $b['thumb'] !== SSA_PLACEHOLDER && strpos($b['thumb'], '/' . $dir) === 0 && !empty($b['url'])) {
+		$local = _XE_PATH_ . ltrim($b['thumb'], '/');
+		$sz = is_file($local) ? @getimagesize($local) : false;
+		if ($sz && $sz[0] > 0 && $sz[1] > 0) {
+			$it = array('image' => $b['thumb'], 'width' => $sz[0], 'height' => $sz[1], 'alt' => (string) $b['title'], 'link' => $b['url'], 'newTab' => true);
+			$json = json_encode($it);
+			if (!is_file($lastFile) || @file_get_contents($lastFile) !== $json) { @file_put_contents($lastFile . '.tmp', $json); @rename($lastFile . '.tmp', $lastFile); }
+			return $it;
+		}
+	}
+	$last = is_file($lastFile) ? json_decode(@file_get_contents($lastFile), true) : null;
+	if (is_array($last) && !empty($last['image']) && !empty($last['link']) && is_file(_XE_PATH_ . ltrim($last['image'], '/'))) return $last;
+	return $manual;
+}
+
 /* 유튜브·블로그 캐시 읽기 — 화면 출력 중에는 외부 접속을 하지 않는 것이 기본 */
 function ssa_feed_cache() {
 	$file = _XE_PATH_ . ssa_cfg('cache_dir') . 'feeds.json';

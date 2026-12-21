@@ -66,21 +66,30 @@ if (!defined('SSA_V2')) {
 	/* 팝업: 레이아웃 설정의 3칸 → 리디자인 팝업(js/popup.js) 형식 */
 	function ssa_popups_json($li) {
 		$items = array();
+		// 2026-12-21 블로그 팝업 자동 연동: 설정값이 없으면(처음) 사용, '사용 안 함'(N)이면 직접 등록한 이미지·주소
+		$blogAuto = !isset($li->popup_blog_auto) || $li->popup_blog_auto !== 'N';
+		$blogSlot = isset($li->popup_blog_slot) && in_array((string) $li->popup_blog_slot, array('1', '2', '3'), true) ? (int) $li->popup_blog_slot : 1;
 		for ($i = 1; $i <= 3; $i++) {
 			$use = isset($li->{'popup' . $i . '_use'}) ? $li->{'popup' . $i . '_use'} : 'N';
 			$img = isset($li->{'popup' . $i . '_img'}) ? trim($li->{'popup' . $i . '_img'}) : '';
-			if ($use != 'Y' || !$img) continue;
-			$local = _XE_PATH_ . preg_replace('#^\./#', '', $img);
-			$w = 572; $h = 572;
-			if (is_file($local)) { $sz = @getimagesize($local); if ($sz) { $w = $sz[0]; $h = $sz[1]; } }
-			$url = isset($li->{'popup' . $i . '_url'}) ? trim($li->{'popup' . $i . '_url'}) : '';
-			$items[] = array(
-				'image'  => preg_replace('#^\./#', '/', $img),
-				'width'  => $w, 'height' => $h,
-				'alt'    => isset($li->{'popup' . $i . '_alt'}) ? $li->{'popup' . $i . '_alt'} : '',
-				'link'   => $url !== '' ? $url : null,
-				'newTab' => isset($li->{'popup' . $i . '_newtab'}) && $li->{'popup' . $i . '_newtab'} == 'Y',
-			);
+			if ($use != 'Y') continue;
+			$it = null;
+			if ($img) {
+				$local = _XE_PATH_ . preg_replace('#^\./#', '', $img);
+				$w = 572; $h = 572;
+				if (is_file($local)) { $sz = @getimagesize($local); if ($sz) { $w = $sz[0]; $h = $sz[1]; } }
+				$url = isset($li->{'popup' . $i . '_url'}) ? trim($li->{'popup' . $i . '_url'}) : '';
+				$it = array(
+					'image'  => preg_replace('#^\./#', '/', $img),
+					'width'  => $w, 'height' => $h,
+					'alt'    => isset($li->{'popup' . $i . '_alt'}) ? $li->{'popup' . $i . '_alt'} : '',
+					'link'   => $url !== '' ? $url : null,
+					'newTab' => isset($li->{'popup' . $i . '_newtab'}) && $li->{'popup' . $i . '_newtab'} == 'Y',
+				);
+			}
+			// 블로그 자동 연동 칸: 최신 공개 글 대표 이미지·주소로 교체(실패 시 마지막 정상 글 → 직접 등록 내용) — lib/feeds.php ssa_popup_blog()
+			if ($blogAuto && $i == $blogSlot && function_exists('ssa_popup_blog')) $it = ssa_popup_blog($it);
+			if ($it) $items[] = $it;
 		}
 		$ver = isset($li->popup_version) && $li->popup_version !== '' ? $li->popup_version : substr(md5(serialize($items)), 0, 8);
 		return ssa_json(array('enabled' => count($items) > 0, 'version' => $ver, 'items' => $items));
