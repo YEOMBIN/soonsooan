@@ -213,7 +213,7 @@ for (const f of ['ssa_counsel_guard.addon.php', 'conf/info.xml']) {
 const problems = [];
 const tplFiles = ['layout.html', '_v2c_head.html', '_v2c_top.html', '_v2c_bottom.html', 'board/news-list.html'].map(f => [f, fs.readFileSync(path.join(LDIR, f), 'utf8')])
   .concat([['patch-top', subPatchTop], ['patch-bottom', subPatchBottom]]);
-const OK_TPL = /^\{(@ |\$|ssa_[a-z_]+\(|ssa_url\()/;
+const OK_TPL = /^\{(@ |\$|@echo ssa_[a-z_]+\()/;  // 맨몸 {ssa_…()} 금지: 컴파일 시점에 함수가 없어 글자 그대로 출력됨
 for (const [f, s] of tplFiles) {
   for (const m of s.matchAll(/\{[^\s}]/g)) {
     const frag = s.slice(m.index, m.index + 40);
