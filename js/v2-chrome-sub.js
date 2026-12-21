@@ -23,7 +23,7 @@
       if (u.pathname !== location.pathname) return false;
       if (!u.search) return true;
       var q = new URLSearchParams(location.search);
-      return ['mid', 'category'].every(function (k) { return (u.searchParams.get(k) || '') === (q.get(k) || ''); });
+      return ['mid', 'category', 'act'].every(function (k) { return (u.searchParams.get(k) || '') === (q.get(k) || ''); });
     } catch (e) { return false; }
   }
 
