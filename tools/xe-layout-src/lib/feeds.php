@@ -153,7 +153,7 @@ function ssa_refresh_feeds($force) {
 	if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) return $cache;   // 다른 요청이 갱신 중 → 이전 캐시
 	$cache = ssa_feed_cache();                                       // 잠금 사이에 갱신됐는지 다시 확인
 	if (!$force && time() - $cache['time'] < ssa_cfg('cache_ttl')) { flock($lock, LOCK_UN); fclose($lock); return $cache; }
-	$GLOBALS['ssa_thumb_budget'] = 3;
+	$GLOBALS['ssa_thumb_budget'] = (int)ssa_cfg('list_count');   // 한 번 갱신에 블로그 이미지 전부(6장) 받기 (2026-12-21: 3장 제한으로 나머지가 24시간 기본 이미지로 남던 문제)
 	$yt = ssa_remote('https://www.youtube.com/feeds/videos.xml?channel_id=' . ssa_cfg('youtube_channel'));
 	$yt = $yt ? ssa_parse_youtube($yt) : null;
 	$bl = ssa_remote('https://rss.blog.naver.com/' . ssa_cfg('blog_id') . '.xml');
@@ -164,6 +164,8 @@ function ssa_refresh_feeds($force) {
 	unset($cache['missing']);
 	// 실패하면 30분 뒤 다시 시도(외부 장애 때 매 요청 접속 방지)
 	$cache['time'] = $ok ? time() : time() - ssa_cfg('cache_ttl') + ssa_cfg('retry_after');
+	// 블로그 이미지 중 못 받은 것이 있으면 24시간이 아니라 30분 뒤 다시 시도(받아 둔 이미지는 다시 받지 않음)
+	if ($ok && $bl) { foreach ($bl as $b) { if ($b['thumb'] === SSA_PLACEHOLDER) { $cache['time'] = time() - ssa_cfg('cache_ttl') + ssa_cfg('retry_after'); break; } } }
 	@file_put_contents($abs . 'feeds.json.tmp', json_encode($cache));
 	@rename($abs . 'feeds.json.tmp', $abs . 'feeds.json');
 	flock($lock, LOCK_UN); fclose($lock);
