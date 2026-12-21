@@ -217,3 +217,7 @@ html body { overflow: visible !important; overflow-x: clip !important; }
 /* 2026-12-14 PC: 스크롤해서 푸터가 드러나기 시작하면(.is-light) 롤링 영문은 부드럽게 사라짐 */
 .lmarq { transition: opacity .9s ease-in-out; }
 .lbrand.is-light .lmarq { opacity: 0; }
+
+/* 2026-12-21 운영(XE V2 레이아웃)에서 시안과 같게: 브라우저 기본 body 여백 8px 제거, 1024px 이하 위아래 50px(시안의 기존 sub.css 값) */
+body { margin: 0; }
+@media (max-width: 1024px) { .ssa-content > .xet-section { margin: 50px 0; } }

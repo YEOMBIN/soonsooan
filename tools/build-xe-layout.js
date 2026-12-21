@@ -156,7 +156,11 @@ ${scripts(mainJs.slice(popupIdx))}
 <include target="_v2c_head.html" />
 <load target="css/login-brand.css" index="90" cond="$act == 'dispMemberLoginForm'" />
 <include target="_v2c_top.html" />
-<div class="ssa-content">{$content}</div>
+<div class="ssa-content">
+<!--// 로그인: 시안과 같은 감싸기(.xet-section > .xet-container) — login-brand.css 의 상단 블루 띠·카드가 이 구조에 걸림 -->
+<section class="xet-section" cond="$act == 'dispMemberLoginForm'"><div class="xet-container">{$content}</div></section>
+<block cond="$act != 'dispMemberLoginForm'">{$content}</block>
+</div>
 <block cond="$act == 'dispMemberLoginForm'">
 ${loginSection}
 </block>
