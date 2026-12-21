@@ -1,10 +1,10 @@
 <?php
 /* 순수안 V2 — 메인 「순수안 소식」 데이터 (js/news.js 의 window.SS_FEEDS 형식)
    - 칼럼·공지사항: XE 게시판(s_4_1)에서 매 요청 직접 읽음 → 글 등록·수정 즉시 반영. 썸네일 = 본문 첫 이미지(XE getThumbnail)
-   - 유튜브·블로그: 공식 RSS 를 서버가 받아 files/ssa_v2/feeds.json 에 캐시(기본 1시간). 실패하면 이전 캐시 유지
+   - 유튜브·블로그: 공식 RSS 를 서버가 받아 files/ssa_v2/feeds.json 에 캐시(12시간, ssa.php cache_ttl). 실패하면 이전 캐시 유지·30분 뒤 재시도
    - 블로그 대표 이미지는 네이버 외부 표시 차단 때문에 서버에 내려받아(files/ssa_v2/) 사용
-   - 방문자 대기 방지(2026-12-21): 캐시가 1시간 넘으면 화면은 이전 캐시로 바로 그리고, 브라우저가 lib/refresh.php 를
-     따로 불러 뒤에서 갱신. 캐시가 아예 없거나 6시간 넘게 갱신 못 했을 때만 그 요청 안에서 직접 갱신.
+   - 방문자 대기 방지(2026-12-21): 캐시가 12시간 넘으면 화면은 이전 캐시로 바로 그리고, 브라우저가 lib/refresh.php 를
+     따로 불러 뒤에서 갱신. 캐시가 아예 없거나 3일 넘게 갱신 못 했을 때만 그 요청 안에서 직접 갱신.
      한 번 갱신할 때 블로그 이미지는 최대 3장만 새로 내려받음(나머지는 다음 갱신 때)
    - 2026-12-21 보완: 썸네일 크롭 없이 원본 비율(ratio), 제목 특수문자 복원, 게시판 글은 같은 탭(상대 주소),
      블로그 고해상도(type=w2, 네이버 Referer), 유튜브 쇼츠 원본 비율(oar2.jpg, 실패 시 hqdefault), 날짜 한국 시간 */
@@ -162,15 +162,15 @@ function ssa_refresh_feeds($force) {
 	if ($yt) $cache['youtube'] = $yt;
 	if ($bl) $cache['blog'] = $bl;
 	unset($cache['missing']);
-	// 실패하면 10분 뒤 다시 시도(외부 장애 때 매 요청 접속 방지)
-	$cache['time'] = $ok ? time() : time() - ssa_cfg('cache_ttl') + 600;
+	// 실패하면 30분 뒤 다시 시도(외부 장애 때 매 요청 접속 방지)
+	$cache['time'] = $ok ? time() : time() - ssa_cfg('cache_ttl') + ssa_cfg('retry_after');
 	@file_put_contents($abs . 'feeds.json.tmp', json_encode($cache));
 	@rename($abs . 'feeds.json.tmp', $abs . 'feeds.json');
 	flock($lock, LOCK_UN); fclose($lock);
 	return $cache;
 }
 
-/* 화면용: 신선하면 그대로, 1~6시간이면 이전 캐시 + stale 표시(브라우저가 refresh.php 호출), 없거나 6시간 넘으면 직접 갱신 */
+/* 화면용: 신선하면 그대로, 12시간~3일이면 이전 캐시 + stale 표시(브라우저가 refresh.php 호출), 없거나 3일 넘으면 직접 갱신 */
 function ssa_external_feeds() {
 	$cache = ssa_feed_cache();
 	$age = time() - $cache['time'];
