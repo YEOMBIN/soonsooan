@@ -237,3 +237,23 @@
 /* 2026-12-21 운영: 글쓰기 권한이 있을 때(관리자·회원) 목록 위 글쓰기 버튼 */
 .snews__write { display: inline-flex; align-items: center; height: 38px; margin-left: auto; margin-right: 12px; padding: 0 18px; border: 1px solid #c9d9e8; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--navy); transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
 .snews__write:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
+
+/* 검색·설정·게시글 관리 (2026-12-21) — 글쓰기 버튼과 같은 모양, 관리자 도구는 관리자에게만 출력 */
+.snews__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.snews__tools .snews__write { margin-left: 0; }
+.snews__tool { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border: 1px solid #d5dde8; border-radius: 999px; background: #fff; font: inherit; font-size: 14px; color: #333; cursor: pointer; transition: border-color .3s, color .3s, background-color .3s; }
+.snews__tool:hover, .snews__tool[aria-expanded="true"] { border-color: var(--v2-navy, #144895); color: var(--v2-navy, #144895); }
+.snews__search { display: none; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 24px; padding: 16px; border-radius: 16px; background: #f4f8fc; }
+.snews__search.is-open { display: flex; }
+.snews__search select, .snews__search input { height: 42px; padding: 0 14px; border: 1px solid #d5dde8; border-radius: 10px; background: #fff; font: inherit; font-size: 15px; }
+.snews__search input { flex: 1 1 220px; min-width: 0; }
+.snews__search button { height: 42px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--v2-navy, #144895); color: #fff; font: inherit; font-size: 15px; cursor: pointer; }
+.snews__search-reset { font-size: 14px; color: #666; text-decoration: underline; }
+.snews__table .c-chk { width: 44px; }
+.snews__chk { text-align: center; }
+.snews__chk input { width: 16px; height: 16px; }
+@media (max-width: 767px) {
+  .snews__tools { width: 100%; margin-left: 0; }
+  .snews__tool, .snews__tools .snews__write { height: 34px; padding: 0 14px; font-size: 13px; }
+  .snews__search select { flex: 1 1 100%; }
+}

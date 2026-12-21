@@ -65,6 +65,20 @@ function ssa_news_ctx() {
 	$c->pager = array();
 	$c->total = 0;
 	$c->write_url = '';
+	// 관리자 도구(2026-12-21): 기존 스킨의 검색·설정·게시글 관리를 리디자인 목록에서도 제공
+	$c->manager = $grant && !empty($grant->manager);
+	$c->setup_url = $c->manager ? ssa_news_h(getUrl('act', 'dispBoardAdminBoardInfo', 'document_srl', '', 'page', '')) : '';
+	$c->manage_url = $c->manager ? ssa_news_h(getUrl('', 'module', 'document', 'act', 'dispDocumentManageDocument')) : '';
+	$c->mid = ssa_news_h($mid);
+	$c->cat = $cat ? (int)$cat : '';
+	$c->kw = ssa_news_h((string)Context::get('search_keyword'));
+	$c->search_open = $c->kw !== '' ? ' is-open' : '';
+	$c->reset_url = ssa_news_h(getUrl('search_keyword', '', 'search_target', '', 'page', '', 'document_srl', ''));
+	$st = (string)Context::get('search_target');
+	$opts = Context::get('search_option');
+	if (!is_array($opts) || !count($opts)) $opts = array('title_content' => '제목+내용', 'title' => '제목', 'content' => '내용', 'nick_name' => '닉네임');
+	$c->search_opts = array();
+	foreach ($opts as $k => $v) $c->search_opts[] = (object)array('key' => ssa_news_h($k), 'label' => ssa_news_h($v), 'sel' => $k === $st ? ' selected' : '');
 	if ($c->gate) return $c;
 
 	if ($grant && !empty($grant->write_document)) {
@@ -128,5 +142,7 @@ function ssa_news_item($doc, $pinned, $no, $tab) {
 	$thumb = $secret ? '' : $doc->getThumbnail(600, 600, 'ratio');
 	$it->thumb = $thumb ? ssa_news_h($thumb) : '';
 	$it->ph = SSA_PATH . 'assets/img/og-image.png';
+	$it->srl = (int)$doc->document_srl;
+	$it->carted = method_exists($doc, 'isCarted') && $doc->isCarted() ? ' checked' : '';   // 게시글 관리 선택 상태(XE 세션)
 	return $it;
 }

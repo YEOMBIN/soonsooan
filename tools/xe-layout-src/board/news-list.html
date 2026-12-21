@@ -34,7 +34,8 @@
 			</block>
 		</section>
 		<block cond="!$ssaN->gate">
-		<div class="snews__toolbar"><p class="snews__count">전체 <b>{$ssaN->total}</b>건</p><a cond="$ssaN->write_url" class="snews__write" href="{$ssaN->write_url}">글쓰기</a><div class="snews__view" role="group" aria-label="보기 방식"><button type="button" data-view="gallery" aria-pressed="true"><span class="snews__ico snews__ico--grid" aria-hidden="true"></span>갤러리</button><button type="button" data-view="list" aria-pressed="false"><span class="snews__ico snews__ico--list" aria-hidden="true"></span>목록</button></div></div>
+		<div class="snews__toolbar"><p class="snews__count">전체 <b>{$ssaN->total}</b>건</p><div class="snews__tools"><button type="button" class="snews__tool" data-search-toggle aria-controls="snews-search" aria-expanded="false">검색</button><a cond="$ssaN->write_url" class="snews__write" href="{$ssaN->write_url}">글쓰기</a><a cond="$ssaN->manager" class="snews__tool" href="{$ssaN->setup_url}">설정</a><a cond="$ssaN->manager" class="snews__tool" href="{$ssaN->manage_url}" onclick="popopen(this.href,'manageDocument'); return false;" title="목록 보기에서 글을 선택한 뒤 누르세요">게시글 관리</a></div><div class="snews__view" role="group" aria-label="보기 방식"><button type="button" data-view="gallery" aria-pressed="true"><span class="snews__ico snews__ico--grid" aria-hidden="true"></span>갤러리</button><button type="button" data-view="list" aria-pressed="false"><span class="snews__ico snews__ico--list" aria-hidden="true"></span>목록</button></div></div>
+		<form class="snews__search{$ssaN->search_open}" id="snews-search" action="/index.php" method="get" role="search" no-error-return-url="true"><input type="hidden" name="mid" value="{$ssaN->mid}"><input cond="$ssaN->cat" type="hidden" name="category" value="{$ssaN->cat}"><label class="snews__sr" for="snews-st">검색 범위</label><select id="snews-st" name="search_target"><option loop="$ssaN->search_opts=>$ssaK,$so" value="{$so->key}"{$so->sel}>{$so->label}</option></select><label class="snews__sr" for="snews-kw">검색어</label><input id="snews-kw" type="search" name="search_keyword" value="{$ssaN->kw}" placeholder="검색어를 입력하세요"><button type="submit">검색</button><a cond="$ssaN->kw" class="snews__search-reset" href="{$ssaN->reset_url}">전체 보기</a></form>
 		<ul cond="!count($ssaN->items)" class="snews__grid snews__grid--empty"><li class="snews__empty">등록된 글이 없습니다.</li></ul>
 		<ul cond="count($ssaN->items)" class="snews__grid">
 			<li loop="$ssaN->items=>$ssaK,$it" class="snews__item{$it->cls}">
@@ -47,8 +48,8 @@
 		</ul>
 		<table cond="count($ssaN->items)" class="snews__table">
 			<caption class="snews__sr">게시글 목록</caption>
-			<colgroup><col class="c-no"><col><col class="c-author"><col class="c-date"><col class="c-hit"></colgroup>
-			<thead><tr><th scope="col">번호</th><th scope="col">제목</th><th scope="col">글쓴이</th><th scope="col">날짜</th><th scope="col">조회 수</th></tr></thead>
+			<colgroup><col class="c-no"><col><col class="c-author"><col class="c-date"><col class="c-hit"><col cond="$ssaN->manager" class="c-chk"></colgroup>
+			<thead><tr><th scope="col">번호</th><th scope="col">제목</th><th scope="col">글쓴이</th><th scope="col">날짜</th><th scope="col">조회 수</th><th cond="$ssaN->manager" scope="col"><span class="snews__sr">선택</span></th></tr></thead>
 			<tbody>
 				<tr loop="$ssaN->items=>$ssaK,$it" class="{$it->cls}">
 					<td class="snews__no"><em cond="$it->badge" class="snews__badge">{$it->badge}</em><block cond="!$it->badge">{$it->no}</block></td>
@@ -56,6 +57,7 @@
 					<td class="snews__author">{$it->author}</td>
 					<td class="snews__when">{$it->date}</td>
 					<td class="snews__hit">{$it->hits}</td>
+					<td cond="$ssaN->manager" class="snews__chk"><input type="checkbox" name="cart" value="{$it->srl}" title="게시글 관리 선택" onclick="doAddDocumentCart(this)"{$it->carted}></td>
 				</tr>
 			</tbody>
 		</table>
@@ -65,4 +67,4 @@
 		</block>
 	</div>
 </main>
-<script src="/layouts/soonsooan_v2/js/news-view.js?v=20261221a"></script>
+<script src="/layouts/soonsooan_v2/js/news-view.js?v=20261221b"></script>

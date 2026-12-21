@@ -23,3 +23,15 @@
   });
   setView(initial());
 })();
+
+/* 검색 열기·닫기 (2026-12-21) */
+(function () {
+  var b = document.querySelector('[data-search-toggle]'), f = document.getElementById('snews-search');
+  if (!b || !f) return;
+  if (f.classList.contains('is-open')) b.setAttribute('aria-expanded', 'true');
+  b.addEventListener('click', function () {
+    var open = !f.classList.contains('is-open');
+    f.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open));
+    if (open) { var i = f.querySelector('input[type=search]'); if (i) i.focus(); }
+  });
+})();
