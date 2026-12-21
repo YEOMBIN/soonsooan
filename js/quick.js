@@ -20,7 +20,7 @@
     if (skip) skip.focus({ preventScroll: true });
   });
 
-  // 모바일(≤767px): 우측 하단 + 버튼 → 5개 메뉴가 위로 펼쳐짐 (2026-11-21)
+  // 1599px 이하(태블릿·노트북·모바일): 우측 하단 + 버튼 → 5개 메뉴가 위로 펼쳐짐 (2026-11-21)
   var fab = quick.querySelector('.quick__fab');
   if (fab) {
     var setFab = function (open) {
@@ -36,7 +36,7 @@
     document.addEventListener('click', function (e) { if (quick.classList.contains('is-open') && !quick.contains(e.target)) setFab(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && quick.classList.contains('is-open')) { setFab(false); fab.focus(); } });
     quick.querySelectorAll('.quick__item').forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { setFab(false); }, 150); }); });
-    var mqm = window.matchMedia('(max-width: 767px)');
+    var mqm = window.matchMedia('(max-width: 1599px)');   // + 버튼 구간(≤1599px)을 벗어나면 닫기
     if (mqm.addEventListener) mqm.addEventListener('change', function () { setFab(false); });
   }
 

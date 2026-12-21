@@ -481,6 +481,36 @@ body { padding-bottom: calc(61px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 767px) {
 .v2c .callbar { --cb-dy: 2.5px; --cb-dx: -3px; }
 }
+@media (min-width: 768px) and (max-width: 1599px) {
+.v2c .quick { --qbtn: 56px; --qgap: 12px; --qw: 156px; left: auto; right: 24px; top: auto; bottom: 24px; width: auto; display: flex; flex-direction: column; align-items: center; gap: var(--qgap); transform: none; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.v2c .quick__fab { order: 1; position: relative; display: flex; align-items: center; justify-content: center; width: var(--qbtn); height: var(--qbtn); border: 0; border-radius: 50%; background: var(--v2-sky); color: #fff; box-shadow: 0 8px 22px rgb(20 72 149 / .28); cursor: pointer; transition: background-color 300ms ease-in-out; }
+.v2c .quick__fab:hover, .v2c .quick.is-open .quick__fab { background: var(--v2-blue); }
+.v2c .quick__fab:focus-visible { outline: 2px solid var(--v2-blue); outline-offset: 3px; }
+.v2c .quick__fab-icon { position: relative; width: 20px; height: 20px; transition: transform 300ms cubic-bezier(.65, 0, .35, 1); }
+.v2c .quick__fab-icon::before, .v2c .quick__fab-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 2px; margin: -1px 0 0 -10px; border-radius: 2px; background: #fff; }
+.v2c .quick__fab-icon::after { transform: rotate(90deg); }
+.v2c .quick.is-open .quick__fab-icon { transform: rotate(45deg); }
+.v2c .quick__top { order: 2; display: flex; align-items: center; justify-content: center; width: var(--qbtn); height: var(--qbtn); margin: 0; padding: 0; border-radius: 50%; background: var(--v2-sky); box-shadow: 0 8px 22px rgb(20 72 149 / .28); opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease-out), visibility 0s, background-color .35s; }
+.v2c .quick__top:hover { background: var(--v2-sky-d); }
+.v2c .quick:not(.is-scrolled) .quick__top { opacity: 0; visibility: hidden; transition: opacity .35s var(--ease-out), visibility 0s linear .35s; }
+.v2c .quick__top-label { display: none; }
+.v2c .quick__top-arrow { display: block; width: 18px; height: auto; margin: 0; }
+.v2c .quick__menu { position: absolute; right: 0; bottom: calc(var(--qbtn) * 2 + var(--qgap) * 2); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; width: max-content; padding: 0; overflow: visible; border-radius: 0; background: none; box-shadow: none; pointer-events: none; }
+.v2c .quick__menu li { flex: none; min-width: 0; }
+.v2c .quick__item { flex-direction: row; justify-content: flex-start; width: var(--qw); height: 46px; padding: 0 16px 0 12px; gap: 10px; border: 0; border-radius: 23px; background: #fff; box-shadow: 0 6px 18px rgb(11 37 71 / .16); font-weight: 600; font-size: 13.5px; line-height: 1; white-space: nowrap; color: var(--v2-navy); opacity: 0; visibility: hidden; transform: translate3d(0, 12px, 0) scale(.96); transform-origin: right center;
+    transition: opacity 300ms cubic-bezier(.22, 1, .36, 1), transform 300ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 300ms, color 250ms; }
+.v2c .quick__item:hover, .v2c .quick__item:focus-visible { background: #fff; color: var(--v2-sky); }
+.v2c .quick__ico { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; }
+.v2c .quick__item img { height: 22px; }
+.v2c .quick.is-open .quick__menu { pointer-events: auto; }
+.v2c .quick.is-open .quick__item { opacity: 1; visibility: visible; transform: none; transition: opacity 300ms cubic-bezier(.22, 1, .36, 1), transform 300ms cubic-bezier(.22, 1, .36, 1), visibility 0s, color 250ms; }
+.v2c .quick.is-open .quick__menu li:nth-last-child(2) .quick__item { transition-delay: 40ms; }
+.v2c .quick.is-open .quick__menu li:nth-last-child(3) .quick__item { transition-delay: 80ms; }
+.v2c .quick.is-open .quick__menu li:nth-last-child(4) .quick__item { transition-delay: 120ms; }
+}
+@media (min-width: 768px) and (max-width: 1599px) and (prefers-reduced-motion: reduce) {
+.v2c .quick__item, .v2c .quick__fab-icon, .v2c .quick__fab, .v2c .quick__top { transition: none !important; }
+}
 
 /* ===== 서브페이지 전용 ===== */
 #header, #footer, #modal-nav, #modal-nav + .modal-backdrop { display: none !important; }

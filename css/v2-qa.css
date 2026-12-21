@@ -746,3 +746,37 @@
 .hours dd { text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .hours__note { display: inline; margin-left: .25em; }
 @media (max-width: 1279px) { .hours__note { display: block; margin-left: 0; } }
+
+/* ===== 2026-12-21 퀵메뉴 겹침 해결: 768~1599px 은 모바일과 같은 우측 하단 + 버튼(펼치면 메뉴 4개가 위로) =====
+   이 구간에서는 오른쪽 세로 캡슐(100px)이 본문(게시판 탭·목록 버튼·상세 이미지·지도 버튼 등)을 가림.
+   1600px 이상은 기존 세로 캡슐 그대로, 767px 이하는 기존 모바일 그대로. */
+@media (min-width: 768px) and (max-width: 1599px) {
+  .quick { --qbtn: 56px; --qgap: 12px; --qw: 156px; left: auto; right: 24px; top: auto; bottom: 24px; width: auto; display: flex; flex-direction: column; align-items: center; gap: var(--qgap); transform: none; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .quick__fab { order: 1; position: relative; display: flex; align-items: center; justify-content: center; width: var(--qbtn); height: var(--qbtn); border: 0; border-radius: 50%; background: var(--v2-sky); color: #fff; box-shadow: 0 8px 22px rgb(20 72 149 / .28); cursor: pointer; transition: background-color 300ms ease-in-out; }
+  .quick__fab:hover, .quick.is-open .quick__fab { background: var(--v2-blue); }
+  .quick__fab:focus-visible { outline: 2px solid var(--v2-blue); outline-offset: 3px; }
+  .quick__fab-icon { position: relative; width: 20px; height: 20px; transition: transform 300ms cubic-bezier(.65, 0, .35, 1); }
+  .quick__fab-icon::before, .quick__fab-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 2px; margin: -1px 0 0 -10px; border-radius: 2px; background: #fff; }
+  .quick__fab-icon::after { transform: rotate(90deg); }
+  .quick.is-open .quick__fab-icon { transform: rotate(45deg); }
+  .quick__top { order: 2; display: flex; align-items: center; justify-content: center; width: var(--qbtn); height: var(--qbtn); margin: 0; padding: 0; border-radius: 50%; background: var(--v2-sky); box-shadow: 0 8px 22px rgb(20 72 149 / .28); opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease-out), visibility 0s, background-color .35s; }
+  .quick__top:hover { background: var(--v2-sky-d); }
+  .quick:not(.is-scrolled) .quick__top { opacity: 0; visibility: hidden; transition: opacity .35s var(--ease-out), visibility 0s linear .35s; }
+  .quick__top-label { display: none; }
+  .quick__top-arrow { display: block; width: 18px; height: auto; margin: 0; }
+  .quick__menu { position: absolute; right: 0; bottom: calc(var(--qbtn) * 2 + var(--qgap) * 2); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; width: max-content; padding: 0; overflow: visible; border-radius: 0; background: none; box-shadow: none; pointer-events: none; }
+  .quick__menu li { flex: none; min-width: 0; }
+  .quick__item { flex-direction: row; justify-content: flex-start; width: var(--qw); height: 46px; padding: 0 16px 0 12px; gap: 10px; border: 0; border-radius: 23px; background: #fff; box-shadow: 0 6px 18px rgb(11 37 71 / .16); font-weight: 600; font-size: 13.5px; line-height: 1; white-space: nowrap; color: var(--v2-navy); opacity: 0; visibility: hidden; transform: translate3d(0, 12px, 0) scale(.96); transform-origin: right center;
+    transition: opacity 300ms cubic-bezier(.22, 1, .36, 1), transform 300ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 300ms, color 250ms; }
+  .quick__item:hover, .quick__item:focus-visible { background: #fff; color: var(--v2-sky); }
+  .quick__ico { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; }
+  .quick__item img { height: 22px; }
+  .quick.is-open .quick__menu { pointer-events: auto; }
+  .quick.is-open .quick__item { opacity: 1; visibility: visible; transform: none; transition: opacity 300ms cubic-bezier(.22, 1, .36, 1), transform 300ms cubic-bezier(.22, 1, .36, 1), visibility 0s, color 250ms; }
+  .quick.is-open .quick__menu li:nth-last-child(2) .quick__item { transition-delay: 40ms; }
+  .quick.is-open .quick__menu li:nth-last-child(3) .quick__item { transition-delay: 80ms; }
+  .quick.is-open .quick__menu li:nth-last-child(4) .quick__item { transition-delay: 120ms; }
+}
+@media (min-width: 768px) and (max-width: 1599px) and (prefers-reduced-motion: reduce) {
+  .quick__item, .quick__fab-icon, .quick__fab, .quick__top { transition: none !important; }
+}
