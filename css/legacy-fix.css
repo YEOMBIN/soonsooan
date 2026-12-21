@@ -67,3 +67,8 @@ html body .s212 .wrap { margin-left: -10px; margin-right: -10px; }
 @media (max-width: 400px) {
   html body .s510 .article01 .flexUl li:last-child .imgWrap img { left: auto; right: 0; max-width: 100%; height: auto; }
 }
+
+/* 2026-12-21 오시는 길(구글 지도 전체 폭): 1600px 이상 오른쪽 세로 퀵메뉴(약 124px)가 지도 확대·로드뷰 버튼을 가림 → 버튼만 왼쪽으로 */
+@media (min-width: 1600px) {
+  .map_area .gm-bundled-control, #map .gm-bundled-control { margin-right: 120px !important; }
+}
