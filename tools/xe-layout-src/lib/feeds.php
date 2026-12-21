@@ -39,7 +39,7 @@ function ssa_doc_items($category_srl, $skip_category) {
 			$items[] = array(
 				'title' => ssa_plain($doc->getTitleText()),
 				'date'  => $doc->getRegdate('Y.m.d'),
-				'url'   => getUrl('', 'mid', ssa_cfg('board_mid'), 'document_srl', $doc->get('document_srl')),   // 같은 사이트 상대 주소 → 같은 탭
+				'url'   => getUrl('', 'mid', ssa_cfg('board_mid'), 'document_srl', (int)(!empty($doc->document_srl) ? $doc->document_srl : $doc->get('document_srl'))),   // 같은 사이트 상대 주소 → 같은 탭
 				'thumb' => $t ? $t : SSA_PLACEHOLDER,
 			);
 		}
