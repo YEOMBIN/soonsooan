@@ -1,0 +1,68 @@
+<!--// 순수안 소식 목록(공지사항·칼럼·치료후기) — main_layout 패치에서 목록 화면일 때만 불러옴.
+     기존 게시판이 만든 목록 데이터를 리디자인 카드·표로 그림(lib/news.php). 글 상세·글쓰기·댓글은 기존 스킨 그대로 -->
+{@ ssa_news_redirect()}
+{@ $ssaN = ssa_news_ctx()}
+<load target="../css/news-board.css" index="85" />
+<main class="snews" id="snews">
+	<div class="snews__inner">
+		<div class="snews__head">
+			<div class="snews__titles">
+				<p class="snews__en">News &amp; Notice</p>
+				<h1 class="snews__title">순수안 소식</h1>
+				<p class="snews__desc">{$ssaN->desc}</p>
+			</div>
+			<nav class="snews__tabs" aria-label="순수안 소식 분류">
+				<a class="snews__tab{$ssaN->cls_notice}" href="{$ssaN->url_notice}"{$ssaN->cur_notice}>공지사항</a>
+				<a class="snews__tab{$ssaN->cls_review}" href="{$ssaN->url_review}"{$ssaN->cur_review}>치료후기</a>
+				<a class="snews__tab{$ssaN->cls_column}" href="{$ssaN->url_column}"{$ssaN->cur_column}>칼럼</a>
+			</nav>
+		</div>
+		<section cond="$ssaN->gate" class="snews__gate" aria-labelledby="gate-title">
+			<span class="snews__gate-icon" aria-hidden="true"></span>
+			<p class="snews__gate-en">Members Only</p>
+			<block cond="!$ssaN->gate_member">
+			<h2 class="snews__gate-title" id="gate-title">치료후기는 회원 전용 게시판입니다</h2>
+			<p class="snews__gate-desc">고객님의 소중한 후기를 보호하기 위해 로그인한 회원만 열람하실 수 있습니다. <br>로그인 후 이용해 주세요.</p>
+			<div class="snews__gate-btns">
+				<a class="snews__gate-btn is-primary" href="{$ssaN->url_login}">로그인</a>
+				<a class="snews__gate-btn" href="{$ssaN->url_signup}">회원가입</a>
+			</div>
+			</block>
+			<block cond="$ssaN->gate_member">
+			<h2 class="snews__gate-title" id="gate-title">열람 권한이 없습니다</h2>
+			<p class="snews__gate-desc">이 게시판을 볼 수 있는 회원 등급이 아닙니다. 궁금하신 점은 02-522-8975로 문의해 주세요.</p>
+			</block>
+		</section>
+		<block cond="!$ssaN->gate">
+		<div class="snews__toolbar"><p class="snews__count">전체 <b>{$ssaN->total}</b>건</p><a cond="$ssaN->write_url" class="snews__write" href="{$ssaN->write_url}">글쓰기</a><div class="snews__view" role="group" aria-label="보기 방식"><button type="button" data-view="gallery" aria-pressed="true"><span class="snews__ico snews__ico--grid" aria-hidden="true"></span>갤러리</button><button type="button" data-view="list" aria-pressed="false"><span class="snews__ico snews__ico--list" aria-hidden="true"></span>목록</button></div></div>
+		<ul cond="!count($ssaN->items)" class="snews__grid snews__grid--empty"><li class="snews__empty">등록된 글이 없습니다.</li></ul>
+		<ul cond="count($ssaN->items)" class="snews__grid">
+			<li loop="$ssaN->items=>$ssaK,$it" class="snews__item{$it->cls}">
+				<a class="snews__card" href="{$it->url}">
+					<span cond="$it->thumb" class="snews__thumb"><img src="{$it->thumb}" alt="" loading="lazy" decoding="async"></span>
+					<span cond="!$it->thumb" class="snews__thumb snews__thumb--empty"><img class="snews__ph" src="{$it->ph}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>
+					<span class="snews__body"><em cond="$it->badge" class="snews__badge">{$it->badge}</em><strong class="snews__name">{$it->title}</strong><span class="snews__date">{$it->date}</span></span>
+				</a>
+			</li>
+		</ul>
+		<table cond="count($ssaN->items)" class="snews__table">
+			<caption class="snews__sr">게시글 목록</caption>
+			<colgroup><col class="c-no"><col><col class="c-author"><col class="c-date"><col class="c-hit"></colgroup>
+			<thead><tr><th scope="col">번호</th><th scope="col">제목</th><th scope="col">글쓴이</th><th scope="col">날짜</th><th scope="col">조회 수</th></tr></thead>
+			<tbody>
+				<tr loop="$ssaN->items=>$ssaK,$it" class="{$it->cls}">
+					<td class="snews__no"><em cond="$it->badge" class="snews__badge">{$it->badge}</em><block cond="!$it->badge">{$it->no}</block></td>
+					<td class="snews__subject"><a href="{$it->url}">{$it->title}</a></td>
+					<td class="snews__author">{$it->author}</td>
+					<td class="snews__when">{$it->date}</td>
+					<td class="snews__hit">{$it->hits}</td>
+				</tr>
+			</tbody>
+		</table>
+		<nav cond="count($ssaN->pager)" class="snews__pager" aria-label="페이지">
+			<block loop="$ssaN->pager=>$ssaK,$pg"><a cond="$pg->link" class="{$pg->cls}" href="{$pg->url}"{$pg->aria}>{$pg->label}</a><span cond="!$pg->link" class="{$pg->cls}"{$pg->aria}>{$pg->label}</span></block>
+		</nav>
+		</block>
+	</div>
+</main>
+<script src="/layouts/soonsooan_v2/js/news-view.js?v=20261221a"></script>

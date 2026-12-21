@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="css/popup.css?v=20261202u">
 <!-- Ver.2 최종 시안(Figma V2 · 02 MAIN PAGE, 1920 마스터) — 반드시 마지막 -->
 <link rel="stylesheet" href="css/v2.css?v=20261202u">
-<link rel="stylesheet" href="css/v2-qa.css?v=20261214h">
+<link rel="stylesheet" href="css/v2-qa.css?v=20261221a">
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -599,7 +599,7 @@
         <p class="sec-desc sec-desc--pale">부담없이, 무엇이든 물어보세요!</p>
         <a class="contact__tel" href="tel:025228975"><span aria-hidden="true">✆</span> 02-522-8975</a>
       </div>
-      <form class="contact__form" id="contact-form" novalidate data-reveal>
+      <form class="contact__form" id="contact-form" method="post" action="#contact" onsubmit="return false;" novalidate data-reveal>
         <div class="contact__row">
           <div class="field"><label for="f-name">이름</label><input id="f-name" name="name" type="text" placeholder="홍길동" autocomplete="name" required></div>
           <div class="field"><label for="f-tel">연락처</label><input id="f-tel" name="tel" type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" required></div>
@@ -609,6 +609,7 @@
           <label class="contact__agree"><input type="checkbox" name="agree" required> <span>개인정보수집동의 <a href="pages/etc/privacy.html">[개인정보취급방침]</a></span></label>
           <button class="btn-v2 btn-v2--primary" type="submit">상담 신청하기 <i aria-hidden="true">→</i></button>
         </div>
+        <div class="contact__hp" aria-hidden="true"><label for="f-hp">비워 두세요</label><input id="f-hp" name="ssa_hp" type="text" tabindex="-1" autocomplete="off"></div>
         <p class="contact__notice" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -631,11 +632,11 @@
           <div class="loc-block">
             <h3 class="loc-title">진료시간</h3>
             <dl class="hours">
-              <div><dt class="t-mon">월 · 수</dt><dd>AM 10:00 - PM 07:30</dd></div>
-              <div><dt>화 · 목 · 금</dt><dd>AM 10:00 - PM 08:00</dd></div>
-              <div><dt class="t-sat">토요일</dt><dd>AM 10:00 - PM 03:00</dd></div>
+              <div><dt class="t-mon">월 · 수</dt><dd>AM 10:00 - PM 07:00</dd></div>
+              <div><dt>화 · 목 · 금</dt><dd>AM 10:00 - PM 08:00 <small class="hours__note">(야간진료)</small></dd></div>
+              <div><dt class="t-sat">토요일</dt><dd>AM 10:00 - PM 03:00 <small class="hours__note">(점심시간 없이 진료)</small></dd></div>
               <div><dt class="t-wide">점심시간</dt><dd>PM 01:00 - PM 02:00</dd></div>
-              <div><dt class="t-wide t-red">정기휴무</dt><dd>매주 일요일</dd></div>
+              <div><dt class="t-wide t-red">휴진</dt><dd>일요일 · 공휴일</dd></div>
             </dl>
           </div>
           <div class="loc-block loc-block--addr">

@@ -728,3 +728,13 @@
 @media (max-width: 767px) {
   .about-ca .ca__card.acard--1 > .acard__badge { right: 20px; top: 20px; width: 62px; border-radius: 0; }
 }
+
+/* ----- 진료시간 보조 안내(야간진료·점심시간 없이 진료) 2026-12-21 ----- */
+.hours dt { flex: none; margin-right: 12px; white-space: nowrap; }
+.hours dd { text-align: right; white-space: nowrap; }
+.hours__note { margin-left: .35em; font-size: .8em; color: var(--v2-gray); white-space: nowrap; }
+@media (max-width: 1279px) { .hours__note { display: block; margin-left: 0; line-height: 1.4; } }
+
+/* ----- 빠른상담: 자동 입력 확인 칸(사람에게 안 보임) · 보내는 중 버튼 2026-12-21 ----- */
+.contact__hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.contact__form[aria-busy="true"] .btn-v2 { opacity: .6; cursor: progress; }

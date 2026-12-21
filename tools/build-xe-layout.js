@@ -91,6 +91,7 @@ function copy(rel) {
     let js = fs.readFileSync(src, 'utf8').replace(/(['"`])assets\//g, `$1${L}assets/`);
     if (rel === 'js/contact.js') {                           // 빠른상담: 가시안 '전송 안 함' → 운영 빠른상담 게시판(counsel) 접수
       const before = js;
+      js = js.replace(/가시안: 입력 확인만 하고 실제 전송은 하지 않음/, '운영: 입력 확인 뒤 consult-xe.js 의 SSA_submitConsult 로 접수');
       js = js.replace(/notice\.textContent = '가시안에서는 실제로 전송되지 않습니다\.[^']*';/, "if (window.SSA_submitConsult) window.SSA_submitConsult(form, notice); else notice.textContent = '접수 기능을 불러오지 못했습니다. 02-522-8975로 전화 주세요.';");
       if (js === before) throw new Error('js/contact.js 의 가시안 전송 문구를 찾지 못함 — 빠른상담 연결 확인 필요');
     }
@@ -133,21 +134,14 @@ ${INIT}
 
 <!--// ① 메인 화면 (index, 회원 기능 요청이 아닐 때) -->
 <block cond="ssa_is_main_view($act)">
+{ssa_faceoff_notice($layout_info)}
 <load target="assets/libraries/swiper/swiper-bundle.min.css" index="1" />
 ${load(mainCss.map(c => c)).replace(/index="(\d+)"/g, (m, n) => `index="${+n + 1}"`)}
 ${body}
-<!--// 빠른상담 접수용 숨김 폼: 기존 main_layout 빠른상담과 같은 항목으로 counsel 게시판에 비밀글 등록 -->
-<form id="ssa-xe-consult" action="./" method="post" hidden aria-hidden="true">
-<input type="hidden" name="error_return_url" value="/"><input type="hidden" name="act" value=""><input type="hidden" name="vid" value=""><input type="hidden" name="mid" value="counsel">
-<input type="hidden" name="password" value="{ssa_cfg('counsel_password')}"><input type="hidden" name="nick_name" value=""><input type="hidden" name="title" value="">
-<input type="hidden" name="is_secret" value="Y"><input type="hidden" name="content" value=""><input type="hidden" name="category_srl" value=""><input type="hidden" name="comment_status" value="ALLOW">
-<input type="hidden" name="user_name" value=""><input type="hidden" name="tel" value=""><input type="hidden" name="tel2" value=""><input type="hidden" name="tel3" value="">
-<textarea name="contents"></textarea><input type="checkbox" name="agree" value="Y" checked>
-</form>
-<!--// [배포 때 확인] main_layout/include/contact/contact.html 안의 게시판 필터 load 줄(procFilter 의 insert)을 아래에 그대로 복사 -->
-<load target="../main_layout/include/contact/js/contact.js" type="body" index="200" />
+<!--// 빠른상담 접수: js/consult-xe.js 가 counsel 게시판에 등록. 비밀글·무작위 비밀번호·열람 차단·반복 접수 제한은 서버 애드온 ssa_counsel_guard 가 처리(공통 비밀번호를 페이지에 두지 않음) -->
 <script src="${L}js/consult-xe.js?v=${CV}"></script>
 <script>window.SS_FEEDS = {ssa_feeds_json()};</script>
+<script src="${L}js/feeds-refresh.js?v=${CV}"></script>
 ${scripts(mainJs.slice(0, popupIdx))}
 <script>window.SS_POPUPS = {ssa_popups_json($layout_info)};</script>
 ${scripts(mainJs.slice(popupIdx))}
@@ -173,7 +167,7 @@ ${scripts(loginJs)}
 const v2cHead = `<!--// 서브 공통 영역 CSS (.v2c 안으로 한정 · 기존 본문 CSS와 충돌 방지 층 포함) -->
 <load target="css/v2-chrome.css" index="80" />
 `;
-const v2cTop = `${INIT}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n`;
+const v2cTop = `${INIT}\n{ssa_faceoff_notice($layout_info)}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n`;
 const v2cBottom = `<!--// 서브 공통 하단(대표전화·푸터·퀵메뉴) + 스크립트 -->\n${chromeBottom.trim()}\n${scripts(chromeJs)}\n`;
 
 /* 기존 main_layout 에 넣을 4줄 (서브페이지용). 스위치 파일이 있을 때만 작동 → 파일 이름만 바꾸면 즉시 원복 */
@@ -181,6 +175,7 @@ const subPatchTop = `<!--// [V2 서브 공통영역 시작] 순수안 리디자�
 {@ $ssa_v2_sub = file_exists(_XE_PATH_ . 'layouts/${LNAME}/SUB_ON') && $layout_info->layout_srl != 132}
 <include cond="$ssa_v2_sub" target="../${LNAME}/_v2c_head.html" />
 <include cond="$ssa_v2_sub" target="../${LNAME}/_v2c_top.html" />
+{@ $ssa_v2_news = $ssa_v2_sub && function_exists('ssa_news_list_view') && ssa_news_list_view()}
 <!--// [V2 서브 공통영역 끝] -->
 `;
 const subPatchBottom = `<!--// [V2 서브 하단 시작] -->
@@ -194,13 +189,25 @@ write(path.join(LDIR, '_v2c_top.html'), v2cTop);
 write(path.join(LDIR, '_v2c_bottom.html'), v2cBottom);
 write(path.join(OUT, 'patches', 'main_layout.sub-top.html'), subPatchTop);
 write(path.join(OUT, 'patches', 'main_layout.sub-bottom.html'), subPatchBottom);
-for (const f of ['conf/info.xml', 'lib/ssa.php', 'lib/feeds.php', 'img/news-placeholder.svg', 'js/consult-xe.js', 'js/login-xe.js']) {
+/* 순수안 소식 목록: 기존 main_layout 안의 3곳을 바꿈(patch-main-layout.js 가 정확히 일치할 때만 적용) */
+write(path.join(OUT, 'patches', 'main_layout.news.json'), JSON.stringify([
+  { find: '<include target="sub/s4/s1.html"/>', replace: '<include cond="!$ssa_v2_news" target="sub/s4/s1.html"/>' },
+  { find: '<include target="sub/s4/s2.html"/>', replace: '<include cond="!$ssa_v2_news" target="sub/s4/s2.html"/>' },
+  { find: '<section class="xet-section">\n\t<div class="xet-container">{$content}</div>\n</section>',
+    replace: '<include cond="$ssa_v2_news" target="../' + LNAME + '/board/news-list.html" />\n<section cond="!$ssa_v2_news" class="xet-section">\n\t<div class="xet-container">{$content}</div>\n</section>' },
+], null, 2) + '\n');
+for (const f of ['conf/info.xml', 'lib/ssa.php', 'lib/feeds.php', 'lib/news.php', 'board/news-list.html', 'js/news-view.js', 'img/news-placeholder.svg', 'js/consult-xe.js', 'js/login-xe.js', 'js/feeds-refresh.js', 'lib/refresh.php']) {
   const src = path.join(__dirname, 'xe-layout-src', f); write(path.join(LDIR, f), fs.readFileSync(src));
+}
+
+/* 서버 애드온: 빠른상담 보호 (운영 /addons/ssa_counsel_guard/) */
+for (const f of ['ssa_counsel_guard.addon.php', 'conf/info.xml']) {
+  write(path.join(OUT, 'addons', 'ssa_counsel_guard', f), fs.readFileSync(path.join(__dirname, 'xe-addon-src', 'ssa_counsel_guard', f)));
 }
 
 /* ---------- 5. 검사 ---------- */
 const problems = [];
-const tplFiles = ['layout.html', '_v2c_head.html', '_v2c_top.html', '_v2c_bottom.html'].map(f => [f, fs.readFileSync(path.join(LDIR, f), 'utf8')])
+const tplFiles = ['layout.html', '_v2c_head.html', '_v2c_top.html', '_v2c_bottom.html', 'board/news-list.html'].map(f => [f, fs.readFileSync(path.join(LDIR, f), 'utf8')])
   .concat([['patch-top', subPatchTop], ['patch-bottom', subPatchBottom]]);
 const OK_TPL = /^\{(@ |\$|ssa_[a-z_]+\(|ssa_url\()/;
 for (const [f, s] of tplFiles) {
@@ -209,6 +216,7 @@ for (const [f, s] of tplFiles) {
     if (!OK_TPL.test(frag)) problems.push(`${f}: XE 템플릿이 명령으로 읽을 수 있는 '{' → ${JSON.stringify(frag)}`);
   }
   if (/noindex/i.test(s)) problems.push(`${f}: noindex 포함`);
+  if (/name="password"|counsel_password/.test(s)) problems.push(`${f}: 빠른상담 비밀번호 칸이 페이지에 남음`);
   if (/yeombin\.github\.io/.test(s)) problems.push(`${f}: 검수용 주소 포함`);
 }
 for (const f of copied) if (/\.(css|js)$/.test(f) && /yeombin\.github\.io/.test(fs.readFileSync(path.join(LDIR, f), 'utf8'))) problems.push(`${f}: 검수용 주소 포함`);
@@ -232,6 +240,7 @@ function mock(tpl, act) {
   s = s.replace(/<block cond="ssa_is_main_view\(\$act\)">([^]*?)<\/block>\n*<block cond="!ssa_is_main_view\(\$act\)">([^]*?)<\/block>/, (m, a, b) => act ? b : a);
   s = s.replace(/<load target="([^"]+)"[^>]*\/>/g, (m, t) => /\.js$/.test(t) ? '' : `<link rel="stylesheet" href="${L}${t}">`).replace(/\{ssa_cfg\('\w+'\)\}/g, '');
   s = s.replace(/<include target="([^"]+)" \/>/g, (m, t) => mock(fs.readFileSync(path.join(LDIR, t), 'utf8')));
+  s = s.replace(/\{ssa_faceoff_notice\(\$layout_info\)\}\n?/g, '');
   s = s.replace(/\{ssa_feeds_json\(\)\}/g, JSON.stringify(mockFeeds)).replace(/\{ssa_popups_json\(\$layout_info\)\}/g, JSON.stringify(mockPop));
   s = s.replace(/\{ssa_url\('(\w+)'\)\}/g, '/s_4_1').replace(/\{\$content\}/g, act ? '<div style="padding:200px 20px;text-align:center">[XE 본문 자리 — 로그인 폼 등]</div>' : '');
   return s;

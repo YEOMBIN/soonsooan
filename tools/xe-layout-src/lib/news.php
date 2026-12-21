@@ -1,0 +1,131 @@
+<?php
+/* 순수안 V2 — 「순수안 소식」 목록(공지사항·칼럼·치료후기)
+   기존 게시판(sketchbook5)이 이미 만든 목록 데이터(document_list·notice_list·page_navigation·grant)를 그대로 받아
+   리디자인 카드·표 화면 데이터로 바꿈. 새 조회를 하지 않으므로 권한·분류·검색·페이지·조회 수·글 주소가 기존과 같음.
+   글 상세·글쓰기·수정·삭제·댓글·비밀번호 확인은 기존 스킨 화면 그대로(시안과 같음).
+   main_layout 패치에서 $ssa_v2_news 가 참일 때만 board/news-list.html 을 그리고 기존 목록({$content})은 그리지 않음 */
+if (!defined('__XE__')) exit();
+
+define('SSA_NEWS_REVIEW_MID', 's_4_2');
+
+/* 목록 화면인지: 소식 게시판 + 글 번호·다른 기능(act) 없음 */
+function ssa_news_list_view() {
+	$mid = (string)Context::get('mid');
+	if ($mid !== ssa_cfg('board_mid') && $mid !== SSA_NEWS_REVIEW_MID) return false;
+	if ((int)Context::get('document_srl') > 0) return false;
+	$act = (string)Context::get('act');
+	if ($act !== '' && $act !== 'dispBoardContent') return false;
+	return true;
+}
+
+/* 분류 없이 /s_4_1 로 들어오면 공지·이벤트 분류 목록으로(칼럼이 공지 목록에 섞이지 않게). 분류를 만들기 전(0)에는 그대로 */
+function ssa_news_redirect() {
+	$not = (int)ssa_cfg('cat_notice');
+	if (!$not || (string)Context::get('mid') !== ssa_cfg('board_mid')) return;
+	if (Context::get('category') || Context::get('search_keyword') || headers_sent()) return;
+	header('Location: ' . getNotEncodedFullUrl('', 'mid', ssa_cfg('board_mid'), 'category', $not), true, 302);
+	exit();
+}
+
+function ssa_news_h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+
+/* 목록 화면 데이터 */
+function ssa_news_ctx() {
+	$c = new stdClass();
+	$mid = (string)Context::get('mid');
+	$col = (int)ssa_cfg('cat_column');
+	$not = (int)ssa_cfg('cat_notice');
+	$cat = (int)Context::get('category');
+	$is_logged = (bool)Context::get('is_logged');
+	$grant = Context::get('grant');
+
+	$c->tab = $mid === SSA_NEWS_REVIEW_MID ? 'review' : ($col && $cat === $col ? 'column' : 'notice');
+	$desc = array(
+		'notice' => '순수안의 새로운 소식과 이벤트 등을 확인하실 수 있습니다.',
+		'column' => '피부과 전문의가 직접 정리한 피부 · 시술 칼럼을 확인하실 수 있습니다.',
+		'review' => '순수안피부과에서 시술 및 치료를 받으신 고객님께서 직접 남겨 주신 후기를 확인하실 수 있습니다.',
+	);
+	$c->desc = $desc[$c->tab];
+	$c->url_notice = ssa_news_h(ssa_url('notice'));
+	$c->url_column = ssa_news_h(ssa_url('column'));
+	$c->url_review = ssa_news_h(getUrl('', 'mid', SSA_NEWS_REVIEW_MID));
+	foreach (array('notice', 'review', 'column') as $t) {
+		$c->{'cls_' . $t} = $c->tab === $t ? ' is-active' : '';
+		$c->{'cur_' . $t} = $c->tab === $t ? ' aria-current="page"' : '';
+	}
+
+	// 목록 권한이 없으면(치료후기 비회원 등) 안내 화면
+	$can_list = $grant && !empty($grant->list) && !empty($grant->access);
+	$c->gate = !$can_list;
+	$c->gate_member = $is_logged;   // 로그인했는데도 권한이 없을 때 문구
+	$c->url_login = ssa_news_h(getUrl('', 'mid', $mid, 'act', 'dispMemberLoginForm'));
+	$c->url_signup = ssa_news_h(getUrl('', 'mid', 'index', 'act', 'dispMemberSignUpForm'));
+	$c->items = array();
+	$c->pager = array();
+	$c->total = 0;
+	$c->write_url = '';
+	if ($c->gate) return $c;
+
+	if ($grant && !empty($grant->write_document)) {
+		$c->write_url = ssa_news_h(getUrl('', 'mid', $mid, 'act', 'dispBoardWrite', 'category', $cat ? $cat : ''));
+	}
+
+	$page = max(1, (int)Context::get('page'));
+	$seen = array();
+	// 상단 고정 공지: 1쪽에서만, 칼럼 목록에는 넣지 않음, 분류 목록이면 같은 분류만
+	$notices = Context::get('notice_list');
+	if ($page === 1 && $c->tab !== 'column' && is_array($notices)) {
+		foreach ($notices as $doc) {
+			if (!is_object($doc) || !$doc->isExists()) continue;
+			if ($cat && (int)$doc->get('category_srl') !== $cat) continue;
+			if ($c->tab === 'notice' && $col && (int)$doc->get('category_srl') === $col) continue;
+			$c->items[] = ssa_news_item($doc, true, '', $c->tab);
+			$seen[$doc->document_srl] = true;
+		}
+	}
+	$docs = Context::get('document_list');
+	if (is_array($docs)) {
+		foreach ($docs as $no => $doc) {
+			if (!is_object($doc) || !$doc->isExists() || isset($seen[$doc->document_srl])) continue;
+			$c->items[] = ssa_news_item($doc, false, $no, $c->tab);
+		}
+	}
+	$c->total = number_format((int)Context::get('total_count'));
+
+	// 페이지 번호: XE page_navigation 그대로(주소 ?page=N)
+	$nav = Context::get('page_navigation');
+	if ($nav && isset($nav->last_page) && $nav->last_page > 1) {
+		$last = (int)$nav->last_page;
+		$nav = clone $nav; $nav->point = 0;   // 기존 스킨이 이미 번호를 돌렸으므로 처음부터 다시
+		$c->pager[] = $page > 1
+			? (object)array('cls' => 'snews__dir', 'url' => ssa_news_h(getUrl('page', $page - 1, 'document_srl', '')), 'label' => '‹', 'aria' => ' aria-label="이전 페이지"', 'link' => true)
+			: (object)array('cls' => 'snews__dir is-disabled', 'url' => '', 'label' => '‹', 'aria' => ' aria-hidden="true"', 'link' => false);
+		while ($n = $nav->getNextPage()) {
+			$c->pager[] = $n == $page
+				? (object)array('cls' => 'is-current', 'url' => '', 'label' => (int)$n, 'aria' => ' aria-current="page"', 'link' => false)
+				: (object)array('cls' => '', 'url' => ssa_news_h(getUrl('page', $n, 'document_srl', '')), 'label' => (int)$n, 'aria' => '', 'link' => true);
+		}
+		$c->pager[] = $page < $last
+			? (object)array('cls' => 'snews__dir', 'url' => ssa_news_h(getUrl('page', $page + 1, 'document_srl', '')), 'label' => '›', 'aria' => ' aria-label="다음 페이지"', 'link' => true)
+			: (object)array('cls' => 'snews__dir is-disabled', 'url' => '', 'label' => '›', 'aria' => ' aria-hidden="true"', 'link' => false);
+	}
+	return $c;
+}
+
+function ssa_news_item($doc, $pinned, $no, $tab) {
+	$it = new stdClass();
+	$secret = $doc->isSecret();
+	$it->cls = $pinned ? ' is-pinned' : '';
+	$it->url = ssa_news_h($doc->getPermanentUrl());
+	$it->title = ssa_news_h($doc->getTitleText());
+	$it->date = ssa_news_h($doc->getRegdate('Y.m.d'));
+	$it->author = ssa_news_h($doc->getNickName());
+	$it->hits = number_format((int)$doc->get('readed_count'));
+	$it->no = $pinned ? '' : (int)$no;
+	$it->badge = $pinned ? '공지' : ($secret ? '비밀글' : ($tab === 'column' ? '칼럼' : ''));
+	// 썸네일: 본문 첫 이미지(XE 썸네일, 원본 비율). 비밀글은 이미지를 쓰지 않음(XE 도 권한 없으면 빈 값)
+	$thumb = $secret ? '' : $doc->getThumbnail(600, 600, 'ratio');
+	$it->thumb = $thumb ? ssa_news_h($thumb) : '';
+	$it->ph = SSA_PATH . 'assets/img/og-image.png';
+	return $it;
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon version="0.2">
+	<title xml:lang="ko">순수안 빠른상담 보호</title>
+	<description xml:lang="ko">빠른상담(counsel) 게시판의 글·댓글·목록·비밀번호 확인을 관리자(와 아래에서 지정한 회원 그룹)만 열 수 있게 막고, 비회원 접수는 새 글 등록만 허용합니다. 접수 글은 서버에서 비밀글·무작위 비밀번호로 바꾸고 본문을 다시 만들며, 같은 내용 반복·짧은 시간 연속 접수를 막습니다. PC·모바일 모두 사용으로 켜 두세요.</description>
+	<version>1.0.0</version>
+	<date>2026-12-21</date>
+	<author email_address="" link="">
+		<name xml:lang="ko">열정의시간 디자인팀</name>
+	</author>
+	<extra_vars>
+		<var name="counsel_mid" type="text">
+			<title xml:lang="ko">빠른상담 게시판 mid</title>
+			<description xml:lang="ko">비워 두면 counsel</description>
+		</var>
+		<var name="viewer_groups" type="text">
+			<title xml:lang="ko">열람 허용 회원 그룹 번호</title>
+			<description xml:lang="ko">관리자 외에 상담 글을 볼 직원 그룹의 group_srl. 여러 개는 쉼표로 구분. 비워 두면 관리자만</description>
+		</var>
+		<var name="min_interval" type="text">
+			<title xml:lang="ko">같은 사람 연속 접수 간격(초)</title>
+			<description xml:lang="ko">비워 두면 30</description>
+		</var>
+		<var name="per_hour" type="text">
+			<title xml:lang="ko">같은 접속지(IP) 시간당 최대 접수</title>
+			<description xml:lang="ko">비워 두면 10. IP는 하루 단위로 바뀌는 해시로만 저장</description>
+		</var>
+	</extra_vars>
+</addon>

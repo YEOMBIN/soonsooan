@@ -2,8 +2,11 @@
 /* 순수안 V2 — 메인 「순수안 소식」 데이터 (js/news.js 의 window.SS_FEEDS 형식)
    - 칼럼·공지사항: XE 게시판(s_4_1)에서 매 요청 직접 읽음 → 글 등록·수정 즉시 반영. 썸네일 = 본문 첫 이미지(XE getThumbnail)
    - 유튜브·블로그: 공식 RSS 를 서버가 받아 files/ssa_v2/feeds.json 에 캐시(기본 1시간). 실패하면 이전 캐시 유지
-   - 블로그 대표 이미지는 네이버 외부 표시 차단 때문에 서버에 내려받아(files/ssa_v2/) 사용 */
-if (!defined('__XE__')) exit();
+   - 블로그 대표 이미지는 네이버 외부 표시 차단 때문에 서버에 내려받아(files/ssa_v2/) 사용
+   - 방문자 대기 방지(2026-12-21): 캐시가 1시간 넘으면 화면은 이전 캐시로 바로 그리고, 브라우저가 lib/refresh.php 를
+     따로 불러 뒤에서 갱신. 캐시가 아예 없거나 6시간 넘게 갱신 못 했을 때만 그 요청 안에서 직접 갱신.
+     한 번 갱신할 때 블로그 이미지는 최대 3장만 새로 내려받음(나머지는 다음 갱신 때) */
+if (!defined('__XE__') && !defined('SSA_STANDALONE')) exit();
 
 function ssa_doc_items($category_srl, $skip_category) {
 	$oDocumentModel = getModel('document');
@@ -41,6 +44,15 @@ function ssa_remote($url) {
 		$body = FileHandler::getRemoteResource($url, null, $t, 'GET', null, array('User-Agent' => 'Mozilla/5.0 (compatible; SoonsooanSite/2.0)'));
 		if ($body) return $body;
 	}
+	if (function_exists('curl_init')) {
+		$ch = curl_init($url);
+		curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3,
+			CURLOPT_CONNECTTIMEOUT => $t, CURLOPT_TIMEOUT => $t, CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; SoonsooanSite/2.0)'));
+		$body = curl_exec($ch);
+		$code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+		curl_close($ch);
+		if ($body && $code >= 200 && $code < 300) return $body;
+	}
 	$ctx = stream_context_create(array('http' => array('timeout' => $t, 'header' => "User-Agent: Mozilla/5.0 (compatible; SoonsooanSite/2.0)\r\n")));
 	$body = @file_get_contents($url, false, $ctx);
 	return $body ? $body : null;
@@ -69,6 +81,8 @@ function ssa_blog_thumb($src, $dir) {
 	$name = 'blog-' . substr(md5($src), 0, 16) . '.jpg';
 	$file = _XE_PATH_ . $dir . $name;
 	if (is_file($file)) return '/' . $dir . $name;
+	if ($GLOBALS['ssa_thumb_budget'] <= 0) return null;   // 이번 갱신에서 내려받을 수 있는 수를 다 씀
+	$GLOBALS['ssa_thumb_budget']--;
 	$img = ssa_remote($src);
 	if (!$img || strlen($img) > 3 * 1024 * 1024) return null;
 	$tmp = $file . '.tmp';
@@ -98,18 +112,27 @@ function ssa_parse_blog($xml, $dir) {
 	return $items;
 }
 
-/* 유튜브·블로그 캐시 — 동시에 여러 요청이 와도 한 요청만 외부에 접속(flock) */
-function ssa_external_feeds() {
+/* 유튜브·블로그 캐시 읽기 — 화면 출력 중에는 외부 접속을 하지 않는 것이 기본 */
+function ssa_feed_cache() {
+	$file = _XE_PATH_ . ssa_cfg('cache_dir') . 'feeds.json';
+	$cache = is_file($file) ? json_decode(@file_get_contents($file), true) : null;
+	if (!is_array($cache) || !isset($cache['time'])) $cache = array('time' => 0, 'youtube' => array(), 'blog' => array(), 'missing' => true);
+	return $cache;
+}
+
+/* 외부 RSS 다시 받기 — 동시에 여러 요청이 와도 한 요청만 외부에 접속(flock). $force=false 면 신선할 때 건너뜀 */
+function ssa_refresh_feeds($force) {
 	$dir = ssa_cfg('cache_dir');
 	$abs = _XE_PATH_ . $dir;
 	if (!is_dir($abs)) @mkdir($abs, 0755, true);
-	$cacheFile = $abs . 'feeds.json';
-	$cache = is_file($cacheFile) ? json_decode(@file_get_contents($cacheFile), true) : null;
-	if (!is_array($cache)) $cache = array('time' => 0, 'youtube' => array(), 'blog' => array());
-	if (time() - $cache['time'] < ssa_cfg('cache_ttl')) return $cache;
+	$cache = ssa_feed_cache();
+	if (!$force && time() - $cache['time'] < ssa_cfg('cache_ttl')) return $cache;
 
 	$lock = @fopen($abs . 'feeds.lock', 'c');
 	if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) return $cache;   // 다른 요청이 갱신 중 → 이전 캐시
+	$cache = ssa_feed_cache();                                       // 잠금 사이에 갱신됐는지 다시 확인
+	if (!$force && time() - $cache['time'] < ssa_cfg('cache_ttl')) { flock($lock, LOCK_UN); fclose($lock); return $cache; }
+	$GLOBALS['ssa_thumb_budget'] = 3;
 	$yt = ssa_remote('https://www.youtube.com/feeds/videos.xml?channel_id=' . ssa_cfg('youtube_channel'));
 	$yt = $yt ? ssa_parse_youtube($yt) : null;
 	$bl = ssa_remote('https://rss.blog.naver.com/' . ssa_cfg('blog_id') . '.xml');
@@ -117,11 +140,22 @@ function ssa_external_feeds() {
 	$ok = ($yt !== null || $bl !== null);
 	if ($yt) $cache['youtube'] = $yt;
 	if ($bl) $cache['blog'] = $bl;
+	unset($cache['missing']);
 	// 실패하면 10분 뒤 다시 시도(외부 장애 때 매 요청 접속 방지)
 	$cache['time'] = $ok ? time() : time() - ssa_cfg('cache_ttl') + 600;
-	@file_put_contents($cacheFile . '.tmp', json_encode($cache));
-	@rename($cacheFile . '.tmp', $cacheFile);
+	@file_put_contents($abs . 'feeds.json.tmp', json_encode($cache));
+	@rename($abs . 'feeds.json.tmp', $abs . 'feeds.json');
 	flock($lock, LOCK_UN); fclose($lock);
+	return $cache;
+}
+
+/* 화면용: 신선하면 그대로, 1~6시간이면 이전 캐시 + stale 표시(브라우저가 refresh.php 호출), 없거나 6시간 넘으면 직접 갱신 */
+function ssa_external_feeds() {
+	$cache = ssa_feed_cache();
+	$age = time() - $cache['time'];
+	if ($age < ssa_cfg('cache_ttl')) return $cache;
+	if (!empty($cache['missing']) || $age > ssa_cfg('cache_ttl') * 6) return ssa_refresh_feeds(false);
+	$cache['stale'] = true;
 	return $cache;
 }
 
@@ -130,6 +164,7 @@ function ssa_feeds_json() {
 	$ext = ssa_external_feeds();
 	$feeds = array(
 		'updatedAt' => date('Y-m-d'),
+		'stale' => !empty($ext['stale']),
 		'categories' => array(
 			'column'  => array('label' => '칼럼', 'more' => ssa_url('column'), 'moreLabel' => '칼럼 더보기',
 				'items' => $col ? ssa_doc_items($col, 0) : array()),

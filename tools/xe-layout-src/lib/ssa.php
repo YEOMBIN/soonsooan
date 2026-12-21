@@ -1,7 +1,7 @@
 <?php
 /* 순수안 V2 레이아웃 공용 함수 — 레이아웃 템플릿에서 require_once 로 불러씀
    PHP 5.4 이상 호환으로 작성(운영 PHP 버전 미확인). 접속 정보·계정은 넣지 않음 */
-if (!defined('__XE__')) exit();
+if (!defined('__XE__') && !defined('SSA_STANDALONE')) exit();
 if (!defined('SSA_V2')) {
 	define('SSA_V2', '2.0.0');
 	define('SSA_PATH', '/layouts/soonsooan_v2/');
@@ -21,7 +21,6 @@ if (!defined('SSA_V2')) {
 		'remote_timeout'  => 3,      // 외부 요청 제한 시간(초) — 넘으면 이전 캐시 사용
 		'cache_dir'       => 'files/ssa_v2/',
 		'v2_layout_srl'   => 0,      // 「순수안 V2 메인」 레이아웃 번호: 회원 메뉴 「레이아웃 설정」(팝업 관리)이 이 설정 화면으로 이동. 0 이면 지금 화면의 레이아웃
-		'counsel_password' => '',   // 빠른상담 비밀글 비밀번호: 배포 때 main_layout/include/contact/contact.html 의 hidden password 값을 그대로 옮김(문서에 기록하지 않음)
 	);
 
 	function ssa_cfg($k) { return isset($GLOBALS['ssa_cfg'][$k]) ? $GLOBALS['ssa_cfg'][$k] : null; }
@@ -38,6 +37,14 @@ if (!defined('SSA_V2')) {
 		$srl = (int)ssa_cfg('v2_layout_srl');
 		if (!$srl && $li && isset($li->layout_srl)) $srl = (int)$li->layout_srl;
 		return getUrl('', 'module', 'admin', 'act', 'dispLayoutAdminModify', 'layout_srl', $srl);
+	}
+
+	/* 관리자 안내: 이 레이아웃이 「레이아웃 편집」 사본(files/faceOff)으로 표시 중이면 업데이트 파일이 반영되지 않음 */
+	function ssa_faceoff_notice($li) {
+		$u = Context::get('logged_info');
+		if (!$u || !isset($u->is_admin) || $u->is_admin != 'Y' || !$li || empty($li->layout_srl)) return '';
+		if (!is_file(_XE_PATH_ . 'files/faceOff/' . getNumberingPath((int)$li->layout_srl, 3) . 'layout.html')) return '';
+		return '<div class="ssa-faceoff-notice" role="note" style="position:fixed;left:12px;bottom:12px;z-index:99999;max-width:420px;padding:12px 16px;border-radius:12px;background:#951414;color:#fff;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.2)">관리자 안내: 이 화면은 「레이아웃 편집」으로 저장된 사본(레이아웃 번호 ' . (int)$li->layout_srl . ')으로 표시되고 있어 새 디자인 파일이 반영되지 않습니다. 관리 › 레이아웃 › 레이아웃 편집에서 「초기화」 후 다시 확인해 주세요. (관리자에게만 보임)</div>';
 	}
 
 	function ssa_url($kind) {
@@ -79,4 +86,5 @@ if (!defined('SSA_V2')) {
 	}
 
 	require_once dirname(__FILE__) . '/feeds.php';
+	if (defined('__XE__')) require_once dirname(__FILE__) . '/news.php';
 }
