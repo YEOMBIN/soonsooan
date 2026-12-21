@@ -29,6 +29,8 @@ function ssa_news_redirect() {
 }
 
 function ssa_news_h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+// 링크용: getUrl() 은 이미 &amp; 로 바꿔서 돌려주므로 한 번 풀고 다시 한 번만 바꾼다(2026-12-21: 이중 변환으로 &amp;amp;page=2 가 되어 2·3쪽 이동이 안 되던 문제)
+function ssa_news_u($u) { return ssa_news_h(html_entity_decode((string)$u, ENT_QUOTES, 'UTF-8')); }
 
 /* 목록 화면 데이터 */
 function ssa_news_ctx() {
@@ -47,9 +49,9 @@ function ssa_news_ctx() {
 		'review' => '순수안피부과에서 시술 및 치료를 받으신 고객님께서 직접 남겨 주신 후기를 확인하실 수 있습니다.',
 	);
 	$c->desc = $desc[$c->tab];
-	$c->url_notice = ssa_news_h(ssa_url('notice'));
-	$c->url_column = ssa_news_h(ssa_url('column'));
-	$c->url_review = ssa_news_h(getUrl('', 'mid', SSA_NEWS_REVIEW_MID));
+	$c->url_notice = ssa_news_u(ssa_url('notice'));
+	$c->url_column = ssa_news_u(ssa_url('column'));
+	$c->url_review = ssa_news_u(getUrl('', 'mid', SSA_NEWS_REVIEW_MID));
 	foreach (array('notice', 'review', 'column') as $t) {
 		$c->{'cls_' . $t} = $c->tab === $t ? ' is-active' : '';
 		$c->{'cur_' . $t} = $c->tab === $t ? ' aria-current="page"' : '';
@@ -59,21 +61,21 @@ function ssa_news_ctx() {
 	$can_list = $grant && !empty($grant->list) && !empty($grant->access);
 	$c->gate = !$can_list;
 	$c->gate_member = $is_logged;   // 로그인했는데도 권한이 없을 때 문구
-	$c->url_login = ssa_news_h(getUrl('', 'mid', $mid, 'act', 'dispMemberLoginForm'));
-	$c->url_signup = ssa_news_h(getUrl('', 'mid', 'index', 'act', 'dispMemberSignUpForm'));
+	$c->url_login = ssa_news_u(getUrl('', 'mid', $mid, 'act', 'dispMemberLoginForm'));
+	$c->url_signup = ssa_news_u(getUrl('', 'mid', 'index', 'act', 'dispMemberSignUpForm'));
 	$c->items = array();
 	$c->pager = array();
 	$c->total = 0;
 	$c->write_url = '';
 	// 관리자 도구(2026-12-21): 기존 스킨의 검색·설정·게시글 관리를 리디자인 목록에서도 제공
 	$c->manager = $grant && !empty($grant->manager);
-	$c->setup_url = $c->manager ? ssa_news_h(getUrl('act', 'dispBoardAdminBoardInfo', 'document_srl', '', 'page', '')) : '';
-	$c->manage_url = $c->manager ? ssa_news_h(getUrl('', 'module', 'document', 'act', 'dispDocumentManageDocument')) : '';
+	$c->setup_url = $c->manager ? ssa_news_u(getUrl('act', 'dispBoardAdminBoardInfo', 'document_srl', '', 'page', '')) : '';
+	$c->manage_url = $c->manager ? ssa_news_u(getUrl('', 'module', 'document', 'act', 'dispDocumentManageDocument')) : '';
 	$c->mid = ssa_news_h($mid);
 	$c->cat = $cat ? (int)$cat : '';
 	$c->kw = ssa_news_h((string)Context::get('search_keyword'));
 	$c->search_open = $c->kw !== '' ? ' is-open' : '';
-	$c->reset_url = ssa_news_h(getUrl('search_keyword', '', 'search_target', '', 'page', '', 'document_srl', ''));
+	$c->reset_url = ssa_news_u(getUrl('search_keyword', '', 'search_target', '', 'page', '', 'document_srl', ''));
 	$st = (string)Context::get('search_target');
 	$opts = Context::get('search_option');
 	if (!is_array($opts) || !count($opts)) $opts = array('title_content' => '제목+내용', 'title' => '제목', 'content' => '내용', 'nick_name' => '닉네임');
@@ -82,7 +84,7 @@ function ssa_news_ctx() {
 	if ($c->gate) return $c;
 
 	if ($grant && !empty($grant->write_document)) {
-		$c->write_url = ssa_news_h(getUrl('', 'mid', $mid, 'act', 'dispBoardWrite', 'category', $cat ? $cat : ''));
+		$c->write_url = ssa_news_u(getUrl('', 'mid', $mid, 'act', 'dispBoardWrite', 'category', $cat ? $cat : ''));
 	}
 
 	$page = max(1, (int)Context::get('page'));
@@ -113,15 +115,15 @@ function ssa_news_ctx() {
 		$last = (int)$nav->last_page;
 		$nav = clone $nav; $nav->point = 0;   // 기존 스킨이 이미 번호를 돌렸으므로 처음부터 다시
 		$c->pager[] = $page > 1
-			? (object)array('cls' => 'snews__dir', 'url' => ssa_news_h(getUrl('page', $page - 1, 'document_srl', '')), 'label' => '‹', 'aria' => ' aria-label="이전 페이지"', 'link' => true)
+			? (object)array('cls' => 'snews__dir', 'url' => ssa_news_u(getUrl('page', $page - 1, 'document_srl', '')), 'label' => '‹', 'aria' => ' aria-label="이전 페이지"', 'link' => true)
 			: (object)array('cls' => 'snews__dir is-disabled', 'url' => '', 'label' => '‹', 'aria' => ' aria-hidden="true"', 'link' => false);
 		while ($n = $nav->getNextPage()) {
 			$c->pager[] = $n == $page
 				? (object)array('cls' => 'is-current', 'url' => '', 'label' => (int)$n, 'aria' => ' aria-current="page"', 'link' => false)
-				: (object)array('cls' => '', 'url' => ssa_news_h(getUrl('page', $n, 'document_srl', '')), 'label' => (int)$n, 'aria' => '', 'link' => true);
+				: (object)array('cls' => '', 'url' => ssa_news_u(getUrl('page', $n, 'document_srl', '')), 'label' => (int)$n, 'aria' => '', 'link' => true);
 		}
 		$c->pager[] = $page < $last
-			? (object)array('cls' => 'snews__dir', 'url' => ssa_news_h(getUrl('page', $page + 1, 'document_srl', '')), 'label' => '›', 'aria' => ' aria-label="다음 페이지"', 'link' => true)
+			? (object)array('cls' => 'snews__dir', 'url' => ssa_news_u(getUrl('page', $page + 1, 'document_srl', '')), 'label' => '›', 'aria' => ' aria-label="다음 페이지"', 'link' => true)
 			: (object)array('cls' => 'snews__dir is-disabled', 'url' => '', 'label' => '›', 'aria' => ' aria-hidden="true"', 'link' => false);
 	}
 	return $c;
@@ -131,7 +133,7 @@ function ssa_news_item($doc, $pinned, $no, $tab) {
 	$it = new stdClass();
 	$secret = $doc->isSecret();
 	$it->cls = $pinned ? ' is-pinned' : '';
-	$it->url = ssa_news_h($doc->getPermanentUrl());
+	$it->url = ssa_news_u($doc->getPermanentUrl());
 	$it->title = ssa_news_h(html_entity_decode($doc->getTitleText(), ENT_QUOTES, 'UTF-8'));   // XE 저장값(이미 코드화) 이중 변환 방지
 	$it->date = ssa_news_h($doc->getRegdate('Y.m.d'));
 	$it->author = ssa_news_h($doc->getNickName());

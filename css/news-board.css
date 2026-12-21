@@ -113,17 +113,21 @@
 .snews__thumb--empty img { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; }
 
 /* ===== 2026-12-14 보기 방식 전환: 갤러리 / 목록(번호·제목·글쓴이·날짜·조회 수) ===== */
-.snews__toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 36px; }
+.snews__toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px; margin: 0 0 36px; }
 .snews__count { margin: 0; font-size: 15px; color: #8a96a3; }
 .snews__count b { font-weight: 600; color: var(--navy); }
-.snews__view { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--ice); }
-.snews__view button { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: #7d8a97; cursor: pointer; transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
-.snews__view button[aria-pressed="true"] { background: #fff; color: var(--navy); font-weight: 600; box-shadow: 0 2px 8px rgba(11, 37, 71, .08); }
+.snews__view { display: inline-flex; flex: none; padding: 3px; border-radius: 999px; background: var(--ice); }
+.snews__view button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; line-height: 1; color: #7d8a97; cursor: pointer; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.snews__view button[aria-pressed="true"] { background: #fff; color: var(--navy); font-weight: 600; box-shadow: 0 1px 3px rgba(11, 37, 71, .1); }
 .snews__view button:hover { color: var(--navy); }
 .snews__view button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
-.snews__ico { width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
-.snews__ico--grid { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Crect width='6' height='6' rx='1.5'/%3E%3Crect x='8' width='6' height='6' rx='1.5'/%3E%3Crect y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='8' y='8' width='6' height='6' rx='1.5'/%3E%3C/svg%3E"); }
-.snews__ico--list { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Crect y='1' width='14' height='2' rx='1'/%3E%3Crect y='6' width='14' height='2' rx='1'/%3E%3Crect y='11' width='14' height='2' rx='1'/%3E%3C/svg%3E"); }
+.snews__ico { flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.snews__ico--search { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); }
+.snews__ico--write { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16v4z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E"); }
+.snews__ico--setup { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.snews__ico--manage { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 7 2 2 4-4'/%3E%3Cpath d='m3 17 2 2 4-4'/%3E%3Cpath d='M13 6h8M13 12h8M13 18h8'/%3E%3C/svg%3E"); }
+.snews__ico--grid { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3C/svg%3E"); }
+.snews__ico--list { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h12M9 12h12M9 18h12'/%3E%3Cpath d='M4 6h.01M4 12h.01M4 18h.01' stroke-width='2.6'/%3E%3C/svg%3E"); }
 .snews__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .snews__table { display: none; width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 2px solid var(--navy); }
@@ -159,7 +163,6 @@
 @media (max-width: 767px) {
   .snews__toolbar { margin-bottom: 24px; }
   .snews__count { font-size: 14px; }
-  .snews__view button { height: 34px; padding: 0 12px; font-size: 13px; gap: 6px; }
   .snews__table, .snews__table tbody { display: block; }
   .snews.is-view-list .snews__table { display: block; }
   .snews__table colgroup, .snews__table thead { display: none; }
@@ -234,15 +237,13 @@
 /* 2026-12-15 검수용 예시 화면 안내 */
 .snews__sample-note { margin: 0 0 18px; padding: 12px 16px; border-left: 3px solid #8fc3ea; background: #f3f8fc; color: #4a6680; font-size: 14px; line-height: 1.6; }
 
-/* 2026-12-21 운영: 글쓰기 권한이 있을 때(관리자·회원) 목록 위 글쓰기 버튼 */
-.snews__write { display: inline-flex; align-items: center; height: 38px; margin-left: auto; margin-right: 12px; padding: 0 18px; border: 1px solid #c9d9e8; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--navy); transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
-.snews__write:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
-
-/* 검색·설정·게시글 관리 (2026-12-21) — 글쓰기 버튼과 같은 모양, 관리자 도구는 관리자에게만 출력 */
-.snews__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
-.snews__tools .snews__write { margin-left: 0; }
-.snews__tool { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border: 1px solid #d5dde8; border-radius: 999px; background: #fff; font: inherit; font-size: 14px; color: #333; cursor: pointer; transition: border-color .3s, color .3s, background-color .3s; }
-.snews__tool:hover, .snews__tool[aria-expanded="true"] { border-color: var(--v2-navy, #144895); color: var(--v2-navy, #144895); }
+/* 목록 위 버튼 (2026-12-21 정리) — [검색·글쓰기] 8px [설정·게시글 관리] 16px [갤러리·목록]. 관리자 묶음은 관리자에게만 출력 */
+.snews__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 16px; margin-left: auto; }
+.snews__group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.snews__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 16px; border: 1px solid #d5dde8; border-radius: 999px; background: #fff; font: inherit; font-size: 14px; font-weight: 500; line-height: 1; color: #3c4855; white-space: nowrap; cursor: pointer; transition: border-color .25s ease, color .25s ease, background-color .25s ease; }
+.snews__btn:hover { border-color: var(--navy); color: var(--navy); }
+.snews__btn[aria-expanded="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+.snews__btn:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .snews__search { display: none; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 24px; padding: 16px; border-radius: 16px; background: #f4f8fc; }
 .snews__search.is-open { display: flex; }
 .snews__search select, .snews__search input { height: 42px; padding: 0 14px; border: 1px solid #d5dde8; border-radius: 10px; background: #fff; font: inherit; font-size: 15px; }
@@ -253,7 +254,9 @@
 .snews__chk { text-align: center; }
 .snews__chk input { width: 16px; height: 16px; }
 @media (max-width: 767px) {
-  .snews__tools { width: 100%; margin-left: 0; }
-  .snews__tool, .snews__tools .snews__write { height: 34px; padding: 0 14px; font-size: 13px; }
+  .snews__actions { width: 100%; margin-left: 0; justify-content: flex-start; gap: 8px 12px; }
+  .snews__btn { height: 34px; padding: 0 12px; font-size: 13px; }
+  .snews__view { margin-left: auto; }
+  .snews__view button { height: 28px; padding: 0 10px; font-size: 13px; }
   .snews__search select { flex: 1 1 100%; }
 }

@@ -738,3 +738,11 @@
 /* ----- 빠른상담: 자동 입력 확인 칸(사람에게 안 보임) · 보내는 중 버튼 2026-12-21 ----- */
 .contact__hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .contact__form[aria-busy="true"] .btn-v2 { opacity: .6; cursor: progress; }
+
+/* 2026-12-21 진료시간: 비고(야간진료·점심시간 없이 진료)는 요일 쪽, 시간은 한 열에 모아 왼쪽·오른쪽 끝을 맞춤 */
+.hours { display: grid; grid-template-columns: 1fr auto; }
+.hours > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: 16px; }
+.hours dt { margin-right: 0; white-space: normal; }
+.hours dd { text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hours__note { display: inline; margin-left: .25em; }
+@media (max-width: 1279px) { .hours__note { display: block; margin-left: 0; } }
