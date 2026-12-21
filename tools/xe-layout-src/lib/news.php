@@ -10,6 +10,7 @@ define('SSA_NEWS_REVIEW_MID', 's_4_2');
 
 /* 목록 화면인지: 소식 게시판 + 글 번호·다른 기능(act) 없음 */
 function ssa_news_list_view() {
+	if (is_file(_XE_PATH_ . 'layouts/soonsooan_v2/NEWS_OFF')) return false;   // 소식 목록만 되돌리는 스위치(서브 공통영역은 유지)
 	$mid = (string)Context::get('mid');
 	if ($mid !== ssa_cfg('board_mid') && $mid !== SSA_NEWS_REVIEW_MID) return false;
 	if ((int)Context::get('document_srl') > 0) return false;

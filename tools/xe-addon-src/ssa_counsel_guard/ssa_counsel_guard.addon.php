@@ -119,7 +119,8 @@ if(!class_exists('SsaCounselGuard', false))
 			{
 				return '이름, 연락처, 내용을 확인해 주세요.';
 			}
-			if(Context::get('agree') !== 'Y') return '개인정보수집에 동의해 주세요.';
+			// 동의 칸: 기존 메인 폼(체크박스 값이 다를 수 있음)과 새 폼 모두 받도록 값이 있기만 하면 통과
+			if(trim((string)Context::get('agree')) === '') return '개인정보수집에 동의해 주세요.';
 
 			$wait = $this->rateLimit($name . '|' . $t1 . $t2 . $t3 . '|' . $msg);
 			if($wait) return $wait;
