@@ -17,7 +17,7 @@ if (!defined('SSA_V2')) {
 		'youtube_channel' => 'UCJyz6ST2HHb90yAJZ_Rt7SQ',
 		'youtube_more'    => 'https://www.youtube.com/@purelogue',
 		'blog_id'         => 'soonsooan',
-		'cache_ttl'       => 43200,  // 유튜브·블로그 다시 받기 간격(초) = 12시간 → 새 영상·글은 늦어도 하루 안에 반영, 외부 요청은 하루 2번 정도 (2026-12-21)
+		'cache_ttl'       => 86400,  // 유튜브·블로그 다시 받기 간격(초) = 24시간 → 외부 요청 하루 1번 정도 (2026-12-21)
 		'retry_after'     => 1800,   // 외부 접속 실패 시 다시 시도까지(초) = 30분
 		'remote_timeout'  => 3,      // 외부 요청 제한 시간(초) — 넘으면 이전 캐시 사용
 		'cache_dir'       => 'files/ssa_v2/',
