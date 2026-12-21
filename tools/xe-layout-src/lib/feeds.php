@@ -7,7 +7,7 @@
      따로 불러 뒤에서 갱신. 캐시가 아예 없거나 6일 넘게 갱신 못 했을 때만 그 요청 안에서 직접 갱신.
      한 번 갱신할 때 블로그 이미지는 최대 3장만 새로 내려받음(나머지는 다음 갱신 때)
    - 2026-12-21 보완: 썸네일 크롭 없이 원본 비율(ratio), 제목 특수문자 복원, 게시판 글은 같은 탭(상대 주소),
-     블로그 고해상도(type=w2, 네이버 Referer), 유튜브 쇼츠 원본 비율(oar2.jpg, 실패 시 hqdefault), 날짜 한국 시간 */
+     블로그 고해상도(type=w2, 네이버 Referer), 유튜브 쇼츠는 재생 전 표지(maxresdefault 가운데 9:16, 실패 시 hqdefault), 날짜 한국 시간 */
 if (!defined('__XE__') && !defined('SSA_STANDALONE')) exit();
 
 /* XE 는 제목을 저장할 때 HTML 특수문자를 코드로 바꿔 둠 → 원래 글자로 되돌림(화면에서는 js/news.js 가 다시 안전하게 처리) */
@@ -98,8 +98,9 @@ function ssa_parse_youtube($xml) {
 			'title' => ssa_plain($e->title),
 			'date'  => ssa_kdate($e->published),
 			'url'   => $link ? $link : 'https://www.youtube.com/watch?v=' . $id,   // 쇼츠는 /shorts/ 주소 그대로
-			// 원본 비율 이미지(쇼츠 1080×1920). 없는 영상이면 js/news.js 가 fallback(4:3)으로, 그것도 실패하면 기본 이미지로
-			'thumb' => 'https://i.ytimg.com/vi/' . $id . '/oar2.jpg',
+			// 2026-12-21: 쇼츠는 유튜브에서 재생 전에 보이는 표지(직접 올린 썸네일)가 maxresdefault 가운데 9:16 띠에 있음 → 홈페이지 9:16 카드(object-fit:cover)가 정확히 그 띠만 보여 줌.
+			//   (oar2.jpg 는 영상 중간 장면이라 표지와 달랐음) 일반 영상은 기존대로 oar2. 없으면 js/news.js 가 fallback(hqdefault, 같은 구도) → 기본 이미지
+			'thumb' => 'https://i.ytimg.com/vi/' . $id . (strpos($link, '/shorts/') !== false ? '/maxresdefault.jpg' : '/oar2.jpg'),
 			'fallback' => 'https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg',
 		);
 	}
