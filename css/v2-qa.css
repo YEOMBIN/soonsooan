@@ -781,3 +781,24 @@
   .quick__item, .quick__fab-icon, .quick__fab, .quick__top { transition: none !important; }
 }
 
+
+/* ===== 2026-12-21 운영(XE) 버튼 복원: XE 공통 xe.min.css 의 .btn(높이 24px·여백 12px·줄높이 24px, !important)과 .btn>span(글자 12px)이
+   시안 버튼을 덮어써 작게 보이던 문제 → 시안 값 그대로 !important 로 다시 지정. 시안(정적)에서는 값이 같아 변화 없음 ===== */
+.btn { height: calc(46 * var(--s)) !important; padding: 0 !important; line-height: normal !important; border: 0; text-shadow: none; vertical-align: baseline; }
+.btn--primary, .btn--light { box-shadow: none; }
+.btn > span { display: inline; height: auto; margin: 0 !important; padding: 0 !important; border: 0; background: none; font: inherit; line-height: inherit; color: inherit; cursor: inherit; }
+.btn--lg { height: calc(70 * var(--s)) !important; }
+.hero__btn { padding: 0 calc(26 * var(--s)) !important; }
+.doctor__text .btn { height: 44px !important; padding: 0 30px !important; }
+@media (max-width: 1024px) {
+  .btn { height: 46px !important; padding: 0 24px !important; }
+  .btn--lg { height: 60px !important; }
+  .hero__btn { padding: 0 22px !important; }
+  .doctor__text .btn { height: 44px !important; padding: 0 30px !important; }
+}
+@media (max-width: 767px) {
+  .btn { height: 42px !important; }
+  .btn--lg { height: 52px !important; }
+  .hero__btn { height: 36px !important; padding: 0 18px !important; }
+  .doctor__text .btn { height: 42px !important; }
+}

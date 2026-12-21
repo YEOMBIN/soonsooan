@@ -69,6 +69,19 @@ function ssa_remote($url, $referer = '') {
 	return $body ? $body : null;
 }
 
+/* 유튜브 최신 영상: 채널 피드 → 실패하면 업로드 재생목록 피드(UC… → UU…)로 한 번 더 */
+function ssa_youtube_items() {
+	$ch = ssa_cfg('youtube_channel');
+	$urls = array('https://www.youtube.com/feeds/videos.xml?channel_id=' . $ch);
+	if (strpos($ch, 'UC') === 0) $urls[] = 'https://www.youtube.com/feeds/videos.xml?playlist_id=UU' . substr($ch, 2);
+	foreach ($urls as $u) {
+		$x = ssa_remote($u);
+		$items = $x ? ssa_parse_youtube($x) : null;
+		if (!empty($items)) return $items;
+	}
+	return null;
+}
+
 function ssa_parse_youtube($xml) {
 	$items = array();
 	$x = @simplexml_load_string($xml);
@@ -154,8 +167,7 @@ function ssa_refresh_feeds($force) {
 	$cache = ssa_feed_cache();                                       // 잠금 사이에 갱신됐는지 다시 확인
 	if (!$force && time() - $cache['time'] < ssa_cfg('cache_ttl')) { flock($lock, LOCK_UN); fclose($lock); return $cache; }
 	$GLOBALS['ssa_thumb_budget'] = (int)ssa_cfg('list_count');   // 한 번 갱신에 블로그 이미지 전부(6장) 받기 (2026-12-21: 3장 제한으로 나머지가 24시간 기본 이미지로 남던 문제)
-	$yt = ssa_remote('https://www.youtube.com/feeds/videos.xml?channel_id=' . ssa_cfg('youtube_channel'));
-	$yt = $yt ? ssa_parse_youtube($yt) : null;
+	$yt = ssa_youtube_items();
 	$bl = ssa_remote('https://rss.blog.naver.com/' . ssa_cfg('blog_id') . '.xml');
 	$bl = $bl ? ssa_parse_blog($bl, $dir) : null;
 	$ok = ($yt !== null || $bl !== null);
@@ -165,6 +177,8 @@ function ssa_refresh_feeds($force) {
 	// 실패하면 30분 뒤 다시 시도(외부 장애 때 매 요청 접속 방지)
 	$cache['time'] = $ok ? time() : time() - ssa_cfg('cache_ttl') + ssa_cfg('retry_after');
 	// 블로그 이미지 중 못 받은 것이 있으면 24시간이 아니라 30분 뒤 다시 시도(받아 둔 이미지는 다시 받지 않음)
+	// 유튜브를 못 받았으면(빈 목록 포함) 24시간이 아니라 30분 뒤 다시 시도 — 2026-12-21: 서버의 유튜브 접속이 한 번 실패한 채 24시간 비어 있던 문제
+	if ($ok && empty($yt)) $cache['time'] = time() - ssa_cfg('cache_ttl') + ssa_cfg('retry_after');
 	if ($ok && $bl) { foreach ($bl as $b) { if ($b['thumb'] === SSA_PLACEHOLDER) { $cache['time'] = time() - ssa_cfg('cache_ttl') + ssa_cfg('retry_after'); break; } } }
 	@file_put_contents($abs . 'feeds.json.tmp', json_encode($cache));
 	@rename($abs . 'feeds.json.tmp', $abs . 'feeds.json');
