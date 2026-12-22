@@ -1,0 +1,91 @@
+/* 2026-12-22 순수안 소식 글 상세(공지사항·칼럼·치료후기 한 글 보기)
+   - 위: board/news-read-head.html 이 목록과 같은 제목·탭 머리말(.snews--read)을 붙임
+   - 아래: 기존 게시판 스킨(sketchbook5)의 글·첨부·이전/다음·댓글을 그대로 쓰고 모양만 맞춤
+   - 모든 규칙은 머리말이 있는 화면(.v2c-page:has(> .snews--read))의 본문 상자 안으로 한정 → 다른 게시판·글쓰기 화면에 영향 없음
+   - 폭은 헤더·푸터와 같은 공통 폭 var(--cw), 색은 홈페이지 값(네이비 #0b2547 · 블루 #144895 · 스카이 #2e8fd6 · 연한 하늘 #f3f9fe) */
+
+.snews--read { padding-bottom: 0; }
+.snews--read .snews__head { margin-bottom: 48px; }
+
+.v2c-page:has(> .snews--read) > .xet-section {
+  --nr-navy: var(--v2-navy, #0b2547); --nr-blue: #144895; --nr-sky: #2e8fd6; --nr-ice: #f3f9fe; --nr-ink: #1d2733; --nr-sub: #7b8794; --nr-line: #e3edf5;
+  box-sizing: border-box; width: var(--cw, calc(100% - 40px)); max-width: none; margin: 0 auto; padding: 0 0 140px;
+  font-family: 'SS Pretendard', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -0.02em; color: var(--nr-ink); }
+.v2c-page:has(> .snews--read) > .xet-section .xet-container { max-width: none; margin: 0; padding: 0; }
+.v2c-page:has(> .snews--read) > .xet-section .bd { font-family: inherit; }
+
+/* 기존 스킨의 경로 표시·뷰어 버튼·글자 도구 줄·글 아래 목록 반복은 숨김(머리말 탭·하단 「목록」 버튼으로 대신) */
+.v2c-page:has(> .snews--read) > .xet-section :is(.bd_hd, .rd_nav, .bd_lst_wrp, .rd_ft .rd_nav) { display: none !important; }
+
+/* ---------- 글 머리(분류 · 제목 · 날짜 · 글쓴이 · 조회 수) ---------- */
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd { margin: 0 !important; padding: 0; border: 0; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .board { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 24px; margin: 0; padding: 0 0 28px; border: 0; border-top: 2px solid var(--nr-navy); border-bottom: 1px solid var(--nr-line); background: none; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area { display: contents; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area .cate { grid-column: 1 / -1; grid-row: 1; justify-self: start; float: none; margin: 36px 0 0; padding: 4px 12px; border-radius: 999px; background: var(--nr-ice); font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--nr-blue); }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area h1 { grid-column: 1 / -1; grid-row: 2; margin: 0; padding: 0; font-family: inherit; font-size: 34px; font-weight: 700; line-height: 1.4; letter-spacing: -0.03em; word-break: keep-all; overflow-wrap: anywhere; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area h1 a { color: var(--nr-navy); text-decoration: none; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area .fr { grid-column: 2; grid-row: 3; float: none; align-self: center; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area .date { display: inline !important; font-size: 15px; color: var(--nr-sub); }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .btm_area { grid-column: 1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin: 0; padding: 0; border: 0; background: none; font-size: 15px; color: var(--nr-sub); }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .btm_area .side { float: none; display: flex; gap: 16px; margin: 0; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .btm_area .side a { color: var(--nr-ink); font-weight: 500; text-decoration: none; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .btm_area .side span { margin: 0; color: var(--nr-sub); }
+.v2c-page:has(> .snews--read) > .xet-section .rd_hd .btm_area .side b { font-weight: 500; color: var(--nr-ink); }
+
+/* ---------- 본문 ---------- */
+.v2c-page:has(> .snews--read) > .xet-section .rd_body { margin: 0; padding: 56px 0 64px; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_body article { max-width: 960px; margin: 0 auto; font-size: 17px; line-height: 1.85; color: #3c4855; word-break: keep-all; overflow-wrap: anywhere; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_body article img { max-width: 100%; height: auto; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_body article iframe { max-width: 100%; }
+
+/* ---------- 첨부 · 이전/다음 · 추천 · 목록 버튼 ---------- */
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft { margin: 0; padding: 0; border: 0; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft .rd_file .bd_tb { width: 100%; margin: 0 0 16px; border: 0; border-radius: 16px; background: var(--nr-ice); }
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft .rd_file :is(th, td) { padding: 14px 20px; border: 0; background: none; font-size: 14px; text-align: left; vertical-align: top; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft .rd_file th { width: 110px; color: var(--nr-navy); white-space: nowrap; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft .rd_file a { color: var(--nr-blue); }
+.v2c-page:has(> .snews--read) > .xet-section .bd_prev_next { margin: 0; padding: 0; border-top: 1px solid var(--nr-line); }
+.v2c-page:has(> .snews--read) > .xet-section .bd_prev_next > div { margin: 0; }
+.v2c-page:has(> .snews--read) > .xet-section .bd_prev_next a { display: flex; align-items: center; justify-content: space-between; float: none; width: auto; min-height: 64px; margin: 0; padding: 0 8px; border: 0; border-bottom: 1px solid var(--nr-line); background: none; font-size: 16px; color: var(--nr-ink); text-decoration: none; transition: background-color .2s ease; }
+.v2c-page:has(> .snews--read) > .xet-section .bd_prev_next a:hover { background: #f8fbfe; }
+.v2c-page:has(> .snews--read) > .xet-section .bd_prev_next a > .fa, .v2c-page:has(> .snews--read) > .xet-section .bd_prev_next .wrp { display: none !important; }
+.v2c-page:has(> .snews--read) > .xet-section .bd_prev_next .p { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 24px; width: 100%; overflow: hidden; }
+.v2c-page:has(> .snews--read) > .xet-section .bd_prev_next .p > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v2c-page:has(> .snews--read) > .xet-section .bd_prev_next .link { flex: none; width: 72px; font-style: normal; font-size: 14px; font-weight: 600; color: var(--nr-sky); }
+.v2c-page:has(> .snews--read) > .xet-section .rd_vote { margin: 40px 0 0; text-align: center; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_vote a { border-radius: 16px; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft_nav { display: flex; justify-content: center; margin: 40px 0 0; padding: 0; border: 0; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft_nav .btn_img { display: inline-flex; align-items: center; justify-content: center; gap: 8px; float: none; min-width: 168px; height: 52px; margin: 0; padding: 0 28px; border: 0; border-radius: 999px; background: var(--nr-blue); font-size: 16px; font-weight: 600; color: #fff; text-decoration: none; transition: background-color .2s ease; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft_nav .btn_img:hover { background: #0b2f66; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft_nav .btn_img:focus-visible { outline: 2px solid #77c3e6; outline-offset: 3px; }
+.v2c-page:has(> .snews--read) > .xet-section .rd_ft_nav .to_sns { display: none; }
+
+/* ---------- 댓글 ---------- */
+.v2c-page:has(> .snews--read) > .xet-section .fdb_lst_wrp { margin: 56px 0 0; padding: 0; }
+.v2c-page:has(> .snews--read) > .xet-section .fdb_lst { padding: 28px 32px; border: 0; border-radius: 20px; background: var(--nr-ice); }
+.v2c-page:has(> .snews--read) > .xet-section .fdb_lst .cmt_editor_tl { font-size: 16px; color: var(--nr-navy); }
+.v2c-page:has(> .snews--read) > .xet-section .fdb_lst .cmt_editor_tl em { display: none; }
+.v2c-page:has(> .snews--read) > .xet-section .fdb_lst .editor_select { display: none; }
+.v2c-page:has(> .snews--read) > .xet-section .fdb_lst .simple_wrt { border-radius: 14px; overflow: hidden; }
+.v2c-page:has(> .snews--read) > .xet-section .fdb_lst .bd_btn { border-radius: 999px; background: var(--nr-blue); color: #fff; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1024px) {
+  .snews--read .snews__head { margin-bottom: 32px; }
+  .v2c-page:has(> .snews--read) > .xet-section { padding-bottom: 100px; }
+  .v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area h1 { font-size: 28px; }
+}
+@media (max-width: 599px) {
+  .v2c-page:has(> .snews--read) > .xet-section { padding-bottom: 72px; }
+  .v2c-page:has(> .snews--read) > .xet-section .rd_hd .board { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-bottom: 20px; }
+  .v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area .cate { margin-top: 24px; }
+  .v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area h1 { font-size: 22px; }
+  .v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area .fr { grid-column: 1; grid-row: 4; }
+  .v2c-page:has(> .snews--read) > .xet-section .rd_hd .btm_area, .v2c-page:has(> .snews--read) > .xet-section .rd_hd .top_area .date { font-size: 13px; }
+  .v2c-page:has(> .snews--read) > .xet-section .rd_body { padding: 32px 0 40px; }
+  .v2c-page:has(> .snews--read) > .xet-section .rd_body article { font-size: 16px; line-height: 1.8; }
+  .v2c-page:has(> .snews--read) > .xet-section .bd_prev_next a { min-height: 56px; font-size: 14px; }
+  .v2c-page:has(> .snews--read) > .xet-section .bd_prev_next .p { gap: 12px; }
+  .v2c-page:has(> .snews--read) > .xet-section .bd_prev_next .link { width: 52px; font-size: 13px; }
+  .v2c-page:has(> .snews--read) > .xet-section .fdb_lst { padding: 20px 16px; border-radius: 16px; }
+}

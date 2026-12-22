@@ -148,3 +148,34 @@ function ssa_news_item($doc, $pinned, $no, $tab) {
 	$it->carted = method_exists($doc, 'isCarted') && $doc->isCarted() ? ' checked' : '';   // 게시글 관리 선택 상태(XE 세션)
 	return $it;
 }
+
+/* 2026-12-22 글 상세 화면(공지사항·칼럼·치료후기 한 글 보기): 목록과 같은 제목·탭 머리말만 위에 붙이고, 글 본문·댓글·버튼은 기존 스킨 그대로(모양은 css/news-read.css)
+   조건: 소식 게시판 + 글 번호 있음 + 다른 기능(act) 없음. 글쓰기·수정·삭제·비밀번호 확인 화면에는 붙이지 않음 */
+function ssa_news_read_view() {
+	if (is_file(_XE_PATH_ . 'layouts/soonsooan_v2/NEWS_OFF')) return false;
+	$mid = (string)Context::get('mid');
+	if ($mid !== ssa_cfg('board_mid') && $mid !== SSA_NEWS_REVIEW_MID) return false;
+	if ((int)Context::get('document_srl') <= 0) return false;
+	$act = (string)Context::get('act');
+	return $act === '' || $act === 'dispBoardContent';
+}
+function ssa_news_read_ctx() {
+	$c = new stdClass();
+	$mid = (string)Context::get('mid');
+	$col = (int)ssa_cfg('cat_column');
+	$cat = (int)Context::get('category');
+	$doc = Context::get('oDocument');
+	if (!$cat && is_object($doc) && method_exists($doc, 'get')) $cat = (int)$doc->get('category_srl');
+	$c->tab = $mid === SSA_NEWS_REVIEW_MID ? 'review' : ($col && $cat === $col ? 'column' : 'notice');
+	$names = array('notice' => '공지사항', 'column' => '칼럼', 'review' => '치료후기');
+	$c->name = $names[$c->tab];
+	$c->url_notice = ssa_news_u(ssa_url('notice'));
+	$c->url_column = ssa_news_u(ssa_url('column'));
+	$c->url_review = ssa_news_u(getUrl('', 'mid', SSA_NEWS_REVIEW_MID));
+	foreach (array('notice', 'review', 'column') as $t) {
+		$c->{'cls_' . $t} = $c->tab === $t ? ' is-active' : '';
+		$c->{'cur_' . $t} = $c->tab === $t ? ' aria-current="page"' : '';
+	}
+	$c->url_list = $c->{'url_' . $c->tab};
+	return $c;
+}

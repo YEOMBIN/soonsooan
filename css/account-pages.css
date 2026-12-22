@@ -247,3 +247,61 @@
 .ssa-acct #access .login-footer a { margin: 0 8px; color: var(--ac-sky); text-decoration: none; }
 .ssa-acct #access .login-footer a:hover { color: var(--ac-blue); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 599px) { .ssa-acct #access { padding: 36px 22px 28px; border-radius: 18px; } }
+
+/* ---------- 2026-12-22 목록형 3종(스크랩 · 저장함 · 작성 글) 정돈 ----------
+   XE 가 표를 내용 상자에 바로 넣어서(.xm > table) 흰 상자 바탕·안쪽 여백이 빠지고, 「Total」 줄과 「모듈 찾기」가 표 밖으로 떠 있던 것을 정리.
+   표는 안쪽 여백을 가질 수 없으므로 좌우 흰 테두리(40px)로 상자 안쪽 여백을 만들고, 바깥 선은 안쪽 그림자로 그림 */
+.ssa-acct .xm:has(> table) > table { width: 100%; border: solid #fff; border-width: 0 40px; border-collapse: separate; border-spacing: 0; background: #fff !important;
+  box-shadow: inset 1px 0 0 var(--ac-line), inset -1px 0 0 var(--ac-line); }
+.ssa-acct .xm:has(> table) > table > caption { position: relative; padding: 4px 40px 14px; background: #fff; box-shadow: inset 1px 0 0 var(--ac-line), inset -1px 0 0 var(--ac-line);
+  display: table-caption; min-height: 38px; text-align: left; font-size: 14px; line-height: 38px; color: var(--ac-sub); }
+.ssa-acct .xm:has(> table) > table > caption .pull-right { position: absolute; top: 4px; right: 40px; float: none; line-height: 1; }
+.ssa-acct .xm:has(> table) > table > caption .btn { height: 38px !important; padding: 0 18px !important; font-size: 14px; font-weight: 500; }
+/* 제목 칸은 넓게·왼쪽 정렬, 나머지(번호·글쓴이·날짜·조회·추천·삭제)는 글자 폭만큼 가운데 */
+.ssa-acct .xm:has(> table) > table :is(th, td) { padding: 16px 18px; white-space: nowrap; }
+.ssa-acct .xm:has(> table) > table :is(th, td):not(.title) { width: 1%; }
+.ssa-acct .xm:has(> table) > table :is(th.title, td.title) { width: auto; padding-left: 22px; text-align: left; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+.ssa-acct .xm:has(> table) > table thead th { padding-top: 14px; padding-bottom: 14px; }
+.ssa-acct .xm:has(> table) > table td { font-size: 15px; color: #4a5562; }
+.ssa-acct .xm:has(> table) > table td.title a { font-weight: 500; color: var(--ac-ink); }
+.ssa-acct .xm:has(> table) > table td a.btn, .ssa-acct .xm:has(> table) > table td button { height: 34px !important; padding: 0 14px !important; font-size: 13px; }
+.ssa-acct .xm:has(> table) > table td :is(a, button)[onclick*="delete" i], .ssa-acct .xm:has(> table) > table td a[href*="Delete"] { border-color: #f0c9c9; color: var(--ac-danger); }
+/* 빈 목록 안내도 흰 상자 안에 */
+.ssa-acct .xm:has(> table) > table:not(:has(tbody tr))::after { background-color: #fff; }
+/* 한 쪽뿐이면(「첫 페이지 · 1 · 끝 페이지」 3개) 페이지 번호 줄 숨김, 여러 쪽일 때만 표시 */
+.ssa-acct :is(.xm, .xc) > .pagination:has(> ul > li:nth-child(3):last-child) { display: none; }
+.ssa-acct .xm:has(> table) > .pagination li > a.direction, .ssa-acct .xm:has(> table) > .pagination li:first-child > a, .ssa-acct .xm:has(> table) > .pagination li:last-child > a { font-size: 13px; color: var(--ac-sub); }
+@media (max-width: 1280px) {
+  .ssa-acct .xm:has(> table) > table { border-width: 0 32px; }
+  .ssa-acct .xm:has(> table) > table > caption { padding-inline: 32px; }
+  .ssa-acct .xm:has(> table) > table > caption .pull-right { right: 32px; }
+}
+@media (max-width: 767px) {
+  .ssa-acct .xm:has(> table) > table :is(th, td) { padding: 13px 8px; }
+  .ssa-acct .xm:has(> table) > table :is(th.title, td.title) { padding-left: 10px; }
+}
+@media (max-width: 599px) {
+  .ssa-acct .xm:has(> table) > table { border-width: 0 20px; }
+  .ssa-acct .xm:has(> table) > table > caption { padding: 0 20px 12px; font-size: 13px; }
+  .ssa-acct .xm:has(> table) > table > caption .pull-right { position: static; display: block; margin-top: 4px; }
+  .ssa-acct .xm:has(> table) > table > caption .btn { width: 100%; }
+  /* 좁은 화면: 번호·글쓴이·추천 수는 숨기고 제목·날짜 위주로 */
+  .ssa-acct .xm:has(> table) > table :is(th, td):first-child:not(.title) { display: none; }
+}
+/* 한 쪽뿐이라 페이지 번호 줄이 숨으면 표(또는 빈 목록 안내)가 상자의 끝 — 아래 여백·둥근 모서리·바닥선을 거기에.
+   캡션(위 「Total」 줄, 아래 빈 목록 안내)은 표 테두리 밖에 그려지므로 좌우 선을 캡션에도 따로 */
+.ssa-acct .xm:has(> table) > table:not(:has(tbody tr))::after { background-color: #fff; border-bottom: 0; box-shadow: inset 1px 0 0 var(--ac-line), inset -1px 0 0 var(--ac-line); }
+.ssa-acct .xm:has(> .pagination > ul > li:nth-child(3):last-child) > table:not(:has(tbody tr))::after { border-radius: 0 0 24px 24px;
+  box-shadow: inset 1px 0 0 var(--ac-line), inset -1px 0 0 var(--ac-line), inset 0 -1px 0 var(--ac-line); }
+.ssa-acct .xm:has(> .pagination > ul > li:nth-child(3):last-child) > table:has(tbody tr) { border-bottom-width: 32px; border-radius: 0 0 24px 24px;
+  box-shadow: inset 1px 0 0 var(--ac-line), inset -1px 0 0 var(--ac-line), inset 0 -1px 0 var(--ac-line); }
+/* 좁은 화면(≤599): 글이 있을 때 한 줄 표 대신 카드형 — 1줄 제목, 2줄 글쓴이·날짜 + 오른쪽 버튼 */
+@media (max-width: 599px) {
+  .ssa-acct .xm:has(> table) > table:has(tbody tr) thead { display: none; }
+  .ssa-acct .xm:has(> table) > table tbody, .ssa-acct .xm:has(> table) > table tbody tr { display: block; }
+  .ssa-acct .xm:has(> table) > table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 16px 0; border-bottom: 1px solid var(--ac-line2); }
+  .ssa-acct .xm:has(> table) > table tbody tr:first-child { border-top: 1px solid var(--ac-navy); }
+  .ssa-acct .xm:has(> table) > table tbody td { display: block; width: auto !important; padding: 0 !important; border: 0 !important; font-size: 13px; color: var(--ac-sub); background: none !important; }
+  .ssa-acct .xm:has(> table) > table tbody td.title { flex: 1 1 100%; order: -1; font-size: 15px; line-height: 1.5; text-align: left; }
+  .ssa-acct .xm:has(> table) > table tbody td:has(> :is(a.btn, button, input)) { margin-left: auto; }
+}

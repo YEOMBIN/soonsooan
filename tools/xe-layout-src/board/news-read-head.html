@@ -1,0 +1,19 @@
+<!--// 순수안 소식 글 상세 머리말(2026-12-22) — 목록과 같은 제목·탭. 본문은 아래 기존 스킨 그대로, 모양은 css/news-read.css(.v2c-page:has(> .snews--read) 안으로 한정) -->
+{@ $ssaR = ssa_news_read_ctx()}
+<load target="../css/news-board.css" index="85" />
+<load target="../css/news-read.css" index="86" />
+<div class="snews snews--read">
+	<div class="snews__inner">
+		<div class="snews__head">
+			<div class="snews__titles">
+				<p class="snews__en">News &amp; Notice</p>
+				<p class="snews__title">순수안 소식</p>
+			</div>
+			<nav class="snews__tabs" aria-label="순수안 소식 분류">
+				<a class="snews__tab{$ssaR->cls_notice}" href="{$ssaR->url_notice}"{$ssaR->cur_notice}>공지사항</a>
+				<a class="snews__tab{$ssaR->cls_review}" href="{$ssaR->url_review}"{$ssaR->cur_review}>치료후기</a>
+				<a class="snews__tab{$ssaR->cls_column}" href="{$ssaR->url_column}"{$ssaR->cur_column}>칼럼</a>
+			</nav>
+		</div>
+	</div>
+</div>
