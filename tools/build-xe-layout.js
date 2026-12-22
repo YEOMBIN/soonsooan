@@ -182,10 +182,20 @@ ${scripts(loginJs)}
 </block>
 `;
 
+/* 2026-12-22 빠른 상담 관리(counsel) — 관리자에게만 목록 위 제목 영역(순수안 소식 제목과 같은 형식). 스타일: css/legacy-fix.css .ssa-ahead */
+const counselHead = `<!--// 빠른 상담 관리 제목 (관리자만) -->
+<section cond="$mid == 'counsel' && $logged_info->is_admin == 'Y'" class="ssa-ahead" aria-labelledby="ssa-ahead-title">
+	<div class="ssa-ahead__in">
+		<p class="ssa-ahead__en">Quick Consultation</p>
+		<h1 class="ssa-ahead__title" id="ssa-ahead-title">빠른 상담 관리</h1>
+		<p class="ssa-ahead__desc">홈페이지 「빠른 상담」으로 접수된 문의 목록입니다. 관리자에게만 보이며, 접수 글은 비밀글로 보호됩니다.</p>
+	</div>
+</section>
+`;
 const v2cHead = `<!--// 서브 공통 영역 CSS (.v2c 안으로 한정 · 기존 본문 CSS와 충돌 방지 층 포함) -->
 <load target="css/v2-chrome.css" index="80" />
 `;
-const v2cTop = `${INIT}\n{ssa_faceoff_notice($layout_info)}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n`;
+const v2cTop = `${INIT}\n{ssa_faceoff_notice($layout_info)}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n${counselHead}`;
 const v2cBottom = `<!--// 서브 공통 하단(대표전화·푸터·퀵메뉴) + 스크립트 -->\n${chromeBottom.trim()}\n${scripts(chromeJs)}\n`;
 
 /* 기존 main_layout 에 넣을 4줄 (서브페이지용). 스위치 파일이 있을 때만 작동 → 파일 이름만 바꾸면 즉시 원복 */
