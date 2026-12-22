@@ -103,7 +103,7 @@ function copy(rel) {
   } else fs.copyFileSync(src, dst);
   if (/\.css$/.test(rel)) for (const m of fs.readFileSync(src, 'utf8').matchAll(/url\(\s*['"]?(?!data:|https?:|#|%23)([^'")]+)/g)) copy(path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1])));
 }
-const extraCss = ['css/v2-chrome.css', 'css/news-board.css', 'css/login-brand.css', 'css/member-pages.css'];
+const extraCss = ['css/v2-chrome.css', 'css/news-board.css', 'css/login-brand.css', 'css/member-pages.css', 'css/account-pages.css'];
 [...cssList, ...extraCss, ...jsList.filter(j => !j.startsWith('data/')), ...chromeJs, 'js/news-pager.js', 'js/login-fold.js'].forEach(copy);
 for (const html of [body, chromeTop, chromeBottom]) for (const m of html.matchAll(new RegExp(`(?:src|href|srcset)="${L}([^"]+)"`, 'g'))) m[1].split(/,\s*/).forEach(u => copy(u.split(' ')[0]));
 for (const m of body.matchAll(/url\((?:\.\.\/)?(assets\/[^)'"]+)/g)) copy(m[1]);  // style="--img:url(../assets/…)"
@@ -156,6 +156,9 @@ ${scripts(mainJs.slice(popupIdx))}
 <include target="_v2c_head.html" />
 <load target="css/login-brand.css" index="90" cond="$act == 'dispMemberLoginForm' || $act == 'dispMemberFindAccount' || $act == 'dispMemberSignUpForm'" />
 <load target="css/member-pages.css" index="91" cond="$act == 'dispMemberFindAccount' || $act == 'dispMemberSignUpForm'" />
+<!--// 계정 관리 10개 화면(2026-12-22): 상단 블루 띠는 login-brand.css, 화면 모양은 account-pages.css(.ssa-acct 안으로 한정) -->
+<load target="css/login-brand.css" index="90" cond="in_array($act, array('dispMemberInfo','dispMemberModifyInfo','dispMemberModifyEmailAddress','dispMemberModifyPassword','dispMemberLeave','dispMemberScrappedDocument','dispMemberSavedDocument','dispMemberOwnDocument','dispCommunicationFriend','dispCommunicationMessages'))" />
+<load target="css/account-pages.css" index="92" cond="in_array($act, array('dispMemberInfo','dispMemberModifyInfo','dispMemberModifyEmailAddress','dispMemberModifyPassword','dispMemberLeave','dispMemberScrappedDocument','dispMemberSavedDocument','dispMemberOwnDocument','dispCommunicationFriend','dispCommunicationMessages'))" />
 <include target="_v2c_top.html" />
 <div class="ssa-content">
 <!--// 로그인: 시안과 같은 감싸기(.xet-section > .xet-container) — login-brand.css 의 상단 블루 띠·카드가 이 구조에 걸림 -->
@@ -169,7 +172,12 @@ ${scripts(mainJs.slice(popupIdx))}
 <div class="ssa-mcard__head"><p class="ssa-mcard__eyebrow">SOONSOOAN DERMATOLOGY</p><h1 class="ssa-mcard__title"><b>순수안피부과</b> 회원가입</h1><p class="ssa-mcard__desc">약관을 확인하신 뒤 회원 정보를 입력해 주세요. <em>*</em> 표시는 필수 항목입니다.</p></div>
 {$content}
 </div></div></section>
-<block cond="$act != 'dispMemberLoginForm' && $act != 'dispMemberFindAccount' && $act != 'dispMemberSignUpForm'">{$content}</block>
+<!--// 계정 관리(회원정보·변경·탈퇴·스크랩·저장함·작성 글·친구·쪽지함): 머리말 + XE 회원/커뮤니케이션 스킨 본문 그대로(폼·검사·권한 변경 없음) -->
+<section class="xet-section ssa-acct" cond="in_array($act, array('dispMemberInfo','dispMemberModifyInfo','dispMemberModifyEmailAddress','dispMemberModifyPassword','dispMemberLeave','dispMemberScrappedDocument','dispMemberSavedDocument','dispMemberOwnDocument','dispCommunicationFriend','dispCommunicationMessages'))"><div class="xet-container ssa-acct__wrap">
+<div class="ssa-acct__head"><p class="ssa-acct__eyebrow">My Account</p><p class="ssa-acct__title">마이페이지</p><p class="ssa-acct__desc">회원정보와 작성 글, 스크랩, 쪽지를 한곳에서 관리하세요.</p></div>
+<div class="ssa-acct__panel">{$content}</div>
+</div></section>
+<block cond="$act != 'dispMemberLoginForm' && $act != 'dispMemberFindAccount' && $act != 'dispMemberSignUpForm' && !in_array($act, array('dispMemberInfo','dispMemberModifyInfo','dispMemberModifyEmailAddress','dispMemberModifyPassword','dispMemberLeave','dispMemberScrappedDocument','dispMemberSavedDocument','dispMemberOwnDocument','dispCommunicationFriend','dispCommunicationMessages'))">{$content}</block>
 </div>
 <block cond="$act == 'dispMemberLoginForm'">
 ${loginSection}

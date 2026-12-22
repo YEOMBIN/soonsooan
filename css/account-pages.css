@@ -1,0 +1,249 @@
+/* 2026-12-22 계정 관리 화면 10종 — 회원정보 보기·변경, 이메일 주소 변경, 비밀번호 변경, 탈퇴, 스크랩, 저장함, 작성 글, 친구, 쪽지함
+   - 레이아웃(layout.html)이 .ssa-acct 로 감싸고, 안의 내용은 XE 회원(.xm)·커뮤니케이션(.xc) 기본 스킨 그대로
+   - 모든 규칙은 .ssa-acct 안으로 한정 → 게시판·서브페이지·로그인·회원가입 화면에 영향 없음
+   - 폼 필드(name·id)·검사 규칙(ruleset)·권한·버튼 동작은 손대지 않고 모양만 바꿈
+   - 색·폭은 홈페이지에서 쓰는 값: 네이비 #0b2547(--v2-navy) · 블루 #144895 · 스카이 #2e8fd6 · 연한 하늘 #f3f9fe/#eaf5fd · 공통 폭 var(--cw)
+   - 상단 블루 띠(곡선 이미지)는 login-brand.css 의 .xet-section 을 그대로 씀
+   - XE 공통 xe.min.css 의 .btn(높이 등 !important)은 같은 강도로만 덮어씀 */
+
+.ssa-acct { --ac-navy: var(--v2-navy, #0b2547); --ac-blue: #144895; --ac-blue-d: #0b2f66; --ac-sky: #2e8fd6; --ac-pale: #77c3e6; --ac-ice: #f3f9fe; --ac-pastel: #eaf5fd;
+  --ac-ink: #1d2733; --ac-sub: #7b8794; --ac-line: #dfe8f1; --ac-line2: #e8eef3; --ac-danger: #d64545; --ac-h: 48px; --ac-r: 999px; --ac-gap: 10px;
+  padding-inline: 0; font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -0.02em; color: var(--ac-ink); }
+.ssa-acct *, .ssa-acct *::before, .ssa-acct *::after { box-sizing: border-box; }
+.ssa-acct__wrap { width: var(--cw, calc(100% - 40px)); margin-inline: auto; }
+
+/* ---------- 머리말 (연한 블루 띠 위 — 배경과 구분되게 진한 네이비 글자) ---------- */
+.ssa-acct__head { margin: 0 0 44px; color: var(--ac-navy); }
+.ssa-acct__eyebrow { margin: 0 0 8px; font-family: 'KMU80', 'Times New Roman', serif; font-size: 20px; letter-spacing: .05em; color: var(--ac-blue); }
+.ssa-acct__title { margin: 0; font-size: 40px; font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; color: var(--ac-navy); }
+.ssa-acct__desc { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #3c4855; word-break: keep-all; }
+
+/* 상단 블루 띠: 마이페이지에서만 흰 막을 한 겹 더 씌워 이미지를 옅게(글자가 잘 보이게). 띠 모양·높이는 login-brand.css 그대로 */
+.ssa-acct.xet-section::before, .ssa-acct.xet-section::after { width: 100%; }   /* 100vw 는 PC 스크롤바 폭(8px)만큼 옆으로 밀림 → 섹션 폭(=화면 폭)으로 */
+.ssa-acct.xet-section::after { background: linear-gradient(180deg, rgba(255, 255, 255, .58) 0%, rgba(255, 255, 255, .7) 100%); }
+
+/* ---------- 바깥 패널 ---------- */
+.ssa-acct__panel { padding: 28px; border-radius: 30px; background: var(--ac-pastel); box-shadow: 0 16px 50px rgba(20, 72, 149, .08); }
+
+/* XE 스킨 기본 틀 초기화 + PC 2단(왼쪽 메뉴는 float + 음수 여백으로 왼쪽 안쪽 여백 자리에, 오른쪽 내용은 그대로 — 내용 높이와 무관하게 이어진 상자) */
+.ssa-acct :is(.xm, .xc) { --ac-nav: 232px; --ac-col: 28px; display: flow-root; width: auto; max-width: none; margin: 0; padding: 0 0 0 calc(var(--ac-nav) + var(--ac-col)); border: 0; background: none; font: inherit; color: inherit; }
+.ssa-acct :is(.xm, .xc)::before, .ssa-acct :is(.xm, .xc)::after { content: none !important; display: none !important; }
+.ssa-acct :is(.xm, .xc) em { font-style: normal; }
+.ssa-acct :is(.xm, .xc) form { margin: 0; }
+.ssa-acct :is(.xm, .xc) label { margin: 0; font-weight: 400; line-height: 1.5; }
+.ssa-acct :is(.xm, .xc) hr { display: none; }
+
+/* 오른쪽 내용 = 흰 테두리 상자 하나로 보이게: 첫 요소 위·마지막 요소 아래 둥글게 */
+.ssa-acct :is(.xm, .xc) > :not(.nav-tabs) { margin: 0; padding: 0 40px; border: 1px solid var(--ac-line); border-block: 0; background: #fff; }
+.ssa-acct :is(.xm, .xc) > .nav-tabs + * { padding-top: 36px; border-top: 1px solid var(--ac-line); border-radius: 24px 24px 0 0; }
+.ssa-acct :is(.xm, .xc) > :last-child { padding-bottom: 40px; border-bottom: 1px solid var(--ac-line); border-radius: 0 0 24px 24px; }
+.ssa-acct :is(.xm, .xc) > .nav-tabs + :last-child { border-radius: 24px; }
+.ssa-acct :is(.xm, .xc) > input[type="hidden"], .ssa-acct :is(.xm, .xc) > script { display: none; }
+
+/* ---------- 계정 메뉴 (XE 회원 메뉴 탭 → 왼쪽 세로 메뉴) ---------- */
+.ssa-acct .nav-tabs { float: left; width: var(--ac-nav); margin-left: calc(-1 * (var(--ac-nav) + var(--ac-col))) !important; display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 12px; border: 1px solid var(--ac-line); border-radius: 24px; background: #fff; list-style: none; }
+.ssa-acct .nav-tabs::before, .ssa-acct .nav-tabs::after { content: none; display: none; }
+.ssa-acct .nav-tabs > li { float: none; margin: 0; }
+.ssa-acct .nav-tabs > li > a { display: flex; align-items: center; min-height: 46px; margin: 0; padding: 0 18px; border: 0; border-radius: 14px; background: transparent; font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--ac-ink); text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+.ssa-acct .nav-tabs > li > a:hover { background: var(--ac-ice); color: var(--ac-blue); }
+.ssa-acct .nav-tabs > li > a:focus-visible { outline: 2px solid var(--ac-pale); outline-offset: 2px; }
+.ssa-acct .nav-tabs > li.active > a, .ssa-acct .nav-tabs > li.active > a:hover { border: 0; background: var(--ac-navy); color: #fff; font-weight: 500; }
+
+/* ---------- 내용 제목 ---------- */
+.ssa-acct :is(.xm, .xc) > h1 { padding-bottom: 20px !important; font-size: 24px; font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; color: var(--ac-navy); }
+.ssa-acct :is(.xm, .xc) > h1 + p { padding-bottom: 20px; font-size: 15px; line-height: 1.65; color: var(--ac-sub); word-break: keep-all; }
+
+/* ---------- 입력창 · 선택창 ---------- */
+.ssa-acct :is(.xm, .xc) :is(input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="tel"], input[type="number"], input[type="search"], select, textarea) {
+  display: inline-block; width: 100%; max-width: 420px; height: var(--ac-h); margin: 0; padding: 0 20px; border: 1px solid #dbe5ee; border-radius: var(--ac-r); background: #f8fbfe; box-shadow: none;
+  font: inherit; font-size: 15px; line-height: 1.4; color: var(--ac-ink); vertical-align: middle; transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.ssa-acct :is(.xm, .xc) textarea { height: auto; min-height: 120px; padding: 14px 20px; border-radius: 18px; line-height: 1.6; }
+.ssa-acct :is(.xm, .xc) :is(input, select, textarea):focus { outline: 0; border-color: var(--ac-pale); background: #fff; box-shadow: 0 0 0 4px rgba(119, 195, 230, .2); }
+.ssa-acct :is(.xm, .xc) input::placeholder { color: #9aa5b1; }
+.ssa-acct :is(.xm, .xc) select { width: auto; min-width: 140px; -webkit-appearance: none; appearance: none; padding-right: 44px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23144895' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 18px center / 16px no-repeat; }
+.ssa-acct :is(.xm, .xc) :is(input[type="checkbox"], input[type="radio"]) { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: var(--ac-blue); vertical-align: middle; cursor: pointer; }
+.ssa-acct :is(.xm, .xc) .help-inline, .ssa-acct :is(.xm, .xc) .help-block { display: block; margin: 8px 0 0; padding: 0 6px; font-size: 13px; line-height: 1.55; color: var(--ac-sub); }
+
+/* ---------- 버튼 3종 (XE .btn 덮어쓰기) ----------
+   Secondary(기본): 흰 바탕 + 블루 테두리·글자 → hover·누름 블루 바탕 + 흰 글자
+   Primary: 저장·확인(폼 제출 = XE .btn-inverse / submit) → 블루 바탕 + 흰 글자
+   Danger: 탈퇴·삭제 → 흰 바탕 + 빨간 글자, 일반 버튼과 떨어뜨려 둠 */
+.ssa-acct :is(.xm, .xc) :is(.btn, input[type="submit"], input[type="button"], button[type="submit"], button[type="button"]) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; min-width: 0; height: var(--ac-h) !important; margin: 0 !important; padding: 0 24px !important; float: none;
+  border: 1px solid var(--ac-blue); border-radius: var(--ac-r) !important; background: #fff; background-image: none; box-shadow: none; text-shadow: none; filter: none;
+  font: inherit; font-size: 15px; font-weight: 600; line-height: 1 !important; letter-spacing: -0.01em; color: var(--ac-blue); text-decoration: none !important; white-space: nowrap; vertical-align: middle; cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.ssa-acct :is(.xm, .xc) :is(.btn, input[type="submit"], input[type="button"], button):hover,
+.ssa-acct :is(.xm, .xc) :is(.btn, input[type="submit"], input[type="button"], button):active { border-color: var(--ac-blue); background: var(--ac-blue); color: #fff; }
+.ssa-acct :is(.xm, .xc) :is(.btn, input, button):focus { outline: none; }
+.ssa-acct :is(.xm, .xc) :is(.btn, input[type="submit"], input[type="button"], button):focus-visible { outline: 2px solid var(--ac-pale); outline-offset: 3px; }
+.ssa-acct :is(.xm, .xc) :is(.btn-inverse, .btn-primary, input[type="submit"].btn, .__submit) { border-color: var(--ac-blue); background: var(--ac-blue); color: #fff; }
+.ssa-acct :is(.xm, .xc) :is(.btn-inverse, .btn-primary, input[type="submit"].btn):hover { border-color: var(--ac-blue-d); background: var(--ac-blue-d); color: #fff; }
+.ssa-acct :is(.xm, .xc) :is(.btn, button, input)[disabled] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+/* Danger: 회원 탈퇴 링크 · 삭제 버튼 */
+.ssa-acct :is(.xm, .xc) a.btn[href*="dispMemberLeave"], .ssa-acct .xc button[value*="Delete"], .ssa-acct .xc button[onclick*="doDeleteFriendGroup"], .ssa-acct :is(.xm, .xc) .__danger { border-color: #f0c9c9; background: #fff; color: var(--ac-danger); }
+.ssa-acct :is(.xm, .xc) a.btn[href*="dispMemberLeave"]:hover, .ssa-acct .xc button[value*="Delete"]:hover, .ssa-acct .xc button[onclick*="doDeleteFriendGroup"]:hover { border-color: var(--ac-danger); background: var(--ac-danger); color: #fff; }
+
+/* 버튼 줄 */
+.ssa-acct :is(.xm, .xc) .btnArea, .ssa-acct :is(.xm, .xc) .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ac-gap); margin: 0; font-size: inherit; white-space: normal; }
+.ssa-acct :is(.xm, .xc) .btn-group > .btn { border-radius: var(--ac-r) !important; }
+.ssa-acct :is(.xm, .xc) > .btnArea { padding-top: 28px; border-top: 0; }
+.ssa-acct :is(.xm, .xc) > .btnArea::before { content: ""; display: block; flex: 1 1 100%; height: 1px; margin: -28px 0 18px; background: var(--ac-line2); }
+/* 회원정보 보기: 탈퇴는 오른쪽 끝으로 떼어 놓기 */
+.ssa-acct .xm > .btnArea a.btn[href*="dispMemberLeave"] { margin-left: auto !important; }
+
+/* ---------- 비밀번호 확인 · 이메일 · 비밀번호 변경 · 탈퇴 폼 ---------- */
+.ssa-acct .xm > form { display: flex; flex-direction: column; gap: 12px; }
+.ssa-acct .xm > form > div:empty { display: none; }
+.ssa-acct .xm .input-append { display: flex; flex-wrap: wrap; gap: var(--ac-gap); width: 100%; max-width: 560px; margin: 0; font-size: inherit; white-space: normal; }
+.ssa-acct .xm .input-append input:not([type="submit"]):not([type="button"]) { flex: 1 1 240px; max-width: none; border-radius: var(--ac-r) !important; }
+.ssa-acct .xm form > input[type="password"], .ssa-acct .xm form > div > input[type="password"] { max-width: 420px; }
+.ssa-acct .xm form > input[type="submit"] { align-self: flex-start; margin-top: 12px !important; }
+
+/* 회원정보 변경 폼(가입 폼과 같은 구조) */
+.ssa-acct .xm .control-group { display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: 20px; align-items: start; margin: 0; padding: 10px 0; border: 0; }
+.ssa-acct .xm .control-group::before, .ssa-acct .xm .control-group::after { content: none; display: none; }
+.ssa-acct .xm .control-label { float: none; width: auto; margin: 0; padding: 13px 0 0; text-align: left; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--ac-ink); word-break: keep-all; }
+.ssa-acct .xm .control-label em { margin-right: 3px; color: #e5484d; }
+.ssa-acct .xm .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0 !important; min-height: var(--ac-h); }
+.ssa-acct .xm .controls > label { display: inline-flex; align-items: center; gap: 8px; margin: 0 20px 0 4px; font-size: 15px; cursor: pointer; }
+.ssa-acct .xm .controls .help-inline, .ssa-acct .xm .controls p { flex: 1 1 100%; margin: 0; }
+.ssa-acct .xm form .btnArea { justify-content: flex-start; margin-top: 18px; padding-top: 26px; border-top: 1px solid var(--ac-line2); }
+.ssa-acct .xm form .btnArea a.btn { border-color: #dbe5ee; color: #4a5562; }
+.ssa-acct .xm form .btnArea a.btn:hover { border-color: var(--ac-blue); background: #fff; color: var(--ac-blue); }
+
+/* ---------- 회원정보 보기: 항목별 정보 표 ---------- */
+.ssa-acct .xm .dl-horizontal { display: grid; grid-template-columns: 160px minmax(0, 1fr); margin: 0; }
+.ssa-acct .xm .dl-horizontal::before { content: "기본 정보"; display: block !important; grid-column: 1 / -1; padding: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--ac-sky); }
+.ssa-acct .xm .dl-horizontal::after { content: none; display: none; }
+.ssa-acct .xm .dl-horizontal :is(dt, dd) { position: relative; float: none; width: auto; margin: 0; padding: 15px 0; border-bottom: 1px solid var(--ac-line2); font-size: 15px; line-height: 1.5; }
+.ssa-acct .xm .dl-horizontal dt { overflow: visible; clear: none; text-align: left; white-space: normal; font-weight: 500; color: var(--ac-sub); }
+.ssa-acct .xm .dl-horizontal dt em { display: none; }   /* 보기 화면에서는 필수 표시(*) 생략 */
+.ssa-acct .xm .dl-horizontal dd { font-weight: 500; color: var(--ac-ink); overflow-wrap: anywhere; word-break: break-all; }
+/* 값이 없는 항목: XE 가 '…'(회색)로 출력 → '미등록'으로 보이게(저장값은 그대로) */
+.ssa-acct .xm .dl-horizontal dd[style*="#ccc"] { font-size: 0; }
+.ssa-acct .xm .dl-horizontal dd[style*="#ccc"]::after { content: "미등록"; font-size: 14px; font-weight: 400; color: #a3aeb9; }
+/* 묶음 나누기: 필수 항목이 끝나고 선택 항목이 시작될 때 · 회원 그룹부터 계정 정보 */
+.ssa-acct .xm .dl-horizontal dt:has(em) + dd + dt:not(:has(em)), .ssa-acct .xm .dl-horizontal dt:has(em) + dd + dt:not(:has(em)) + dd,
+.ssa-acct .xm .dl-horizontal dt:nth-last-of-type(3), .ssa-acct .xm .dl-horizontal dt:nth-last-of-type(3) + dd { margin-top: 0; padding-top: 58px; }
+.ssa-acct .xm .dl-horizontal dt:has(em) + dd + dt:not(:has(em))::before, .ssa-acct .xm .dl-horizontal dt:nth-last-of-type(3)::before {
+  position: absolute; top: 30px; left: 0; font-size: 13px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; color: var(--ac-sky); }
+.ssa-acct .xm .dl-horizontal dt:has(em) + dd + dt:not(:has(em))::before { content: "추가 정보"; }
+.ssa-acct .xm .dl-horizontal dt:nth-last-of-type(3)::before { content: "계정 정보 (조회 전용)"; }
+
+/* ---------- 목록 표 (스크랩·저장함·작성 글·친구·쪽지) ---------- */
+.ssa-acct :is(.xm, .xc) table { width: 100%; margin: 0; border: 0; border-collapse: separate; border-spacing: 0; background: none; font-size: 15px; }
+.ssa-acct :is(.xm, .xc) table caption { padding: 0 0 12px; caption-side: top; text-align: left; font-size: 14px; color: var(--ac-sub); }
+.ssa-acct :is(.xm, .xc) table caption .pull-right { float: right; }
+.ssa-acct :is(.xm, .xc) table :is(th, td) { padding: 15px 14px; border: 0; border-bottom: 1px solid var(--ac-line2); background: none !important; line-height: 1.5; vertical-align: middle; text-align: center; }
+.ssa-acct :is(.xm, .xc) table thead th { border-top: 1px solid var(--ac-navy); background: var(--ac-ice) !important; font-size: 14px; font-weight: 600; color: var(--ac-navy); white-space: nowrap; }
+.ssa-acct :is(.xm, .xc) table :is(th, td).title, .ssa-acct :is(.xm, .xc) table td.title { text-align: left; }
+.ssa-acct :is(.xm, .xc) table tbody tr { transition: background-color .2s ease; }
+.ssa-acct :is(.xm, .xc) table tbody tr:hover td { background: #f8fbfe !important; }
+.ssa-acct :is(.xm, .xc) table td a { color: var(--ac-ink); text-decoration: none; }
+.ssa-acct :is(.xm, .xc) table td a:hover { color: var(--ac-blue); text-decoration: underline; text-underline-offset: 3px; }
+/* 목록이 비었을 때 */
+.ssa-acct :is(.xm, .xc) table:not(:has(tbody tr))::after { content: "아직 등록된 내용이 없습니다."; display: table-caption; caption-side: bottom; padding: 64px 20px 60px; border-bottom: 1px solid var(--ac-line2); text-align: center; font-size: 15px; color: #a3aeb9;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2377c3e6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13h4l1.5 3h5L16 13h4'/%3E%3Cpath d='M5.5 6h13L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z'/%3E%3C/svg%3E") center 22px / 32px no-repeat; }
+.ssa-acct .xc form:has(> table) { display: flex; flex-direction: column; gap: 16px; }
+.ssa-acct .xc .btnArea { justify-content: flex-end; }
+.ssa-acct .xc .btnArea .etc { display: inline-flex; gap: 8px; margin-right: auto; }
+.ssa-acct .xc > .btnArea { padding-bottom: 20px; }
+.ssa-acct .xc > .btnArea::before { content: none; }
+.ssa-acct .xc > .btnArea form { display: inline-flex !important; gap: 8px; align-items: center; }
+
+/* 페이지 번호 */
+.ssa-acct :is(.xm, .xc) .pagination { margin: 0; padding-top: 24px; text-align: center; }
+.ssa-acct :is(.xm, .xc) .pagination ul { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; border: 0; box-shadow: none; list-style: none; }
+.ssa-acct :is(.xm, .xc) .pagination ul:empty, .ssa-acct :is(.xm, .xc) .pagination:not(:has(li)) { display: none; }
+.ssa-acct :is(.xm, .xc) .pagination li { display: block; }
+.ssa-acct :is(.xm, .xc) .pagination li > :is(a, strong, span) { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; padding: 0 10px; float: none; border: 0; border-radius: var(--ac-r); background: none; font-size: 14px; line-height: 1; color: #4a5562; text-decoration: none; }
+.ssa-acct :is(.xm, .xc) .pagination li > a:hover { background: var(--ac-ice); color: var(--ac-blue); }
+.ssa-acct :is(.xm, .xc) .pagination li.active > :is(a, strong, span), .ssa-acct :is(.xm, .xc) .pagination li > strong { background: var(--ac-navy); color: #fff; }
+
+/* 쪽지 읽기(쪽지함에서 제목 클릭) */
+.ssa-acct .xc .read { margin: 0 0 24px; padding: 24px 28px; border-radius: 18px; background: var(--ac-ice); }
+.ssa-acct .xc .read :is(h1, h2, h3) { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: var(--ac-navy); }
+
+/* XE 안내 메시지 */
+.ssa-acct :is(.xm, .xc) .message { margin: 0 0 16px; padding: 14px 18px; border: 0; border-radius: 14px; background: var(--ac-ice); font-size: 14px; line-height: 1.6; color: var(--ac-blue); }
+.ssa-acct :is(.xm, .xc) .message.error { background: #fff5f5; color: #c0392b; }
+.ssa-acct :is(.xm, .xc) .message p { margin: 0; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1280px) {
+  .ssa-acct :is(.xm, .xc) { --ac-nav: 208px; --ac-col: 20px; }
+  .ssa-acct :is(.xm, .xc) > :not(.nav-tabs) { padding-inline: 32px; }
+}
+@media (max-width: 1024px) {
+  .ssa-acct__head { margin-bottom: 32px; }
+  .ssa-acct__title { font-size: 32px; }
+  .ssa-acct__panel { padding: 20px; border-radius: 24px; }
+  /* 메뉴를 위쪽 가로 줄로 (넘치면 옆으로 밀어 보기) */
+  .ssa-acct :is(.xm, .xc) { padding-left: 0; }
+  .ssa-acct .nav-tabs { float: none; width: auto; margin: 0 0 16px !important; flex-direction: row; gap: 6px; padding: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: var(--ac-r); scroll-padding-inline: 6px; }
+  .ssa-acct .nav-tabs::-webkit-scrollbar { display: none; }
+  .ssa-acct .nav-tabs > li { flex: none; }
+  .ssa-acct .nav-tabs > li > a { min-height: 42px; padding: 0 18px; border-radius: var(--ac-r); font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 767px) {
+  .ssa-acct .xm .control-group, .ssa-acct .xm .dl-horizontal { grid-template-columns: minmax(0, 1fr); }
+  .ssa-acct .xm .control-label { padding: 0 0 8px 6px; }
+  .ssa-acct .xm .dl-horizontal dt { padding: 14px 0 2px; border-bottom: 0; font-size: 13px; }
+  .ssa-acct .xm .dl-horizontal dd { padding: 0 0 14px; }
+  .ssa-acct .xm .dl-horizontal dt:has(em) + dd + dt:not(:has(em)), .ssa-acct .xm .dl-horizontal dt:nth-last-of-type(3) { padding-top: 54px; }
+  .ssa-acct .xm .dl-horizontal dt:has(em) + dd + dt:not(:has(em)) + dd, .ssa-acct .xm .dl-horizontal dt:nth-last-of-type(3) + dd { padding-top: 0; }
+  .ssa-acct .xm .dl-horizontal dt:has(em) + dd + dt:not(:has(em))::before, .ssa-acct .xm .dl-horizontal dt:nth-last-of-type(3)::before { top: 26px; }
+  /* 목록 표: 가로 스크롤 대신 칸 줄이기 */
+  .ssa-acct :is(.xm, .xc) table :is(th, td) { padding: 13px 8px; font-size: 14px; }
+  .ssa-acct :is(.xm, .xc) table thead th { font-size: 13px; }
+}
+@media (max-width: 599px) {
+  .ssa-acct { --ac-h: 46px; }
+  .ssa-acct__head { margin-bottom: 24px; }
+  .ssa-acct__eyebrow { font-size: 15px; }
+  .ssa-acct__title { font-size: 26px; }
+  .ssa-acct__desc { font-size: 14px; }
+  .ssa-acct__panel { padding: 12px; border-radius: 22px; }
+  .ssa-acct :is(.xm, .xc) > :not(.nav-tabs) { padding-inline: 20px; }
+  .ssa-acct :is(.xm, .xc) > .nav-tabs + * { padding-top: 26px; border-radius: 18px 18px 0 0; }
+  .ssa-acct :is(.xm, .xc) > :last-child { padding-bottom: 26px; border-radius: 0 0 18px 18px; }
+  .ssa-acct :is(.xm, .xc) > .nav-tabs + :last-child { border-radius: 18px; }
+  .ssa-acct :is(.xm, .xc) > h1 { font-size: 20px; }
+  .ssa-acct :is(.xm, .xc) :is(.btn, input[type="submit"], input[type="button"], button[type="submit"], button[type="button"]) { padding: 0 18px !important; font-size: 14px; }
+  .ssa-acct .xm > .btnArea .btn { flex: 1 1 calc(50% - var(--ac-gap)); }
+  .ssa-acct .xm > .btnArea a.btn[href*="dispMemberLeave"] { flex: 1 1 100%; margin-left: 0 !important; margin-top: 8px !important; }
+  .ssa-acct .xm .input-append input[type="submit"] { flex: 1 1 100%; }
+  .ssa-acct .xm form > input[type="submit"] { align-self: stretch; }
+  .ssa-acct :is(.xm, .xc) table :is(th, td) { padding: 12px 6px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .ssa-acct * { transition: none !important; } }
+
+/* 친구·쪽지함 위아래 도구 줄: 선택창은 내용 폭만큼(줄 전체로 늘어나지 않게) */
+.ssa-acct .xc .btnArea select { flex: none; width: auto; min-width: 150px; max-width: 240px; }
+.ssa-acct .xc .btnArea > select, .ssa-acct .xc .btnArea > .etc { margin-right: 0; }
+.ssa-acct .xc .btnArea .etc + select { margin-left: auto; }
+@media (max-width: 599px) { .ssa-acct .xc .btnArea select { flex: 1 1 140px; max-width: none; } .ssa-acct .xc .btnArea .etc { flex: 1 1 100%; } }
+/* 회원정보 변경·이메일·비밀번호·탈퇴 화면은 XE 가 선택 탭을 표시하지 않음 → 「회원정보」를 선택 상태로 */
+.ssa-acct .nav-tabs:not(:has(> li.active)) > li:first-child > a { background: var(--ac-navy); color: #fff; }
+/* XE 커뮤니케이션 스킨 .btnArea 의 clear:both 가 내용을 메뉴 아래로 밀어내던 것 해제 */
+.ssa-acct :is(.xm, .xc) > :not(.nav-tabs) { clear: none; }
+/* 쪽지·친구 「삭제」 제출 버튼도 Danger */
+.ssa-acct .xc :is(input[type="submit"][value="삭제"], button[type="submit"][value*="Delete"]) { border-color: #f0c9c9; background: #fff; color: var(--ac-danger); }
+.ssa-acct .xc :is(input[type="submit"][value="삭제"], button[type="submit"][value*="Delete"]):hover { border-color: var(--ac-danger); background: var(--ac-danger); color: #fff; }
+@media (max-width: 599px) { .ssa-acct .xc > .btnArea { justify-content: flex-start; } .ssa-acct .xc > .btnArea form { flex-wrap: wrap; } }
+
+/* 비로그인으로 계정 화면 주소에 들어왔을 때 XE 「권한이 없습니다」 상자(#access) — 로그인 카드와 같은 모양 */
+.ssa-acct #access { max-width: 520px; margin: 0 auto; padding: 48px 44px 36px; border: 1px solid var(--ac-line); border-radius: 24px; background: #fff; box-shadow: none; text-align: center; font-family: inherit; }
+.ssa-acct #access .login-header { margin: 0; padding: 0; border: 0; background: none; }
+.ssa-acct #access .login-header p { margin: 0 0 8px; font-family: 'KMU80', 'Times New Roman', serif; font-size: 18px; letter-spacing: .06em; color: var(--ac-sky); }
+.ssa-acct #access .login-header h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--ac-navy); }
+.ssa-acct #access .login-body { margin: 28px 0 0; padding: 0; border: 0; background: none; }
+.ssa-acct #access .login-body p { margin: 0; }
+.ssa-acct #access .login-body a { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: var(--ac-r); background: var(--ac-blue); font-size: 16px; font-weight: 600; color: #fff; text-decoration: none; transition: background-color .2s ease; }
+.ssa-acct #access .login-body a:hover { background: var(--ac-blue-d); }
+.ssa-acct #access .login-footer { margin: 20px 0 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--ac-line2); background: none; font-size: 14px; color: #c3ccd5; }
+.ssa-acct #access .login-footer a { margin: 0 8px; color: var(--ac-sky); text-decoration: none; }
+.ssa-acct #access .login-footer a:hover { color: var(--ac-blue); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 599px) { .ssa-acct #access { padding: 36px 22px 28px; border-radius: 18px; } }

@@ -67,3 +67,11 @@
     if (btn && sub) { btn.setAttribute('aria-expanded', 'true'); sub.hidden = false; sub.style.height = ''; }
   }
 })();
+
+/* 2026-12-22 마이페이지(계정 관리) — 태블릿·모바일에서 가로로 넘기는 메뉴: 현재 화면 탭이 보이도록 처음 위치만 맞춤(링크·동작은 XE 그대로) */
+(function () {
+  var nav = document.querySelector('.ssa-acct .nav-tabs');
+  if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+  var cur = nav.querySelector('li.active') || nav.querySelector('li');
+  if (cur) nav.scrollLeft = Math.max(0, cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2);
+})();
