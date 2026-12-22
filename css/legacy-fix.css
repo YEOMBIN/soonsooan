@@ -81,3 +81,15 @@ html body .s212 .wrap { margin-left: -10px; margin-right: -10px; }
 .ssa-ahead__desc { margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #7b8794; }
 @media (max-width: 1024px) { .ssa-ahead__in { padding: 56px 20px 24px; } .ssa-ahead__title { font-size: 36px; } }
 @media (max-width: 599px) { .ssa-ahead__in { padding: 40px 20px 20px; } .ssa-ahead__en { font-size: 18px; } .ssa-ahead__title { margin-top: 8px; font-size: 28px; } .ssa-ahead__desc { margin-top: 10px; font-size: 14px; } }
+
+/* 2026-12-22 Sticky Footer (서브페이지·회원 페이지 공통)
+   원인: body 가 일반 블록 흐름이라 본문이 화면보다 짧으면 대표전화·푸터가 본문 바로 아래에서 끝나고 그 아래가 흰 여백으로 남음.
+         회원 기능 화면(회원정보·스크랩 등)은 기존 사이트 CSS 없이 XE 기본 CSS만 불러 body 기본 여백 8px 이 남음.
+   구조: body > .v2c(헤더, 고정) · .v2c-page(본문 전체 — _v2c_top.html 끝에서 열고 _v2c_bottom.html 앞에서 닫음) · .v2c(대표전화·푸터)
+   방식: body 를 세로 flex + 최소 높이 = 화면 높이(dvh: 모바일 주소창 변화 반영), 본문 감싸기만 남은 높이를 채움(flex 1 0 auto — 줄지 않으므로 긴 페이지는 그대로 스크롤).
+         감싸기 안은 기존 블록 흐름 그대로라 본문 여백·가운데 정렬은 바뀌지 않음. 메인(index 메인 화면)은 이 감싸기를 쓰지 않음 */
+html.v2c-sub body { margin: 0; }
+html.v2c-sub body:has(> .v2c-page) { display: flex; flex-direction: column; box-sizing: border-box; min-height: 100vh; min-height: 100dvh; }   /* 감싸기가 있는 운영 화면만(검수용 정적 페이지 제외) */
+html.v2c-sub .v2c-page { flex: 1 0 auto; }
+/* 같은 날: 회원 기능 화면의 XE 기본 「권한이 없습니다」 상자(#access)는 width:100% + 테두리 1px → body 여백이 0이 되면 모바일에서 2px 가로 넘침. 테두리를 폭 안에 포함 */
+.ssa-content #access { box-sizing: border-box; max-width: 100%; }

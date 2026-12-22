@@ -195,8 +195,8 @@ const counselHead = `<!--// 빠른 상담 관리 제목 (관리자만) -->
 const v2cHead = `<!--// 서브 공통 영역 CSS (.v2c 안으로 한정 · 기존 본문 CSS와 충돌 방지 층 포함) -->
 <load target="css/v2-chrome.css" index="80" />
 `;
-const v2cTop = `${INIT}\n{ssa_faceoff_notice($layout_info)}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n${counselHead}`;
-const v2cBottom = `<!--// 서브 공통 하단(대표전화·푸터·퀵메뉴) + 스크립트 -->\n${chromeBottom.trim()}\n${scripts(chromeJs)}\n`;
+const v2cTop = `${INIT}\n{ssa_faceoff_notice($layout_info)}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n${counselHead}<!--// 2026-12-22 본문 감싸기(Sticky Footer): 여기서 열고 _v2c_bottom.html 맨 앞에서 닫음 — 짧은 페이지도 푸터가 화면 맨 아래에 붙도록 남은 높이를 채움(css/legacy-fix.css .v2c-page) -->\n<div class="v2c-page">\n`;
+const v2cBottom = `</div><!--// .v2c-page 끝 -->\n<!--// 서브 공통 하단(대표전화·푸터·퀵메뉴) + 스크립트 -->\n${chromeBottom.trim()}\n${scripts(chromeJs)}\n`;
 
 /* 기존 main_layout 에 넣을 4줄 (서브페이지용). 스위치 파일이 있을 때만 작동 → 파일 이름만 바꾸면 즉시 원복 */
 const subPatchTop = `<!--// [V2 서브 공통영역 시작] 순수안 리디자인 · 제거하면 원복 -->
