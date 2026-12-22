@@ -260,3 +260,53 @@
   .snews__view button { height: 28px; padding: 0 10px; font-size: 13px; }
   .snews__search select { flex: 1 1 100%; }
 }
+
+/* ===== 2026-12-22 게시판 버튼 색 체계·간격 (공지사항·치료후기·칼럼 목록 공통, board/news-list.html)
+   A 실행 버튼(검색·글쓰기·설정·게시글 관리): 기본 흰 바탕 → hover·누름 = 브랜드 블루 --v2-blue #144895 (검색 펼침 상태 포함)
+   B 보기 전환(갤러리·목록, 하나의 세그먼트 컨트롤): 기본 비선택 → hover·누름·선택 = 브랜드 네이비 --v2-navy #0b2547
+   색은 v2-chrome.css :root 토큰 그대로. 간격: 버튼 8px · 묶음 사이 16px(세그먼트 테두리 바깥 기준) · 높이 38px(모바일 34px)
+   고친 것: 세그먼트 안쪽 여백 3px 때문에 묶음 간격이 19px(모바일 23px)로 보이던 것 → 트랙에 버튼과 같은 1px 테두리를 줘 바깥선 기준 16px
+           링크 버튼(글쓰기·설정·게시글 관리)이 .snews a{color:inherit} 때문에 검색 버튼과 글자색이 달랐던 것
+           선택 시 글자 굵기 600 으로 폭이 바뀌던 것 → 모든 상태 500 고정
+           터치 기기에서 hover 색이 남던 것 → hover 는 마우스 기기에서만 */
+.snews {
+  --sb-blue: var(--v2-blue, #144895); --sb-navy: var(--v2-navy, #0b2547);
+  --sb-line: #d5dde8; --sb-text: #3c4855; --sb-ring: var(--v2-sky, #2e8fd6);
+  --sb-h: 38px; --sb-px: 16px; --sb-gap: 8px; --sb-group-gap: 16px; --sb-dur: .2s;
+}
+.snews .snews__actions { align-items: center; gap: 12px var(--sb-group-gap); }
+.snews .snews__group { align-items: center; gap: var(--sb-gap); }
+.snews .snews__btn {
+  box-sizing: border-box; height: var(--sb-h); padding: 0 var(--sb-px); gap: 6px;
+  border: 1px solid var(--sb-line); border-radius: 999px; background: #fff; color: var(--sb-text);
+  font-weight: 500; line-height: 1; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--sb-dur) ease, border-color var(--sb-dur) ease, color var(--sb-dur) ease;
+}
+.snews .snews__btn:active, .snews .snews__btn[aria-expanded="true"] { border-color: var(--sb-blue); background: var(--sb-blue); color: #fff; }
+.snews .snews__btn:focus { outline: none; }
+.snews .snews__btn:focus-visible { outline: 2px solid var(--sb-ring); outline-offset: 2px; }
+.snews .snews__btn:disabled, .snews .snews__btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+
+.snews .snews__view {
+  box-sizing: border-box; align-items: center; gap: 2px; height: var(--sb-h); padding: 2px;
+  border: 1px solid var(--sb-line); border-radius: 999px; background: #fff;
+}
+.snews .snews__view button {
+  height: calc(var(--sb-h) - 6px); padding: 0 calc(var(--sb-px) - 2px); gap: 6px;   /* 글자 시작 위치 = 테두리 1 + 트랙 2 + 14 = 실행 버튼(1 + 16)과 같음 */
+  background: transparent; color: var(--sb-text); font-weight: 500; box-shadow: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--sb-dur) ease, color var(--sb-dur) ease;
+}
+.snews .snews__view button:active, .snews .snews__view button[aria-pressed="true"] { background: var(--sb-navy); color: #fff; font-weight: 500; box-shadow: none; }
+.snews .snews__view button:focus { outline: none; }
+.snews .snews__view button:focus-visible { outline: 2px solid var(--sb-ring); outline-offset: 2px; }
+.snews .snews__view button:disabled { opacity: .45; cursor: not-allowed; }
+@media (hover: hover) {
+  .snews .snews__btn:hover { border-color: var(--sb-blue); background: var(--sb-blue); color: #fff; }
+  .snews .snews__view button:hover { background: var(--sb-navy); color: #fff; }
+}
+@media (max-width: 767px) {
+  .snews { --sb-h: 34px; --sb-px: 12px; }
+  .snews .snews__actions { gap: 10px var(--sb-group-gap); }
+  .snews .snews__btn, .snews .snews__view button { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .snews .snews__btn, .snews .snews__view button { transition: none; } }
