@@ -802,3 +802,5 @@
   .hero__btn { height: 36px !important; padding: 0 18px !important; }
   .doctor__text .btn { height: 42px !important; }
 }
+/* 2026-12-22 휴진 줄(일요일 · 공휴일)은 시간 칸 오른쪽 끝에 맞춤 — 위 시간 줄들의 오른쪽 끝(PM 07:00 등)과 같은 선 */
+.hours dt.t-red + dd { justify-self: stretch; text-align: right; }
