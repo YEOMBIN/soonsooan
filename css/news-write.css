@@ -180,3 +180,37 @@
   .v2c-page:has(> .snews--write) .regist .bd_btn.cancle { order: 5; margin-right: 0 !important; }
 }
 @media (prefers-reduced-motion: reduce) { .v2c-page:has(> .snews--write) * { transition: none !important; } }
+
+/* ---------- 제목 색 팔레트(js/news-write.js 가 jPicker 대신 붙임) ---------- */
+.v2c-page:has(> .snews--write) .opt_chk .color_wrp.has-ssa-tc { position: relative; height: auto; padding: 0 !important; border: 0 !important; background: none !important; overflow: visible; }
+.v2c-page:has(> .snews--write) .color_wrp.has-ssa-tc > :is(label, input.itx, .jPicker) { display: none !important; }
+.ssa-tc { --tc: transparent; position: relative; }
+.ssa-tc__trigger { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 8px; border: 1px solid #dfe8f1; border-radius: 999px; background: #fff;
+  font: inherit; font-size: 14px; font-weight: 500; color: #3c4855; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
+.ssa-tc__trigger:hover, .ssa-tc.is-open .ssa-tc__trigger { border-color: #77c3e6; background: #f3f9fe; }
+.ssa-tc__trigger:focus-visible { outline: 2px solid #77c3e6; outline-offset: 2px; }
+.ssa-tc__dot { width: 22px; height: 22px; border-radius: 50%; background: var(--tc); box-shadow: inset 0 0 0 1px rgba(11, 37, 71, .12); }
+.ssa-tc.is-empty .ssa-tc__dot { background: #fff linear-gradient(135deg, transparent 46%, #d64545 46%, #d64545 54%, transparent 54%); }
+.ssa-tc__label { font-size: 14px; font-weight: 500; color: #3c4855; }
+.ssa-tc__name { font-size: 13px; color: #6b7785; }
+.ssa-tc__name::before { content: "·"; margin-right: 6px; color: #c5d0da; }
+/* 옵션 상자가 폼 아래쪽이라 위로 펼침. 사이트 공통 애니메이션 처리와 겹쳐 멈추는 일이 없도록 애니메이션 없이 바로 표시 */
+.ssa-tc__panel { position: absolute; z-index: 30; bottom: calc(100% + 10px); left: 0; width: 300px; padding: 18px; border: 1px solid #dfe8f1; border-radius: 20px; background: #fff;
+  box-shadow: 0 18px 44px rgba(11, 37, 71, .16); opacity: 1; font-size: 14px; line-height: 1.4; }
+.ssa-tc__panel[hidden] { display: none; }
+.ssa-tc__head { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #0b2547; }
+.ssa-tc__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 6px; }
+.ssa-tc__sw { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0; border: 0; border-radius: 12px; background: none; font: inherit; cursor: pointer; transition: background-color .15s ease; }
+.ssa-tc__sw:hover { background: #f3f9fe; }
+.ssa-tc__sw:focus-visible { outline: 2px solid #77c3e6; outline-offset: 1px; }
+.ssa-tc__chip { width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(11, 37, 71, .12); transition: box-shadow .15s ease; }
+.ssa-tc__sw.is-none .ssa-tc__chip { background: #fff linear-gradient(135deg, transparent 46%, #d64545 46%, #d64545 54%, transparent 54%); }
+.ssa-tc__sw.is-on .ssa-tc__chip { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #144895; }
+.ssa-tc__nm { font-size: 12px; font-weight: 500; color: #3c4855; }
+.ssa-tc__sw.is-on .ssa-tc__nm { font-weight: 700; color: #144895; }
+.ssa-tc__custom { position: static !important; display: flex !important; align-items: center; justify-content: space-between; margin: 14px 0 0 !important; padding: 12px 0 0 !important; border-top: 1px solid #e8eef3; font-size: 13px !important; color: #3c4855 !important; cursor: pointer; }
+.ssa-tc__picker { width: 44px !important; height: 28px !important; margin: 0 !important; padding: 0 !important; border: 1px solid #dfe8f1 !important; border-radius: 8px; background: #fff; cursor: pointer; }
+.ssa-tc__picker::-webkit-color-swatch-wrapper { padding: 3px; }
+.ssa-tc__picker::-webkit-color-swatch { border: 0; border-radius: 5px; }
+.ssa-tc__note { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #8a96a3; word-break: keep-all; }
+@media (max-width: 599px) { .ssa-tc__panel { width: min(300px, calc(100vw - 64px)); } }
