@@ -179,3 +179,18 @@ function ssa_news_read_ctx() {
 	$c->url_list = $c->{'url_' . $c->tab};
 	return $c;
 }
+
+/* 2026-12-22 순수안 소식 글쓰기·수정 화면(기존 sketchbook5 글쓰기 + CKEditor 그대로, 겉모양만 css/news-write.css) */
+function ssa_news_write_view() {
+	if (is_file(_XE_PATH_ . 'layouts/soonsooan_v2/NEWS_OFF')) return false;
+	$mid = (string)Context::get('mid');
+	if ($mid !== ssa_cfg('board_mid') && $mid !== SSA_NEWS_REVIEW_MID) return false;
+	return (string)Context::get('act') === 'dispBoardWrite';
+}
+function ssa_news_write_ctx() {
+	$c = ssa_news_read_ctx();
+	$c->is_edit = (int)Context::get('document_srl') > 0;
+	$c->mode = $c->is_edit ? '글 수정' : '새 글 쓰기';
+	if ((string)Context::get('mid') !== SSA_NEWS_REVIEW_MID && !$c->is_edit && !(int)Context::get('category')) $c->name = '공지사항 · 칼럼';
+	return $c;
+}

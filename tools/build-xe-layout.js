@@ -103,7 +103,7 @@ function copy(rel) {
   } else fs.copyFileSync(src, dst);
   if (/\.css$/.test(rel)) for (const m of fs.readFileSync(src, 'utf8').matchAll(/url\(\s*['"]?(?!data:|https?:|#|%23)([^'")]+)/g)) copy(path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1])));
 }
-const extraCss = ['css/v2-chrome.css', 'css/news-board.css', 'css/login-brand.css', 'css/member-pages.css', 'css/account-pages.css', 'css/news-read.css'];
+const extraCss = ['css/v2-chrome.css', 'css/news-board.css', 'css/login-brand.css', 'css/member-pages.css', 'css/account-pages.css', 'css/news-read.css', 'css/news-write.css'];
 [...cssList, ...extraCss, ...jsList.filter(j => !j.startsWith('data/')), ...chromeJs, 'js/news-pager.js', 'js/login-fold.js'].forEach(copy);
 for (const html of [body, chromeTop, chromeBottom]) for (const m of html.matchAll(new RegExp(`(?:src|href|srcset)="${L}([^"]+)"`, 'g'))) m[1].split(/,\s*/).forEach(u => copy(u.split(' ')[0]));
 for (const m of body.matchAll(/url\((?:\.\.\/)?(assets\/[^)'"]+)/g)) copy(m[1]);  // style="--img:url(../assets/…)"
@@ -203,7 +203,7 @@ const counselHead = `<!--// 빠른 상담 관리 제목 (관리자만) -->
 const v2cHead = `<!--// 서브 공통 영역 CSS (.v2c 안으로 한정 · 기존 본문 CSS와 충돌 방지 층 포함) -->
 <load target="css/v2-chrome.css" index="80" />
 `;
-const v2cTop = `${INIT}\n{ssa_faceoff_notice($layout_info)}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n${counselHead}<!--// 2026-12-22 본문 감싸기(Sticky Footer): 여기서 열고 _v2c_bottom.html 맨 앞에서 닫음 — 짧은 페이지도 푸터가 화면 맨 아래에 붙도록 남은 높이를 채움(css/legacy-fix.css .v2c-page) -->\n<div class="v2c-page">\n<include cond="function_exists('ssa_news_read_view') && ssa_news_read_view()" target="board/news-read-head.html" />\n`;
+const v2cTop = `${INIT}\n{ssa_faceoff_notice($layout_info)}\n<!--// 서브 공통 상단(헤더·GNB·모바일 메뉴) — 기존 #header 는 v2-chrome.css 가 숨김 -->\n${chromeTop.trim()}\n${counselHead}<!--// 2026-12-22 본문 감싸기(Sticky Footer): 여기서 열고 _v2c_bottom.html 맨 앞에서 닫음 — 짧은 페이지도 푸터가 화면 맨 아래에 붙도록 남은 높이를 채움(css/legacy-fix.css .v2c-page) -->\n<div class="v2c-page">\n<include cond="function_exists('ssa_news_read_view') && ssa_news_read_view()" target="board/news-read-head.html" />\n<include cond="function_exists('ssa_news_write_view') && ssa_news_write_view()" target="board/news-write-head.html" />\n`;
 const v2cBottom = `</div><!--// .v2c-page 끝 -->\n<!--// 서브 공통 하단(대표전화·푸터·퀵메뉴) + 스크립트 -->\n${chromeBottom.trim()}\n${scripts(chromeJs)}\n`;
 
 /* 기존 main_layout 에 넣을 4줄 (서브페이지용). 스위치 파일이 있을 때만 작동 → 파일 이름만 바꾸면 즉시 원복 */
@@ -232,7 +232,7 @@ write(path.join(OUT, 'patches', 'main_layout.news.json'), JSON.stringify([
   { find: '<section class="xet-section">\n\t<div class="xet-container">{$content}</div>\n</section>',
     replace: '<include cond="$ssa_v2_news" target="../' + LNAME + '/board/news-list.html" />\n<section cond="!$ssa_v2_news" class="xet-section">\n\t<div class="xet-container">{$content}</div>\n</section>' },
 ], null, 2) + '\n');
-for (const f of ['conf/info.xml', 'lib/ssa.php', 'lib/feeds.php', 'lib/news.php', 'board/news-list.html', 'board/news-read-head.html', 'js/news-view.js', 'img/news-placeholder.svg', 'js/consult-xe.js', 'js/login-xe.js', 'js/feeds-refresh.js', 'lib/refresh.php']) {
+for (const f of ['conf/info.xml', 'lib/ssa.php', 'lib/feeds.php', 'lib/news.php', 'board/news-list.html', 'board/news-read-head.html', 'board/news-write-head.html', 'js/news-write.js', 'js/news-view.js', 'img/news-placeholder.svg', 'js/consult-xe.js', 'js/login-xe.js', 'js/feeds-refresh.js', 'lib/refresh.php']) {
   const src = path.join(__dirname, 'xe-layout-src', f); write(path.join(LDIR, f), fs.readFileSync(src));
 }
 
@@ -243,7 +243,7 @@ for (const f of ['ssa_counsel_guard.addon.php', 'conf/info.xml']) {
 
 /* ---------- 5. 검사 ---------- */
 const problems = [];
-const tplFiles = ['layout.html', '_v2c_head.html', '_v2c_top.html', '_v2c_bottom.html', 'board/news-list.html', 'board/news-read-head.html'].map(f => [f, fs.readFileSync(path.join(LDIR, f), 'utf8')])
+const tplFiles = ['layout.html', '_v2c_head.html', '_v2c_top.html', '_v2c_bottom.html', 'board/news-list.html', 'board/news-read-head.html', 'board/news-write-head.html'].map(f => [f, fs.readFileSync(path.join(LDIR, f), 'utf8')])
   .concat([['patch-top', subPatchTop], ['patch-bottom', subPatchBottom]]);
 const OK_TPL = /^\{(@ |\$|@echo ssa_[a-z_]+\()/;  // 맨몸 {ssa_…()} 금지: 컴파일 시점에 함수가 없어 글자 그대로 출력됨
 for (const [f, s] of tplFiles) {

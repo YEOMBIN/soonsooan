@@ -1,0 +1,16 @@
+<!--// 순수안 소식 글쓰기·수정 머리말(2026-12-22) — 입력 칸·에디터·저장은 아래 기존 스킨 그대로, 모양은 css/news-write.css(.v2c-page:has(> .snews--write) 안으로 한정) -->
+{@ $ssaW = ssa_news_write_ctx()}
+<load target="../css/news-board.css" index="85" />
+<load target="../css/news-write.css" index="87" />
+<load target="../js/news-write.js" type="body" />
+<div class="snews snews--write">
+	<div class="snews__inner">
+		<div class="snews__head">
+			<div class="snews__titles">
+				<p class="snews__en">News &amp; Notice</p>
+				<p class="snews__title">{$ssaW->mode}</p>
+			</div>
+			<p class="snews-w__board"><span>게시판</span>{$ssaW->name}</p>
+		</div>
+	</div>
+</div>
