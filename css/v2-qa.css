@@ -804,3 +804,11 @@
 }
 /* 2026-12-22 휴진 줄(일요일 · 공휴일)은 시간 칸 오른쪽 끝에 맞춤 — 위 시간 줄들의 오른쪽 끝(PM 07:00 등)과 같은 선 */
 .hours dt.t-red + dd { justify-self: stretch; text-align: right; }
+
+/* 2026-12-22 메인 배너 문구를 레이아웃 가이드(헤더·푸터 컨테이너 --cw) 안으로 — PC(≥1025)만. 태블릿·모바일은 이미 가이드(40px/20px)와 일치
+   왼쪽 정렬 배너(2·4번): 문구 왼쪽 끝 = 로고 왼쪽 끝, 폭도 가이드를 넘지 않게. 가운데 정렬 배너(1·3번): 가이드 폭 안에서 가운데 */
+@media (min-width: 1025px) {
+  .hero { --hero-gx: calc((100% - var(--cw, min(1202px, calc(100% - 240px)))) / 2); }
+  .hero .hero__slide--2 .hero__copy, .hero .hero__copy--s4 { left: var(--hero-gx); max-width: var(--cw, calc(100% - 240px)); }
+  .hero .hero__copy--center { left: var(--hero-gx); right: var(--hero-gx); }
+}

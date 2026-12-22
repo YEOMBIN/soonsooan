@@ -149,6 +149,7 @@ html.is-locked, html.is-locked .v2c body { overflow: hidden; }
 .v2c .gnb__admin:hover, .v2c .gnb__admin:focus-visible, .v2c .gnb__admin:active { background: var(--v2-navy, #0b2547); border-color: var(--v2-navy, #0b2547); color: #fff; }
 .v2c .gnb__admin { white-space: nowrap; }
 .v2c .gnb__admin + .gnb__admin { margin-left: 0; }
+.v2c .gnb__admin { color: var(--v2-navy, #0b2547); }
 @media (min-width: 1025px) and (max-width: 1200px) {
 .v2c .gnb__admin { padding: 0 12px; margin-right: 4px; font-size: 15px; }
 }
